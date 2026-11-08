@@ -1,0 +1,215 @@
+{
+  "circuit": "c17",
+  "netlist": "data/raw/c17.bench",
+  "sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
+  "input_order": [
+    "1",
+    "2",
+    "3",
+    "6",
+    "7"
+  ],
+  "output_order": [
+    "22",
+    "23"
+  ],
+  "gate_count": 6,
+  "reference": "Hand-derived, simplified Boolean output equations",
+  "patterns_checked": 32,
+  "mismatches": 0,
+  "scope": "Fault-free c17 only; no stuck-at fault simulation or external-tool validation",
+  "truth_table": [
+    {
+      "inputs": "00000",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "00001",
+      "simulated_outputs": "01",
+      "reference_outputs": "01",
+      "match": true
+    },
+    {
+      "inputs": "00010",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "00011",
+      "simulated_outputs": "01",
+      "reference_outputs": "01",
+      "match": true
+    },
+    {
+      "inputs": "00100",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "00101",
+      "simulated_outputs": "01",
+      "reference_outputs": "01",
+      "match": true
+    },
+    {
+      "inputs": "00110",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "00111",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "01000",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "01001",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "01010",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "01011",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "01100",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "01101",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "01110",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "01111",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "10000",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "10001",
+      "simulated_outputs": "01",
+      "reference_outputs": "01",
+      "match": true
+    },
+    {
+      "inputs": "10010",
+      "simulated_outputs": "00",
+      "reference_outputs": "00",
+      "match": true
+    },
+    {
+      "inputs": "10011",
+      "simulated_outputs": "01",
+      "reference_outputs": "01",
+      "match": true
+    },
+    {
+      "inputs": "10100",
+      "simulated_outputs": "10",
+      "reference_outputs": "10",
+      "match": true
+    },
+    {
+      "inputs": "10101",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "10110",
+      "simulated_outputs": "10",
+      "reference_outputs": "10",
+      "match": true
+    },
+    {
+      "inputs": "10111",
+      "simulated_outputs": "10",
+      "reference_outputs": "10",
+      "match": true
+    },
+    {
+      "inputs": "11000",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "11001",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "11010",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "11011",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "11100",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "11101",
+      "simulated_outputs": "11",
+      "reference_outputs": "11",
+      "match": true
+    },
+    {
+      "inputs": "11110",
+      "simulated_outputs": "10",
+      "reference_outputs": "10",
+      "match": true
+    },
+    {
+      "inputs": "11111",
+      "simulated_outputs": "10",
+      "reference_outputs": "10",
+      "match": true
+    }
+  ]
+}

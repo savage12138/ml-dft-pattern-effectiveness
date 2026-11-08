@@ -7,10 +7,12 @@ The study compares ridge regression and shallow decision trees with random order
 structural heuristics, and informed post-simulation references. It does not assume
 that ML will outperform simpler methods.
 
-**Status:** repository and development environment setup complete; original c17
-and c432 BENCH netlists acquired with provenance and checksums. See the
-[data documentation](data/README.md). No simulator, training dataset, or
-experimental results have been implemented yet.
+**Status:** initial fault-free simulation milestone complete. The BENCH loader
+accepts c17 and c432, and the simulator matches independently simplified c17
+output equations for all 32 input combinations. See the
+[executed walkthrough](notebooks/01_circuit_simulation.ipynb) and
+[validation results](results/c17_validation.json). Stuck-at fault simulation,
+external-tool cross-checks, training datasets, and ML experiments remain to be built.
 
 ## Scope
 
@@ -30,7 +32,8 @@ The original [project proposal](docs/project-proposal.docx) is preserved in `doc
 Use Python **3.12** and a project-local virtual environment. The committed
 `requirements-lock.txt` records the resolved environment, including notebook,
 demo, and development dependencies. It was generated on macOS with Apple Silicon;
-installation on other platforms should be verified separately.
+the macOS-only `appnope` dependency has a platform marker. Installation on Linux
+still needs verification in the cloud environment.
 
 For a fresh clone:
 
@@ -74,6 +77,45 @@ python scripts/check_environment.py
 Review dependency changes before committing a refreshed lock file. Tool installation
 is separate from dependency installation; for Homebrew, disable automatic cleanup
 when installing project tools (`HOMEBREW_NO_INSTALL_CLEANUP=1`).
+Retain the `sys_platform == "darwin"` marker on `appnope` when refreshing the lock.
+
+## Continue in Codex Cloud
+
+Use this same private GitHub repository for cloud work. The local .venv is not
+copied to the cloud; install a separate environment there from the committed files.
+The repository's [AGENTS.md](AGENTS.md) records commands and scientific constraints
+for a fresh agent session.
+
+According to the [official cloud environment guide](https://learn.chatgpt.com/docs/environments/cloud-environments),
+create an environment through **Work in > Cloud > Create environment** (or
+**Settings > Codex Cloud > Environments**), select this repository, and choose
+**Get started**. Let Codex prepare the setup, then review the results and publish
+the environment. Keep its access set to **Only me** for this private project.
+
+Give the setup agent these project-specific instructions:
+
+```text
+Use Python 3.12. Read AGENTS.md and README.md. Run bash scripts/setup_environment.sh
+from the repository root, then run .venv/bin/python -m pytest -q,
+.venv/bin/ruff check src scripts tests notebooks, and
+.venv/bin/python scripts/validate_c17.py. Execute notebooks/01_circuit_simulation.ipynb
+with the project kernel and confirm 32 patterns with zero mismatches.
+Report any Linux dependency incompatibility before changing pinned versions.
+Keep the environment private. No API keys or background web services are needed
+for this validation milestone.
+```
+
+The setup command needs access to Python package registries. The two downloaded
+netlists are already in Git, so validation does not need benchmark-site access.
+Use the environment's package-manager network preset for installation; add
+`sportlab.usc.edu` later if a cloud task needs to acquire the other benchmarks.
+
+After successful setup, select **Publish**, wait for **Environment published**,
+then start a cloud task using that environment. Review changes and commit or open
+a pull request. Pull merged changes locally before continuing local work.
+
+Repository preparation is complete; this documentation does not mean a cloud
+environment has already been created or tested.
 
 ## Layout
 
@@ -94,14 +136,54 @@ reproducible from scripts; choose an artifact-storage approach if distribution i
 
 ## First implementation milestone
 
-1. Obtain c17/c432 netlists and record sources and checksums.
-2. Specify fault sites, fanout-branch treatment, and fault collapsing policy.
-3. Validate fault-free outputs and fault detection independently on c17.
+Completed:
+
+- Obtained original c17/c432 netlists with [provenance and checksums](data/README.md).
+- Implemented a loader that preserves input/output order, sorts gates by dependency,
+  and rejects malformed wiring, cycles, unknown gates, and invalid gate arities.
+- Implemented fault-free, two-valued, zero-delay combinational logic simulation.
+- Compared every c17 input pattern with independently simplified Boolean equations.
+- Checked c432's structure; its output function has not yet been independently checked.
+
+Run the validation and correctness tests from the repository root:
+
+```bash
+python scripts/validate_c17.py
+python -m pytest -q
+ruff check src scripts tests notebooks
+```
+
+The validation command writes the complete 32-row comparison to
+`results/c17_validation.json`. The notebook explains the reference equations and
+shows every comparison. It can be rerun using the project environment.
+
+The simulation API accepts a positional input vector in `circuit.inputs` order,
+or a mapping containing exactly those input names. It returns a fresh dictionary
+with the value of every primary input and gate output:
+
+```python
+from dft_effectiveness import read_bench, simulate
+
+circuit = read_bench("data/raw/c17.bench")
+values = simulate(circuit, [1, 0, 1, 0, 1])
+outputs = tuple(values[name] for name in circuit.outputs)  # (1, 1)
+```
+
+Supported primitives are AND, NAND, OR, NOR, XOR, XNOR, NOT, and BUF/BUFF.
+Multi-input XOR/XNOR use parity semantics. Sequential elements, constant sources,
+unknown values, propagation delays, and fault injection are not supported yet.
+
+Next:
+
+1. Specify fault sites, fanout-branch treatment, and fault collapsing policy.
+2. Implement single stuck-at fault simulation and independently validate detection.
+3. Cross-check against an independent simulator before generating ML labels.
 4. Label 1,000 seeded c432 candidates without filtering ineffective patterns.
 5. Plot cumulative unique coverage for random and informed reference orderings.
 
-Simulator selection (Fault or a validated equivalent) remains open. Gradio is
-installed for the later demonstration, but no demo application exists yet.
+The dataset-labeling simulator (Fault or a validated equivalent) is not yet
+selected. The current Python implementation is the fault-free foundation.
+Gradio is installed for the later demonstration, but no demo application exists yet.
 
 ## Git workflow
 

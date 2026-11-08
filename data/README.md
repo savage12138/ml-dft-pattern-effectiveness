@@ -26,6 +26,12 @@ Initial checks passed for supported syntax, unique drivers, defined signal
 references, output references, gate arity, and acyclic connectivity. These checks
 do not establish functional correctness or validate fault-detection labels.
 
+The project now also includes a fault-free simulator. Its c17 outputs match
+independently simplified Boolean equations for all 32 input patterns; see the
+[walkthrough](../notebooks/01_circuit_simulation.ipynb) and
+[comparison](../results/c17_validation.json). c432 currently has structural
+validation only. No fault-simulation labels have been generated.
+
 ## Re-download and verify
 
 Run from the repository root. These commands replace the two raw files with the
