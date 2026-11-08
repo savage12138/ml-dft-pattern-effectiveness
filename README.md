@@ -7,8 +7,10 @@ The study compares ridge regression and shallow decision trees with random order
 structural heuristics, and informed post-simulation references. It does not assume
 that ML will outperform simpler methods.
 
-**Status:** repository and development environment setup. No simulator, training
-dataset, or experimental results have been implemented yet.
+**Status:** repository and development environment setup complete; original c17
+and c432 BENCH netlists acquired with provenance and checksums. See the
+[data documentation](data/README.md). No simulator, training dataset, or
+experimental results have been implemented yet.
 
 ## Scope
 
