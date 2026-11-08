@@ -14,6 +14,8 @@ Pattern generation, features, and fault-simulation labels will be produced separ
 
 Files are stored in `raw/` with their original names and bytes. No transformations
 were applied. Their SHA-256 digests are recorded in [`raw/SHA256SUMS`](raw/SHA256SUMS).
+The repository's `.gitattributes` preserves the original CRLF line endings across
+Git checkouts so automatic line-ending conversion cannot change these digests.
 
 The counts above were checked against the gate definitions, rather than inferred
 from filenames or header comments. c432 contains 40 NOT, 79 NAND, 19 NOR, 4 AND,
