@@ -1,0 +1,26 @@
+# Local Python environment and generated caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.cache/
+.coverage
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Regenerable bulk datasets; keep small source netlists and published results
+data/processed/*
+!data/processed/.gitkeep
+results/cache/
+*.log
