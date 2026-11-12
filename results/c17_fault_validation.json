@@ -1,0 +1,545 @@
+{
+  "circuit": "c17",
+  "netlist_sha256": "3e43bf3224362a11970f819f5aef04248f60e883c88f8bac37e6120d39be7dae",
+  "reference_tool": "Icarus Verilog version 12.0 (stable) ()",
+  "fault_model": "docs/fault-model.md version 1",
+  "patterns_checked": 32,
+  "fault_count": 34,
+  "output_vectors_compared": 1120,
+  "mismatch_count": 0,
+  "mismatches": [],
+  "fault_ids": [
+    "pin:10:1/sa0",
+    "pin:10:1/sa1",
+    "pin:11:0/sa0",
+    "pin:11:0/sa1",
+    "pin:16:1/sa0",
+    "pin:16:1/sa1",
+    "pin:19:0/sa0",
+    "pin:19:0/sa1",
+    "pin:22:1/sa0",
+    "pin:22:1/sa1",
+    "pin:23:0/sa0",
+    "pin:23:0/sa1",
+    "stem:1/sa0",
+    "stem:1/sa1",
+    "stem:10/sa0",
+    "stem:10/sa1",
+    "stem:11/sa0",
+    "stem:11/sa1",
+    "stem:16/sa0",
+    "stem:16/sa1",
+    "stem:19/sa0",
+    "stem:19/sa1",
+    "stem:2/sa0",
+    "stem:2/sa1",
+    "stem:22/sa0",
+    "stem:22/sa1",
+    "stem:23/sa0",
+    "stem:23/sa1",
+    "stem:3/sa0",
+    "stem:3/sa1",
+    "stem:6/sa0",
+    "stem:6/sa1",
+    "stem:7/sa0",
+    "stem:7/sa1"
+  ],
+  "unique_faults_detected": 34,
+  "pattern_detections": [
+    {
+      "pattern": "00000",
+      "detected_faults": [
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:10/sa0",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:7/sa1"
+      ]
+    },
+    {
+      "pattern": "00001",
+      "detected_faults": [
+        "pin:19:0/sa0",
+        "pin:22:1/sa0",
+        "stem:10/sa0",
+        "stem:11/sa0",
+        "stem:16/sa0",
+        "stem:19/sa1",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa0",
+        "stem:7/sa0"
+      ]
+    },
+    {
+      "pattern": "00010",
+      "detected_faults": [
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:10/sa0",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:7/sa1"
+      ]
+    },
+    {
+      "pattern": "00011",
+      "detected_faults": [
+        "pin:11:0/sa1",
+        "pin:19:0/sa0",
+        "pin:22:1/sa0",
+        "stem:10/sa0",
+        "stem:11/sa0",
+        "stem:16/sa0",
+        "stem:19/sa1",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa0",
+        "stem:3/sa1",
+        "stem:7/sa0"
+      ]
+    },
+    {
+      "pattern": "00100",
+      "detected_faults": [
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa1",
+        "stem:10/sa0",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:7/sa1"
+      ]
+    },
+    {
+      "pattern": "00101",
+      "detected_faults": [
+        "pin:19:0/sa0",
+        "pin:22:1/sa0",
+        "stem:1/sa1",
+        "stem:10/sa0",
+        "stem:11/sa0",
+        "stem:16/sa0",
+        "stem:19/sa1",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa0",
+        "stem:6/sa1",
+        "stem:7/sa0"
+      ]
+    },
+    {
+      "pattern": "00110",
+      "detected_faults": [
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa1",
+        "stem:10/sa0",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa1",
+        "stem:23/sa1"
+      ]
+    },
+    {
+      "pattern": "00111",
+      "detected_faults": [
+        "pin:11:0/sa0",
+        "pin:19:0/sa1",
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa1",
+        "stem:10/sa0",
+        "stem:11/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:6/sa0"
+      ]
+    },
+    {
+      "pattern": "01000",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "pin:23:0/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0"
+      ]
+    },
+    {
+      "pattern": "01001",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0"
+      ]
+    },
+    {
+      "pattern": "01010",
+      "detected_faults": [
+        "pin:11:0/sa1",
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "pin:23:0/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:3/sa1"
+      ]
+    },
+    {
+      "pattern": "01011",
+      "detected_faults": [
+        "pin:11:0/sa1",
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:3/sa1"
+      ]
+    },
+    {
+      "pattern": "01100",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "pin:23:0/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:6/sa1"
+      ]
+    },
+    {
+      "pattern": "01101",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:6/sa1"
+      ]
+    },
+    {
+      "pattern": "01110",
+      "detected_faults": [
+        "pin:11:0/sa0",
+        "pin:16:1/sa1",
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa1",
+        "stem:10/sa0",
+        "stem:11/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:6/sa0"
+      ]
+    },
+    {
+      "pattern": "01111",
+      "detected_faults": [
+        "pin:11:0/sa0",
+        "pin:16:1/sa1",
+        "pin:19:0/sa1",
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa1",
+        "stem:10/sa0",
+        "stem:11/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:6/sa0"
+      ]
+    },
+    {
+      "pattern": "10000",
+      "detected_faults": [
+        "pin:10:1/sa1",
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:10/sa0",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:3/sa1",
+        "stem:7/sa1"
+      ]
+    },
+    {
+      "pattern": "10001",
+      "detected_faults": [
+        "pin:10:1/sa1",
+        "pin:19:0/sa0",
+        "pin:22:1/sa0",
+        "stem:10/sa0",
+        "stem:11/sa0",
+        "stem:16/sa0",
+        "stem:19/sa1",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa0",
+        "stem:3/sa1",
+        "stem:7/sa0"
+      ]
+    },
+    {
+      "pattern": "10010",
+      "detected_faults": [
+        "pin:10:1/sa1",
+        "pin:22:1/sa0",
+        "pin:23:0/sa0",
+        "stem:10/sa0",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa1",
+        "stem:3/sa1",
+        "stem:7/sa1"
+      ]
+    },
+    {
+      "pattern": "10011",
+      "detected_faults": [
+        "pin:10:1/sa1",
+        "pin:11:0/sa1",
+        "pin:19:0/sa0",
+        "pin:22:1/sa0",
+        "stem:10/sa0",
+        "stem:11/sa0",
+        "stem:16/sa0",
+        "stem:19/sa1",
+        "stem:2/sa1",
+        "stem:22/sa1",
+        "stem:23/sa0",
+        "stem:3/sa1",
+        "stem:7/sa0"
+      ]
+    },
+    {
+      "pattern": "10100",
+      "detected_faults": [
+        "pin:10:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa0",
+        "stem:10/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:2/sa1",
+        "stem:22/sa0",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:7/sa1"
+      ]
+    },
+    {
+      "pattern": "10101",
+      "detected_faults": [
+        "pin:10:1/sa0",
+        "pin:19:0/sa0",
+        "stem:1/sa0",
+        "stem:10/sa1",
+        "stem:11/sa0",
+        "stem:19/sa1",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:3/sa0",
+        "stem:6/sa1",
+        "stem:7/sa0"
+      ]
+    },
+    {
+      "pattern": "10110",
+      "detected_faults": [
+        "pin:10:1/sa0",
+        "pin:23:0/sa0",
+        "stem:1/sa0",
+        "stem:10/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa0",
+        "stem:23/sa1",
+        "stem:3/sa0"
+      ]
+    },
+    {
+      "pattern": "10111",
+      "detected_faults": [
+        "pin:10:1/sa0",
+        "pin:11:0/sa0",
+        "pin:19:0/sa1",
+        "pin:23:0/sa0",
+        "stem:1/sa0",
+        "stem:10/sa1",
+        "stem:11/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa0",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:6/sa0"
+      ]
+    },
+    {
+      "pattern": "11000",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "pin:23:0/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0"
+      ]
+    },
+    {
+      "pattern": "11001",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0"
+      ]
+    },
+    {
+      "pattern": "11010",
+      "detected_faults": [
+        "pin:11:0/sa1",
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "pin:23:0/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:3/sa1"
+      ]
+    },
+    {
+      "pattern": "11011",
+      "detected_faults": [
+        "pin:11:0/sa1",
+        "pin:16:1/sa0",
+        "pin:22:1/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:3/sa1"
+      ]
+    },
+    {
+      "pattern": "11100",
+      "detected_faults": [
+        "pin:16:1/sa0",
+        "pin:23:0/sa1",
+        "stem:11/sa0",
+        "stem:16/sa1",
+        "stem:2/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:6/sa1"
+      ]
+    },
+    {
+      "pattern": "11101",
+      "detected_faults": [
+        "stem:11/sa0",
+        "stem:22/sa0",
+        "stem:23/sa0",
+        "stem:6/sa1"
+      ]
+    },
+    {
+      "pattern": "11110",
+      "detected_faults": [
+        "pin:10:1/sa0",
+        "pin:11:0/sa0",
+        "pin:16:1/sa1",
+        "pin:23:0/sa0",
+        "stem:1/sa0",
+        "stem:10/sa1",
+        "stem:11/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa0",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:6/sa0"
+      ]
+    },
+    {
+      "pattern": "11111",
+      "detected_faults": [
+        "pin:10:1/sa0",
+        "pin:11:0/sa0",
+        "pin:16:1/sa1",
+        "pin:19:0/sa1",
+        "pin:23:0/sa0",
+        "stem:1/sa0",
+        "stem:10/sa1",
+        "stem:11/sa1",
+        "stem:16/sa0",
+        "stem:19/sa0",
+        "stem:22/sa0",
+        "stem:23/sa1",
+        "stem:3/sa0",
+        "stem:6/sa0"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
+    "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
+    "src/dft_effectiveness/faults.py": "0c435c0abcc8a4f1e49b2ef9443ca606d96d3effe1110730a2b1656a35ba91db",
+    "scripts/iverilog_reference.py": "f941ed516f1e8077b54f0d3adf19fc3961befe32429972f8a3f9692a0f25d2c5",
+    "scripts/validate_faults.py": "152665f2bbcd2d6416c02e4b24abcff8ea94aacbccce998c060030e869700a11",
+    "tests/fixtures/gates_and_branches.bench": "3e9584c6ef43c821a38070f7ac356480859bc8215ec7d1ee3d1e5b7de32d3492"
+  },
+  "scope": "All 32 binary input patterns",
+  "reference_seed": null
+}

@@ -7,12 +7,17 @@ The study compares ridge regression and shallow decision trees with random order
 structural heuristics, and informed post-simulation references. It does not assume
 that ML will outperform simpler methods.
 
-**Status:** initial fault-free simulation milestone complete. The BENCH loader
-accepts c17 and c432, and the simulator matches independently simplified c17
-output equations for all 32 input combinations. See the
-[executed walkthrough](notebooks/01_circuit_simulation.ipynb) and
-[validation results](results/c17_validation.json). Stuck-at fault simulation,
-external-tool cross-checks, training datasets, and ML experiments remain to be built.
+**Status:** single stuck-at simulation and the first c432 labeling/coverage pilot
+are implemented. Independent Icarus Verilog checks cover every c17 pattern, a
+separate c432 reference sample, and a small all-gates/branch fixture. The original
+[fault-free walkthrough](notebooks/01_circuit_simulation.ipynb) and the new
+[fault simulation and pilot walkthrough](notebooks/02_fault_simulation_and_pilot.ipynb)
+contain executed results. Features, trained ML models, rare-fault analysis, and
+the demonstration application remain to be built.
+
+Python source, scripts, tests, and notebook cells include explanatory comments
+above every non-import code line. Existing docstrings and multiline text/data
+are preserved. This teaching convention is also recorded in [AGENTS.md](AGENTS.md).
 
 ## Scope
 
@@ -32,8 +37,8 @@ The original [project proposal](docs/project-proposal.docx) is preserved in `doc
 Use Python **3.12** and a project-local virtual environment. The committed
 `requirements-lock.txt` records the resolved environment, including notebook,
 demo, and development dependencies. It was generated on macOS with Apple Silicon;
-the macOS-only `appnope` dependency has a platform marker. Installation on Linux
-still needs verification in the cloud environment.
+the macOS-only `appnope` dependency has a platform marker. Package imports, tests,
+lint, and both notebooks have also been verified in this Linux cloud environment.
 
 For a fresh clone:
 
@@ -114,8 +119,9 @@ After successful setup, select **Publish**, wait for **Environment published**,
 then start a cloud task using that environment. Review changes and commit or open
 a pull request. Pull merged changes locally before continuing local work.
 
-Repository preparation is complete; this documentation does not mean a cloud
-environment has already been created or tested.
+This repository has now been checked in the attached Linux cloud workspace.
+The commands above remain the setup instructions for a fresh environment.
+Single-fault validation additionally requires Icarus Verilog as described below.
 
 ## Layout
 
@@ -143,7 +149,8 @@ Completed:
   and rejects malformed wiring, cycles, unknown gates, and invalid gate arities.
 - Implemented fault-free, two-valued, zero-delay combinational logic simulation.
 - Compared every c17 input pattern with independently simplified Boolean equations.
-- Checked c432's structure; its output function has not yet been independently checked.
+- Checked c432's structure at this initial milestone; the later milestone below
+  adds sampled independent checks of both healthy and faulty outputs.
 
 Run the validation and correctness tests from the repository root:
 
@@ -164,26 +171,105 @@ with the value of every primary input and gate output:
 ```python
 from dft_effectiveness import read_bench, simulate
 
+# Load c17 and preserve the order of its declared ports.
 circuit = read_bench("data/raw/c17.bench")
+# Simulate one pattern in the original primary-input declaration order.
 values = simulate(circuit, [1, 0, 1, 0, 1])
+# Extract the two primary outputs in declaration order; the result is (1, 1).
 outputs = tuple(values[name] for name in circuit.outputs)  # (1, 1)
 ```
 
 Supported primitives are AND, NAND, OR, NOR, XOR, XNOR, NOT, and BUF/BUFF.
 Multi-input XOR/XNOR use parity semantics. Sequential elements, constant sources,
-unknown values, propagation delays, and fault injection are not supported yet.
+unknown values, and propagation delays remain unsupported.
 
-Next:
+## Single stuck-at milestone and pilot
 
-1. Specify fault sites, fanout-branch treatment, and fault collapsing policy.
-2. Implement single stuck-at fault simulation and independently validate detection.
-3. Cross-check against an independent simulator before generating ML labels.
-4. Label 1,000 seeded c432 candidates without filtering ineffective patterns.
-5. Plot cumulative unique coverage for random and informed reference orderings.
+The [versioned fault model](docs/fault-model.md) includes a stuck-at-0 and stuck-at-1
+fault at each primary-input/gate-output stem, plus individual receiver branches
+for signals with multiple receivers. It has **34 c17 faults** and **864 c432 faults**.
+No fault collapsing or cross-pattern fault dropping is applied to this universe.
+`simulate_fault` returns primary outputs; `detect_faults` returns an immutable
+set of every fault detected by that candidate.
 
-The dataset-labeling simulator (Fault or a validated equivalent) is not yet
-selected. The current Python implementation is the fault-free foundation.
-Gradio is installed for the later demonstration, but no demo application exists yet.
+```python
+from dft_effectiveness import Fault, detect_faults, read_bench, simulate_fault
+
+# Read the original small benchmark without modifying it.
+circuit = read_bench("data/raw/c17.bench")
+# Supply one bit per primary input in declaration order.
+pattern = (1, 0, 1, 0, 1)
+# Force internal signal 11 to zero for every receiver of that signal.
+faulty_outputs = simulate_fault(circuit, pattern, Fault("stem:11", 0))
+# Retain every detected fault, including overlaps with other patterns' detection sets.
+detected = detect_faults(circuit, pattern)
+```
+
+The independent reference translates raw BENCH text with a separate parser into
+native Verilog operators and single-fault switches. Icarus Verilog 12.0 evaluates
+the resulting circuit. It does not reuse the Python parser or gate evaluator.
+Checks compare fault identities, port order, healthy outputs, and every faulty
+output vector. Saved results include:
+
+- [c17 fault validation](results/c17_fault_validation.json): all 32 input patterns,
+  all 34 faults, and healthy operation: **1,120 output-vector comparisons**.
+- [c432 fault validation](results/c432_fault_validation.json): two extreme patterns
+  plus 64 seeded random patterns and all 864 faults: **57,090 comparisons**.
+  This is a sampled check, not exhaustive validation of 2^36 inputs.
+- [Gate/branch fixture](results/gates_and_branches_fault_validation.json): all
+  eight patterns of a synthetic circuit exercising every supported primitive,
+  repeated pins, and primary-output branches.
+
+Install Icarus through your platform's package manager, or on Linux x86-64 run:
+
+```bash
+# Extract a checksum-pinned official Ubuntu package into the ignored project cache.
+bash scripts/setup_iverilog.sh
+```
+
+The local installer needs no root access and makes no system-package changes.
+It uses Ubuntu's `iverilog_12.0-2build2_amd64.deb`; its source URL and SHA-256 are
+pinned in the script. Other installations can use `IVERILOG`, `VVP`, and optionally
+`IVERILOG_BASE` to specify tool paths.
+
+Regenerate the evidence and pilot:
+
+```bash
+# Cross-check the current Python implementation against independent Verilog results.
+.venv/bin/python scripts/validate_faults.py
+# Generate all 1,000 candidate labels and initial coverage comparisons.
+.venv/bin/python scripts/run_pilot.py
+# Check implementation and labeling invariants.
+.venv/bin/python -m pytest -q
+# Check Python source and notebook code for lint errors.
+.venv/bin/ruff check src scripts tests notebooks
+```
+
+The pilot refuses stale validation evidence when source hashes or benchmark bytes
+change. Candidate seed **20261109** is separate from validation seed **99173**.
+Every candidate retains its input vector, complete detection set, total count,
+and measured simulation time. Bulk records live in ignored
+`data/processed/c432_pilot.jsonl`; the [small summary](results/c432_pilot_summary.json)
+and [coverage figure](results/c432_pilot_coverage.png) are versioned.
+
+Coverage uses the entire 864-fault denominator. The random baseline summarizes
+30 orderings of one candidate pool; its min–max band is not a confidence interval.
+Known-count sorting and greedy new-coverage ordering use post-simulation labels
+and are informed diagnostics. Greedy is not guaranteed globally optimal. These
+curves do not establish ML benefit or runtime savings. Reported runtimes are
+machine-dependent; feature extraction and inference have not been implemented.
+
+The saved pilot detects **853/864 faults (98.73%)** across 1,000 candidates. The
+remaining 11 are undetected by this pool, not proven untestable. At 50 patterns,
+known-count ordering covers 662 faults, compared with a random-order mean of
+742.57 and greedy coverage of 853. Even perfect total-count prediction would
+not necessarily prioritize complementary patterns well; evaluate actual unique
+coverage when choosing the ML objective. These observations concern this one pool.
+
+Next: add inexpensive input/fault-free features, structural-heuristic rankings,
+and held-out ridge/tree experiments. Expand to the other development circuits,
+define rarity from a separate reference sample, and keep c1908 reserved for the
+final evaluation. Gradio is installed, but no demo application exists yet.
 
 ## Git workflow
 

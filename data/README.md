@@ -5,7 +5,8 @@
 Downloaded on **2026-11-07** (America/New_York) from the
 [USC SPORT Lab circuit benchmark collection](https://sportlab.usc.edu/~msabrishami/benchmarks.html).
 These are circuit descriptions, not labeled pattern-effectiveness datasets.
-Pattern generation, features, and fault-simulation labels will be produced separately.
+The pilot generates candidate patterns and fault-simulation labels separately;
+feature extraction remains a later step.
 
 | Circuit | Role | Inputs | Outputs | Gate definitions | Original file / download |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -29,8 +30,10 @@ do not establish functional correctness or validate fault-detection labels.
 The project now also includes a fault-free simulator. Its c17 outputs match
 independently simplified Boolean equations for all 32 input patterns; see the
 [walkthrough](../notebooks/01_circuit_simulation.ipynb) and
-[comparison](../results/c17_validation.json). c432 currently has structural
-validation only. No fault-simulation labels have been generated.
+[comparison](../results/c17_validation.json). Single stuck-at simulation is also
+implemented under the [explicit fault model](../docs/fault-model.md). Independent
+Icarus Verilog comparisons cover all c17 patterns and 66 c432 reference patterns,
+including every fault in their respective universes. c432 validation is sampled.
 
 ## Re-download and verify
 
@@ -52,7 +55,7 @@ If a checksum differs, inspect the source change before accepting a new version.
 The committed copies remain the reference versions for this project.
 
 The other proposed circuits (c499, c880, c1355, and c1908) are available from the
-same collection and will be added when the initial simulator is validated.
+same collection and will be added as the study expands.
 c1908 remains reserved for final evaluation.
 
 ## Generated data
@@ -61,4 +64,19 @@ Store generated pattern features and fault-detection labels in `processed/`.
 Those generated files are ignored by Git. Reproducible generation scripts and
 their configuration belong in the repository.
 
-No generated datasets have been added yet.
+The first pilot is reproducible with `.venv/bin/python scripts/run_pilot.py` after
+successful current-source validation with `scripts/validate_faults.py`.
+
+- `processed/c432_pilot.jsonl`: 1,000 unfiltered candidates, seed 20261109. Each row
+  has `pattern_id`, input bits in original declaration order, the complete sorted
+  `detected_faults` list, `detection_count`, and `simulation_seconds`.
+- `processed/c432_pilot_metadata.json`: generation settings, all 864 fault IDs,
+  source fingerprints, coverage diagnostics, and runtime measurements.
+- The [versioned pilot summary](../results/c432_pilot_summary.json) stores a
+  deterministic hash of inputs/labels excluding variable timing measurements.
+- The external-check sample uses seed 99173 and is separate from the candidate
+  pool. It is not the future rare-fault reference sample.
+
+Do not filter duplicate or ineffective patterns or remove already-detected faults
+from later labels. No feature columns, trained-model predictions, or rare-fault
+labels are present yet. Undetected faults are retained in the coverage denominator.

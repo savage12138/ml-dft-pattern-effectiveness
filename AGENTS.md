@@ -2,9 +2,41 @@
 
 This ECE 8803 study ranks candidate DFT test patterns before exhaustive fault
 simulation. Read README.md and data/README.md for the scope and current status.
-The current implementation is a BENCH loader and fault-free Boolean simulator.
-c17 agrees with handwritten output equations for all 32 input patterns. c432 has
-structural checks only. Single stuck-at simulation and ML experiments remain open.
+The implementation includes a BENCH loader, fault-free simulation, and single
+stuck-at stem/branch simulation under docs/fault-model.md. c17 has exhaustive
+independent Verilog checks; c432 has sampled checks. The first 1,000-pattern c432
+pilot compares random and informed coverage orderings. ML experiments remain open.
+
+## GitHub and local synchronization
+
+- The user requests that every completed, verified change be committed and pushed
+  to GitHub, then synchronized to their local checkout. This is standing
+  authorization; do not ask again for routine commits, pushes, or safe pulls.
+- Use `https://github.com/savage12138/ml-dft-pattern-effectiveness.git` as the
+  shared repository. Fetch first and preserve other work; do not force-push.
+- The user's macOS checkout is
+  `/Users/yidawang/Documents/ECE8803/ml-dft-pattern-effectiveness`. This is a
+  separate machine, not a path to create or substitute inside the cloud workspace.
+- When a local execution connection is available, inspect its branch and working
+  tree, then fast-forward it to the published changes. Preserve uncommitted work
+  and report conflicts or divergence instead of overwriting them.
+- Cloud execution alone cannot update that macOS directory. If no local execution
+  connection is available, complete the GitHub push, clearly report local sync as
+  pending, and provide the exact `git pull --ff-only` command for the local checkout.
+- Verify the published commit and local commit separately. Never describe pushing
+  to GitHub as proof that the local checkout was updated. Keep regenerable bulk
+  datasets, caches, and virtual environments out of Git as described below.
+
+## Teaching style
+
+- Put a plain-language explanatory comment above every non-import Python code
+  line, including source, scripts, tests, and notebook code cells. Explain the
+  purpose and Python behavior for readers who do not know the language.
+- Include continuation lines and closing delimiters. Existing docstrings and
+  multiline string contents are explanatory text or data, not executable lines;
+  do not insert comments inside them or alter benchmark fixtures.
+- Preserve this convention when adding or changing code. Prefer clear variable
+  names and short statements over densely packed expressions.
 
 ## Environment and checks
 
@@ -18,6 +50,12 @@ structural checks only. Single stuck-at simulation and ML experiments remain ope
   comparison in results/c17_validation.json.
 - Execute notebooks using this environment and save their outputs. The first
   walkthrough is notebooks/01_circuit_simulation.ipynb.
+- Install the independent reference tool with `bash scripts/setup_iverilog.sh`
+  on Linux x86-64, or use a system Icarus Verilog installation (`iverilog`, `vvp`).
+- Run `.venv/bin/python scripts/validate_faults.py` after changing simulation or
+  reference code. The pilot rejects validation reports with stale source hashes.
+- Run `.venv/bin/python scripts/run_pilot.py` to regenerate labels and coverage
+  diagnostics, or execute notebooks/02_fault_simulation_and_pilot.ipynb.
 - Run meaningful checks after changes to parsing, Boolean logic, or fault semantics.
   Report what was actually verified and what remains unverified.
 
@@ -33,7 +71,8 @@ structural checks only. Single stuck-at simulation and ML experiments remain ope
 - Use independent reference patterns for empirical rare-fault definitions.
 - Keep c499 and c1355 grouped during validation; reserve c1908 for final evaluation.
 - Distinguish structural checks, fault-free reference checks, and independent
-  fault-simulator validation. The present c17 check does not validate fault labels.
+  fault-simulator validation. c432 checks are sampled, not exhaustive. The informed
+  coverage references require complete labels and are not deployable ML rankings.
 - Keep large regenerable data and .venv out of Git. Commit scripts, configuration,
   source provenance, notebooks with relevant outputs, and small result summaries.
 - Do not assume or claim that ML improves coverage or runtime before measuring it.

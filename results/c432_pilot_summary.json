@@ -1,0 +1,117 @@
+{
+  "circuit": "c432",
+  "candidate_count": 1000,
+  "candidate_seed": 20261109,
+  "generator": "Python random.Random(seed).randrange(2), input declaration order",
+  "fault_model": "docs/fault-model.md version 1",
+  "fault_count": 864,
+  "unique_patterns": 1000,
+  "zero_detection_patterns": 0,
+  "detected_faults": 853,
+  "undetected_faults": 11,
+  "coverage_percent": 98.72685185185185,
+  "source_sha256": {
+    "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
+    "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
+    "src/dft_effectiveness/faults.py": "0c435c0abcc8a4f1e49b2ef9443ca606d96d3effe1110730a2b1656a35ba91db",
+    "scripts/iverilog_reference.py": "f941ed516f1e8077b54f0d3adf19fc3961befe32429972f8a3f9692a0f25d2c5",
+    "scripts/validate_faults.py": "152665f2bbcd2d6416c02e4b24abcff8ea94aacbccce998c060030e869700a11",
+    "tests/fixtures/gates_and_branches.bench": "3e9584c6ef43c821a38070f7ac356480859bc8215ec7d1ee3d1e5b7de32d3492"
+  },
+  "netlist_sha256": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
+  "labels_sha256_excluding_timing": "6fa36fb97598b69e1aa9aca79292e1ba93d275caa6a7ee362af80cd9609b362a",
+  "labeling_seconds": 43.113460621010745,
+  "count_order_seconds": 0.00026100700779352337,
+  "greedy_order_seconds": 0.7607414740050444,
+  "random_order_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "coverage_counts_at_budget": {
+    "1": {
+      "random_mean": 94.8,
+      "random_min": 54,
+      "random_max": 138,
+      "known_count": 193,
+      "greedy": 193
+    },
+    "10": {
+      "random_mean": 422.7,
+      "random_min": 345,
+      "random_max": 514,
+      "known_count": 457,
+      "greedy": 669
+    },
+    "25": {
+      "random_mean": 629.2666666666667,
+      "random_min": 567,
+      "random_max": 675,
+      "known_count": 627,
+      "greedy": 823
+    },
+    "50": {
+      "random_mean": 742.5666666666667,
+      "random_min": 701,
+      "random_max": 772,
+      "known_count": 662,
+      "greedy": 853
+    },
+    "100": {
+      "random_mean": 798.7,
+      "random_min": 774,
+      "random_max": 824,
+      "known_count": 788,
+      "greedy": 853
+    },
+    "250": {
+      "random_mean": 834.4333333333333,
+      "random_min": 809,
+      "random_max": 849,
+      "known_count": 839,
+      "greedy": 853
+    },
+    "500": {
+      "random_mean": 850.6333333333333,
+      "random_min": 842,
+      "random_max": 853,
+      "known_count": 851,
+      "greedy": 853
+    },
+    "1000": {
+      "random_mean": 853.0,
+      "random_min": 853,
+      "random_max": 853,
+      "known_count": 853,
+      "greedy": 853
+    }
+  },
+  "limitations": "One candidate pool; informed references use complete fault labels. No ML, rare-fault labels, feature costs, or speedup claim."
+}
