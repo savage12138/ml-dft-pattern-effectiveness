@@ -37,6 +37,9 @@ pilot compares random and informed coverage orderings. ML experiments remain ope
   do not insert comments inside them or alter benchmark fixtures.
 - Preserve this convention when adding or changing code. Prefer clear variable
   names and short statements over densely packed expressions.
+- In displayed circuit equations, use a centered dot (`\cdot`) for AND, a plus
+  sign for OR, and an overbar (`\overline{...}`) for inversion. Explain that these
+  are Boolean operations rather than ordinary arithmetic when introducing them.
 
 ## Environment and checks
 

@@ -149,6 +149,8 @@ Completed:
   and rejects malformed wiring, cycles, unknown gates, and invalid gate arities.
 - Implemented fault-free, two-valued, zero-delay combinational logic simulation.
 - Compared every c17 input pattern with independently simplified Boolean equations.
+- Added the complete [c17 schematic](results/c17_circuit.svg) and dot/plus/overbar
+  equation derivations to notebook 01; regenerate the figure with `python scripts/draw_c17.py`.
 - Checked c432's structure at this initial milestone; the later milestone below
   adds sampled independent checks of both healthy and faulty outputs.
 
