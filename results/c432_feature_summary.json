@@ -1,0 +1,388 @@
+{
+  "schema_version": "dft_features_v1",
+  "circuit": "c432",
+  "netlist_sha256": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
+  "input_order": [
+    "1",
+    "4",
+    "8",
+    "11",
+    "14",
+    "17",
+    "21",
+    "24",
+    "27",
+    "30",
+    "34",
+    "37",
+    "40",
+    "43",
+    "47",
+    "50",
+    "53",
+    "56",
+    "60",
+    "63",
+    "66",
+    "69",
+    "73",
+    "76",
+    "79",
+    "82",
+    "86",
+    "89",
+    "92",
+    "95",
+    "99",
+    "102",
+    "105",
+    "108",
+    "112",
+    "115"
+  ],
+  "output_order": [
+    "223",
+    "329",
+    "370",
+    "421",
+    "430",
+    "431",
+    "432"
+  ],
+  "candidate_count": 1000,
+  "candidate_seed": 20261109,
+  "generator": "Python random.Random(seed).randrange(2), input declaration order",
+  "unique_patterns": 1000,
+  "candidates_sha256": "58067a9fe63c0b8a8bef2bda59f5131d997526b1d1084d137c3c003abc4075b4",
+  "feature_count": 35,
+  "feature_names": [
+    "input_count",
+    "output_count",
+    "gate_count",
+    "signal_count",
+    "max_depth",
+    "mean_gate_fanin",
+    "mean_signal_fanout",
+    "fanout_signal_fraction",
+    "gate_fraction_and",
+    "gate_fraction_nand",
+    "gate_fraction_or",
+    "gate_fraction_nor",
+    "gate_fraction_xor",
+    "gate_fraction_xnor",
+    "gate_fraction_not",
+    "gate_fraction_buf",
+    "depth_fraction_early",
+    "depth_fraction_middle",
+    "depth_fraction_late",
+    "input_one_fraction",
+    "gate_output_one_fraction",
+    "output_one_fraction",
+    "fanout_weighted_one_fraction",
+    "depth_weighted_one_fraction",
+    "gate_one_fraction_and",
+    "gate_one_fraction_nand",
+    "gate_one_fraction_or",
+    "gate_one_fraction_nor",
+    "gate_one_fraction_xor",
+    "gate_one_fraction_xnor",
+    "gate_one_fraction_not",
+    "gate_one_fraction_buf",
+    "depth_one_fraction_early",
+    "depth_one_fraction_middle",
+    "depth_one_fraction_late"
+  ],
+  "metadata_columns": [
+    "pattern_id",
+    "inputs"
+  ],
+  "static_feature_names": [
+    "input_count",
+    "output_count",
+    "gate_count",
+    "signal_count",
+    "max_depth",
+    "mean_gate_fanin",
+    "mean_signal_fanout",
+    "fanout_signal_fraction",
+    "gate_fraction_and",
+    "gate_fraction_nand",
+    "gate_fraction_or",
+    "gate_fraction_nor",
+    "gate_fraction_xor",
+    "gate_fraction_xnor",
+    "gate_fraction_not",
+    "gate_fraction_buf",
+    "depth_fraction_early",
+    "depth_fraction_middle",
+    "depth_fraction_late"
+  ],
+  "pattern_feature_names": [
+    "input_one_fraction",
+    "gate_output_one_fraction",
+    "output_one_fraction",
+    "fanout_weighted_one_fraction",
+    "depth_weighted_one_fraction",
+    "gate_one_fraction_and",
+    "gate_one_fraction_nand",
+    "gate_one_fraction_or",
+    "gate_one_fraction_nor",
+    "gate_one_fraction_xor",
+    "gate_one_fraction_xnor",
+    "gate_one_fraction_not",
+    "gate_one_fraction_buf",
+    "depth_one_fraction_early",
+    "depth_one_fraction_middle",
+    "depth_one_fraction_late"
+  ],
+  "constant_columns": [
+    "input_count",
+    "output_count",
+    "gate_count",
+    "signal_count",
+    "max_depth",
+    "mean_gate_fanin",
+    "mean_signal_fanout",
+    "fanout_signal_fraction",
+    "gate_fraction_and",
+    "gate_fraction_nand",
+    "gate_fraction_or",
+    "gate_fraction_nor",
+    "gate_fraction_xor",
+    "gate_fraction_xnor",
+    "gate_fraction_not",
+    "gate_fraction_buf",
+    "depth_fraction_early",
+    "depth_fraction_middle",
+    "depth_fraction_late",
+    "gate_one_fraction_or",
+    "gate_one_fraction_xnor",
+    "gate_one_fraction_buf"
+  ],
+  "column_statistics": {
+    "input_count": {
+      "minimum": 36.0,
+      "maximum": 36.0,
+      "mean": 36.0,
+      "unique_values": 1
+    },
+    "output_count": {
+      "minimum": 7.0,
+      "maximum": 7.0,
+      "mean": 7.0,
+      "unique_values": 1
+    },
+    "gate_count": {
+      "minimum": 160.0,
+      "maximum": 160.0,
+      "mean": 160.0,
+      "unique_values": 1
+    },
+    "signal_count": {
+      "minimum": 196.0,
+      "maximum": 196.0,
+      "mean": 196.0,
+      "unique_values": 1
+    },
+    "max_depth": {
+      "minimum": 17.0,
+      "maximum": 17.0,
+      "mean": 17.0,
+      "unique_values": 1
+    },
+    "mean_gate_fanin": {
+      "minimum": 2.1,
+      "maximum": 2.1,
+      "mean": 2.1,
+      "unique_values": 1
+    },
+    "mean_signal_fanout": {
+      "minimum": 1.75,
+      "maximum": 1.75,
+      "mean": 1.75,
+      "unique_values": 1
+    },
+    "fanout_signal_fraction": {
+      "minimum": 0.45408163265306123,
+      "maximum": 0.45408163265306123,
+      "mean": 0.45408163265306123,
+      "unique_values": 1
+    },
+    "gate_fraction_and": {
+      "minimum": 0.025,
+      "maximum": 0.025,
+      "mean": 0.025,
+      "unique_values": 1
+    },
+    "gate_fraction_nand": {
+      "minimum": 0.49375,
+      "maximum": 0.49375,
+      "mean": 0.49375,
+      "unique_values": 1
+    },
+    "gate_fraction_or": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "unique_values": 1
+    },
+    "gate_fraction_nor": {
+      "minimum": 0.11875,
+      "maximum": 0.11875,
+      "mean": 0.11875,
+      "unique_values": 1
+    },
+    "gate_fraction_xor": {
+      "minimum": 0.1125,
+      "maximum": 0.1125,
+      "mean": 0.1125,
+      "unique_values": 1
+    },
+    "gate_fraction_xnor": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "unique_values": 1
+    },
+    "gate_fraction_not": {
+      "minimum": 0.25,
+      "maximum": 0.25,
+      "mean": 0.25,
+      "unique_values": 1
+    },
+    "gate_fraction_buf": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "unique_values": 1
+    },
+    "depth_fraction_early": {
+      "minimum": 0.41875,
+      "maximum": 0.41875,
+      "mean": 0.41875,
+      "unique_values": 1
+    },
+    "depth_fraction_middle": {
+      "minimum": 0.36875,
+      "maximum": 0.36875,
+      "mean": 0.36875,
+      "unique_values": 1
+    },
+    "depth_fraction_late": {
+      "minimum": 0.2125,
+      "maximum": 0.2125,
+      "mean": 0.2125,
+      "unique_values": 1
+    },
+    "input_one_fraction": {
+      "minimum": 0.2222222222222222,
+      "maximum": 0.7777777777777778,
+      "mean": 0.5011388888888889,
+      "unique_values": 20
+    },
+    "gate_output_one_fraction": {
+      "minimum": 0.475,
+      "maximum": 0.70625,
+      "mean": 0.5605625,
+      "unique_values": 34
+    },
+    "output_one_fraction": {
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "mean": 0.6695714285714286,
+      "unique_values": 8
+    },
+    "fanout_weighted_one_fraction": {
+      "minimum": 0.5451895043731778,
+      "maximum": 0.6297376093294461,
+      "mean": 0.5929533527696793,
+      "unique_values": 27
+    },
+    "depth_weighted_one_fraction": {
+      "minimum": 0.4946902654867257,
+      "maximum": 0.7451327433628319,
+      "mean": 0.6047849557522124,
+      "unique_values": 213
+    },
+    "gate_one_fraction_and": {
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "mean": 0.1865,
+      "unique_values": 5
+    },
+    "gate_one_fraction_nand": {
+      "minimum": 0.569620253164557,
+      "maximum": 0.9620253164556962,
+      "mean": 0.7608101265822785,
+      "unique_values": 32
+    },
+    "gate_one_fraction_or": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "unique_values": 1
+    },
+    "gate_one_fraction_nor": {
+      "minimum": 0.0,
+      "maximum": 0.6842105263157895,
+      "mean": 0.2784736842105263,
+      "unique_values": 14
+    },
+    "gate_one_fraction_xor": {
+      "minimum": 0.1111111111111111,
+      "maximum": 1.0,
+      "mean": 0.3458333333333333,
+      "unique_values": 14
+    },
+    "gate_one_fraction_xnor": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "unique_values": 1
+    },
+    "gate_one_fraction_not": {
+      "minimum": 0.15,
+      "maximum": 0.7,
+      "mean": 0.43310000000000004,
+      "unique_values": 19
+    },
+    "gate_one_fraction_buf": {
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "unique_values": 1
+    },
+    "depth_one_fraction_early": {
+      "minimum": 0.3283582089552239,
+      "maximum": 0.6716417910447762,
+      "mean": 0.4602238805970149,
+      "unique_values": 24
+    },
+    "depth_one_fraction_middle": {
+      "minimum": 0.5084745762711864,
+      "maximum": 0.7966101694915254,
+      "mean": 0.6254915254237289,
+      "unique_values": 14
+    },
+    "depth_one_fraction_late": {
+      "minimum": 0.5,
+      "maximum": 0.7647058823529411,
+      "mean": 0.6456176470588235,
+      "unique_values": 10
+    }
+  },
+  "source_sha256": {
+    "src/dft_effectiveness/features.py": "9bcfddc7234a471c5c657255d0a6d14e6a515a1291128191181c0bdfb3593606",
+    "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
+    "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
+    "scripts/extract_features.py": "07ba61b028130ddb0ed535e758ec0394e9174084d1e4598c62b4060dbd62c7a7"
+  },
+  "feature_csv_sha256": "c3e066a2e8f6d811ad40889f25566bf6ed8f04f5e0d1a4182b2a993b3043cd7d",
+  "python": "3.12.14",
+  "topology_preparation_seconds": 0.00024156400013453094,
+  "feature_extraction_seconds": 0.12423298099338353,
+  "median_pattern_seconds": 0.00011658999983410467,
+  "timing_scope": "FeatureExtractor.extract calls, including healthy simulation; excludes parsing, candidate generation, separately reported topology preparation, diagnostics, and file I/O.",
+  "feature_inputs": "Circuit structure and the current primary-input vector only; no fault labels, fault lists, or population-fitted statistics.",
+  "limitations": "No model, split, scaling, feature selection, rare-fault label, or predictive-quality evaluation. Pool statistics are descriptive; fit learned transforms on training data only."
+}

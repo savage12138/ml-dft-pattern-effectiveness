@@ -7,7 +7,9 @@ single stuck-at stem/branch simulation under docs/fault-model.md. `detect_faults
 is deductive by default; `simulate_fault` and `detect_faults_serial` remain serial
 references for inspection and verification. c17 has exhaustive
 independent Verilog checks; c432 has sampled checks. The first 1,000-pattern c432
-pilot compares random and informed coverage orderings. ML experiments remain open.
+pilot compares random and informed coverage orderings. Feature schema v1 provides
+35 label-independent numeric columns; see docs/features.md and notebook 03.
+ML experiments remain open.
 
 ## GitHub and local synchronization
 
@@ -61,6 +63,9 @@ pilot compares random and informed coverage orderings. ML experiments remain ope
   reference code. The pilot rejects validation reports with stale source hashes.
 - Run `.venv/bin/python scripts/run_pilot.py` to regenerate labels and coverage
   diagnostics, or execute notebooks/02_fault_simulation_and_pilot.ipynb.
+- Run `.venv/bin/python scripts/extract_features.py` to regenerate the 1,000-row
+  c432 feature CSV and compact summary, or execute notebooks/03_feature_extraction.ipynb.
+  This pipeline requires no label files and does not run fault simulation.
 - Run `.venv/bin/python scripts/benchmark_fault_simulators.py` for paired serial
   versus deductive timings with full detection-set equality checks. Describe its
   measured workload and environment; do not generalize the speed ratio to ML gains.
@@ -72,6 +77,10 @@ pilot compares random and informed coverage orderings. ML experiments remain ope
 - Preserve the original bytes of data/raw/*.bench and their recorded checksums.
 - Preserve primary-input and primary-output declaration order.
 - Do not derive candidate features from candidate fault-simulation results.
+- Select model columns using the explicit FEATURE_NAMES whitelist; candidate IDs
+  and raw input strings are metadata. Verify actual IDs and bit strings before
+  joining labels. Fit learned transforms only on training data; extraction does
+  not fit scalers, selectors, models, or empirical rarity statistics.
 - Retain every candidate and its complete detected-fault set when labeling;
   cross-pattern fault dropping would make per-pattern labels order-dependent.
 - Define the fault universe, fanout-branch handling, and collapsing policy before

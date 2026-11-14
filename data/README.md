@@ -5,8 +5,8 @@
 Downloaded on **2026-11-07** (America/New_York) from the
 [USC SPORT Lab circuit benchmark collection](https://sportlab.usc.edu/~msabrishami/benchmarks.html).
 These are circuit descriptions, not labeled pattern-effectiveness datasets.
-The pilot generates candidate patterns and fault-simulation labels separately;
-feature extraction remains a later step.
+The pilot generates candidate patterns and fault-simulation labels separately.
+The feature pipeline uses only the circuit and current candidate input bits.
 
 | Circuit | Role | Inputs | Outputs | Gate definitions | Original file / download |
 | --- | --- | ---: | ---: | ---: | --- |
@@ -83,5 +83,22 @@ change. The serial detector remains available for exact set comparisons.
   pool. It is not the future rare-fault reference sample.
 
 Do not filter duplicate or ineffective patterns or remove already-detected faults
-from later labels. No feature columns, trained-model predictions, or rare-fault
-labels are present yet. Undetected faults are retained in the coverage denominator.
+from later labels. Undetected faults are retained in the coverage denominator.
+Trained-model predictions and rare-fault labels are not present yet.
+
+Generate features separately with `.venv/bin/python scripts/extract_features.py`:
+
+- `processed/c432_features.csv`: the same 1,000 candidates in the same order,
+  with `pattern_id` and `inputs` metadata plus 35 numeric feature columns.
+  Read `inputs` as text to preserve leading zeros. Use the explicit `FEATURE_NAMES`
+  whitelist to form model inputs, excluding IDs, raw vectors, and any future labels.
+- `processed/c432_features_metadata.json`: schema, hashes of source code, netlist,
+  candidates, and CSV, plus descriptive column statistics and extraction timing.
+- The identical [compact report](../results/c432_feature_summary.json) is versioned.
+  See the [feature definitions](../docs/features.md) and
+  [walkthrough](../notebooks/03_feature_extraction.ipynb) for interpretation.
+
+Feature generation regenerates input vectors from the pilot seed and input order;
+it does not read label files or simulate faults. Verify both candidate IDs and bit
+strings, along with source and generation settings, before any later label join.
+No scaling, feature selection, splitting, or model fitting occurs in extraction.

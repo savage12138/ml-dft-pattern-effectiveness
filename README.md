@@ -12,8 +12,10 @@ are implemented. Independent Icarus Verilog checks cover every c17 pattern, a
 separate c432 reference sample, and a small all-gates/branch fixture. The original
 [fault-free walkthrough](notebooks/01_circuit_simulation.ipynb) and the new
 [fault simulation and pilot walkthrough](notebooks/02_fault_simulation_and_pilot.ipynb)
-contain executed results. Features, trained ML models, rare-fault analysis, and
-the demonstration application remain to be built.
+contain executed results. A label-independent feature extractor now generates
+35 numeric features for all 1,000 c432 candidates; see the executed
+[feature walkthrough](notebooks/03_feature_extraction.ipynb). Trained ML models,
+rare-fault analysis, and the demonstration application remain to be built.
 
 Python source, scripts, tests, and notebook cells include explanatory comments
 above every non-import code line. Existing docstrings and multiline text/data
@@ -38,7 +40,7 @@ Use Python **3.12** and a project-local virtual environment. The committed
 `requirements-lock.txt` records the resolved environment, including notebook,
 demo, and development dependencies. It was generated on macOS with Apple Silicon;
 the macOS-only `appnope` dependency has a platform marker. Package imports, tests,
-lint, and both notebooks have also been verified in this Linux cloud environment.
+lint, and the notebooks have also been verified in this Linux cloud environment.
 
 For a fresh clone:
 
@@ -269,7 +271,8 @@ Coverage uses the entire 864-fault denominator. The random baseline summarizes
 Known-count sorting and greedy new-coverage ordering use post-simulation labels
 and are informed diagnostics. Greedy is not guaranteed globally optimal. These
 curves do not establish ML benefit or runtime savings. Reported runtimes are
-machine-dependent; feature extraction and inference have not been implemented.
+machine-dependent; the feature milestone below measures extraction separately,
+and model inference remains future work.
 
 The saved pilot detects **853/864 faults (98.73%)** across 1,000 candidates. The
 remaining 11 are undetected by this pool, not proven untestable. At 50 patterns,
@@ -278,8 +281,8 @@ known-count ordering covers 662 faults, compared with a random-order mean of
 not necessarily prioritize complementary patterns well; evaluate actual unique
 coverage when choosing the ML objective. These observations concern this one pool.
 
-Next: add inexpensive input/fault-free features, structural-heuristic rankings,
-and held-out ridge/tree experiments. Expand to the other development circuits,
+Next: add structural-heuristic rankings and held-out ridge/tree experiments
+using the features below. Expand to the other development circuits,
 define rarity from a separate reference sample, and keep c1908 reserved for the
 final evaluation. Gradio is installed, but no demo application exists yet.
 
@@ -290,6 +293,31 @@ equality. Timings include healthy evaluation and detection-set construction, but
 exclude parsing, initial universe enumeration, equality checks, and file I/O.
 Notebook 02 displays the report. This measures simulator implementation performance;
 it does not demonstrate any ML-ranking benefit or guarantee the same ratio on other circuits.
+
+## Feature extraction milestone
+
+The [versioned feature schema](docs/features.md) defines 35 columns using circuit
+structure, the candidate's input bits, and one healthy simulation: 19 topology
+columns and 16 pattern-dependent summaries. It includes input/output one-fractions,
+gate-type and depth-group statistics, and fanout/depth-weighted healthy values.
+It accepts no fault labels and fits no population statistics. Every candidate is
+retained, including duplicates if present. No model is trained at this milestone.
+
+```bash
+# Regenerate the same 1,000 c432 candidates and extract features without reading labels.
+.venv/bin/python scripts/extract_features.py
+# Execute the beginner walkthrough and save its tables and distribution figure.
+.venv/bin/jupyter nbconvert --to notebook --execute --inplace notebooks/03_feature_extraction.ipynb
+```
+
+The bulk CSV and sidecar metadata are ignored under `data/processed/`. The
+[small summary](results/c432_feature_summary.json) records schema, source and
+candidate fingerprints, column diagnostics, and extraction runtime. Use
+`FEATURE_NAMES` to select numeric model inputs; `pattern_id` and raw `inputs`
+are metadata. All 35 columns remain in the table, including constants; future
+learned transformations must use training data only. See the
+[executed notebook](notebooks/03_feature_extraction.ipynb) for a hand-calculated
+example and [label-free distributions](results/c432_feature_distributions.png).
 
 ## Git workflow
 
