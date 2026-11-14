@@ -264,6 +264,8 @@ def main():
         "generator": "Python random.Random(seed).randrange(2), input declaration order",
         # Set the 'fault_model' field to the corresponding value or calculation.
         "fault_model": "docs/fault-model.md version 1",
+        # Identify the default algorithm used to generate this run's complete detection sets.
+        "fault_simulator": "deductive fault-list propagation",
         # Record the full modeled fault count used as the coverage denominator.
         "fault_count": denominator,
         # Set the 'unique_patterns' field to the corresponding value or calculation.

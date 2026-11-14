@@ -2,8 +2,10 @@
 
 This ECE 8803 study ranks candidate DFT test patterns before exhaustive fault
 simulation. Read README.md and data/README.md for the scope and current status.
-The implementation includes a BENCH loader, fault-free simulation, and single
-stuck-at stem/branch simulation under docs/fault-model.md. c17 has exhaustive
+The implementation includes a BENCH loader, fault-free simulation, and deductive
+single stuck-at stem/branch simulation under docs/fault-model.md. `detect_faults`
+is deductive by default; `simulate_fault` and `detect_faults_serial` remain serial
+references for inspection and verification. c17 has exhaustive
 independent Verilog checks; c432 has sampled checks. The first 1,000-pattern c432
 pilot compares random and informed coverage orderings. ML experiments remain open.
 
@@ -59,6 +61,9 @@ pilot compares random and informed coverage orderings. ML experiments remain ope
   reference code. The pilot rejects validation reports with stale source hashes.
 - Run `.venv/bin/python scripts/run_pilot.py` to regenerate labels and coverage
   diagnostics, or execute notebooks/02_fault_simulation_and_pilot.ipynb.
+- Run `.venv/bin/python scripts/benchmark_fault_simulators.py` for paired serial
+  versus deductive timings with full detection-set equality checks. Describe its
+  measured workload and environment; do not generalize the speed ratio to ML gains.
 - Run meaningful checks after changes to parsing, Boolean logic, or fault semantics.
   Report what was actually verified and what remains unverified.
 

@@ -8,7 +8,13 @@ from pathlib import Path
 
 from iverilog_reference import reference_outputs
 
-from dft_effectiveness import fault_universe, read_bench, simulate, simulate_fault
+from dft_effectiveness import (
+    deductive_output_faults,
+    fault_universe,
+    read_bench,
+    simulate,
+    simulate_fault,
+)
 
 
 # Tie validation evidence to the exact simulator and independent reference source files.
@@ -27,7 +33,7 @@ def source_hashes(root):
         "scripts/validate_faults.py",
         # Include this literal name or text in the surrounding collection.
         "tests/fixtures/gates_and_branches.bench",
-    # Finish the ordered collection of entries begun above.
+        # Finish the ordered collection of entries begun above.
     ]
     # Hash file bytes so changed implementations must be validated again before labeling.
     return {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in paths}
@@ -61,42 +67,58 @@ def validate(source, patterns, root):
         healthy_values = simulate(circuit, bits)
         # Observe its healthy primary outputs in declaration order.
         healthy = tuple(healthy_values[signal] for signal in circuit.outputs)
+        # Run one deductive pass to find which faults flip each observed output.
+        output_lists = deductive_output_faults(circuit, bits)
         # Prepare a fresh list of detected identifiers for this pattern alone.
         detected = []
         # Include healthy mode (-1) as well as each independently enumerated fault.
         for fault_id in range(-1, len(identifiers)):
-            # Compute the production output vector for the selected mode.
-            actual = (
+            # Compute the retained serial reference output vector for the selected mode.
+            serial = (
                 # Use this current value in the surrounding expression.
                 healthy
                 # Keep this value only when the condition in the expression is satisfied.
                 if fault_id == -1
                 # Choose this alternative value when the preceding condition is false.
                 else simulate_fault(circuit, bits, faults[identifiers[fault_id]])
+                # Close the function arguments or grouped expression begun above.
+            )
+            # Healthy mode has no activated fault; other modes use the independent identifier.
+            fault = None if fault_id == -1 else faults[identifiers[fault_id]]
+            # Reconstruct the faulty vector by flipping outputs whose deductive lists contain it.
+            deductive = tuple(
+                # Supply the next value or argument in the operation begun above.
+                bit ^ int(fault in output_lists[name])
+                # Generate one item for each value in this sequence.
+                for name, bit in zip(circuit.outputs, healthy, strict=True)
             # Close the function arguments or grouped expression begun above.
             )
             # Retrieve the separately simulated native-Verilog output vector.
             reference = expected[(pattern_id, fault_id)]
             # Count every healthy and faulty output-vector comparison.
             comparisons += 1
-            # Record mismatches using readable input, fault, and output information.
-            if actual != reference:
-                # Preserve evidence for reproducing an individual failing case.
-                mismatches.append(
-                    # Begin a dictionary that associates field names with their values.
-                    {
-                        # Set the 'pattern' field to the corresponding value or calculation.
-                        "pattern": list(bits),
-                        # Set the 'fault' field to the corresponding value or calculation.
-                        "fault": "healthy" if fault_id == -1 else identifiers[fault_id],
-                        # Set the 'python' field to the corresponding value or calculation.
-                        "python": actual,
-                        # Set the 'verilog' field to the corresponding value or calculation.
-                        "verilog": reference,
-                    # Finish the named collection of fields begun above.
-                    }
-                # Close the function arguments or grouped expression begun above.
-                )
+            # Compare both Python algorithms with the separately evaluated Verilog model.
+            for engine, actual in (("deductive", deductive), ("serial", serial)):
+                # Record each disagreement with its algorithm name for diagnosis.
+                if actual != reference:
+                    # Preserve the complete input, fault identity, and conflicting output vectors.
+                    mismatches.append(
+                        # Begin a dictionary that associates field names with their values.
+                        {
+                            # Set the 'engine' field to the corresponding value or calculation.
+                            "engine": engine,
+                            # Set the 'pattern' field to the corresponding value or calculation.
+                            "pattern": list(bits),
+                            # Set the 'fault' field to the corresponding value or calculation.
+                            "fault": "healthy" if fault_id == -1 else identifiers[fault_id],
+                            # Set the 'python' field to the corresponding value or calculation.
+                            "python": actual,
+                            # Set the 'verilog' field to the corresponding value or calculation.
+                            "verilog": reference,
+                        # Finish the named collection of fields begun above.
+                        }
+                    # Close the function arguments or grouped expression begun above.
+                    )
             # Count a fault only when the independent reference observes an output change.
             if fault_id >= 0 and reference != expected[(pattern_id, -1)]:
                 # Retain the full set of detections, even if earlier patterns detected them.
@@ -119,6 +141,12 @@ def validate(source, patterns, root):
         "fault_count": len(faults),
         # Set the 'output_vectors_compared' field to the corresponding value or calculation.
         "output_vectors_compared": comparisons,
+        # Clarify that each algorithm was compared on all of the cases counted above.
+        "comparison_scope": "output_vectors_compared per engine, including healthy mode",
+        # Record independent success or failure for the default deductive implementation.
+        "deductive_mismatch_count": sum(row["engine"] == "deductive" for row in mismatches),
+        # Record independent success or failure for the retained serial reference.
+        "serial_mismatch_count": sum(row["engine"] == "serial" for row in mismatches),
         # Record how many output comparisons disagreed with the independent reference.
         "mismatch_count": len(mismatches),
         # Set the 'mismatches' field to the corresponding value or calculation.
@@ -129,11 +157,11 @@ def validate(source, patterns, root):
         "unique_faults_detected": len(
             # Supply the next value or argument in the operation begun above.
             set().union(*(set(row["detected_faults"]) for row in detections))
-        # Close the function arguments or grouped expression begun above.
+            # Close the function arguments or grouped expression begun above.
         ),
         # Set the 'pattern_detections' field to the corresponding value or calculation.
         "pattern_detections": detections,
-    # Finish the named collection of fields begun above.
+        # Finish the named collection of fields begun above.
     }
 
 
@@ -144,8 +172,10 @@ def main():
     # Read the committed source checksums before accepting any benchmark content.
     hashes = dict(
         # Supply the next value or argument in the operation begun above.
-        line.split()[::-1] for line in (root / "data/raw/SHA256SUMS").read_text().splitlines()
-    # Close the function arguments or grouped expression begun above.
+        line.split()[::-1]
+        # Generate one item for each value in this sequence.
+        for line in (root / "data/raw/SHA256SUMS").read_text().splitlines()
+        # Close the function arguments or grouped expression begun above.
     )
     # Fix a reference-only seed that differs from the later pilot candidate seed.
     seed = 99173
@@ -159,7 +189,7 @@ def main():
         "c432": [(0,) * 36, (1,) * 36]
         # Append these additional values to the expression on the preceding line.
         + [tuple(rng.randrange(2) for _ in range(36)) for _ in range(64)],
-    # Finish the named collection of fields begun above.
+        # Finish the named collection of fields begun above.
     }
     # Remember whether either circuit disagreed with the independent reference.
     failed = False
@@ -183,7 +213,7 @@ def main():
             if name == "c17"
             # Choose this alternative value when the preceding condition is false.
             else "Two extremes plus 64 seeded random patterns; not exhaustive"
-        # Close the function arguments or grouped expression begun above.
+            # Close the function arguments or grouped expression begun above.
         )
         # Record a seed only for the circuit whose reference sample is random.
         report["reference_seed"] = None if name == "c17" else seed
@@ -203,7 +233,7 @@ def main():
             f"{report['output_vectors_compared']} output comparisons, {report['mismatch_count']} mismatches.",
             # Configure this call's flush option.
             flush=True,
-        # Close the function arguments or grouped expression begun above.
+            # Close the function arguments or grouped expression begun above.
         )
         # Preserve failure status even if the other circuit later passes.
         failed = failed or report["mismatch_count"] > 0
@@ -219,7 +249,7 @@ def main():
     (root / "results/gates_and_branches_fault_validation.json").write_text(
         # Supply the next value or argument in the operation begun above.
         json.dumps(fixture_report, indent=2) + "\n"
-    # Close the function arguments or grouped expression begun above.
+        # Close the function arguments or grouped expression begun above.
     )
     # Include fixture mismatches in the process's final success or failure status.
     failed = failed or fixture_report["mismatch_count"] > 0
@@ -231,7 +261,7 @@ def main():
         f"{fixture_report['mismatch_count']} mismatches.",
         # Configure this call's flush option.
         flush=True,
-    # Close the function arguments or grouped expression begun above.
+        # Close the function arguments or grouped expression begun above.
     )
     # Make automation reject any mismatch rather than merely saving a report.
     if failed:

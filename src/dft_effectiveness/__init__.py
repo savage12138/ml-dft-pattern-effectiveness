@@ -1,6 +1,13 @@
 """DFT candidate-pattern effectiveness research package."""
 
-from dft_effectiveness.faults import Fault, detect_faults, fault_universe, simulate_fault
+from dft_effectiveness.faults import (
+    Fault,
+    deductive_output_faults,
+    detect_faults,
+    detect_faults_serial,
+    fault_universe,
+    simulate_fault,
+)
 from dft_effectiveness.netlist import Circuit, Gate, NetlistError, parse_bench, read_bench
 from dft_effectiveness.simulation import simulate
 
@@ -14,8 +21,12 @@ __all__ = [
     "Gate",
     # Expose this named class or function through the package's public interface.
     "NetlistError",
+    # Expose per-output deductive lists for inspection and independent validation.
+    "deductive_output_faults",
     # Expose this named class or function through the package's public interface.
     "detect_faults",
+    # Keep the former serial implementation available as an explicit reference.
+    "detect_faults_serial",
     # Expose this named class or function through the package's public interface.
     "fault_universe",
     # Expose this named class or function through the package's public interface.

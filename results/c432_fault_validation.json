@@ -6,6 +6,9 @@
   "patterns_checked": 66,
   "fault_count": 864,
   "output_vectors_compared": 57090,
+  "comparison_scope": "output_vectors_compared per engine, including healthy mode",
+  "deductive_mismatch_count": 0,
+  "serial_mismatch_count": 0,
   "mismatch_count": 0,
   "mismatches": [],
   "fault_ids": [
@@ -878,9 +881,9 @@
   "source_sha256": {
     "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
     "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
-    "src/dft_effectiveness/faults.py": "0c435c0abcc8a4f1e49b2ef9443ca606d96d3effe1110730a2b1656a35ba91db",
+    "src/dft_effectiveness/faults.py": "0ecafc5e12fb4bf92cc6f07ba8c167ee402e4caa45cdaf6c96e53255ca19385e",
     "scripts/iverilog_reference.py": "f941ed516f1e8077b54f0d3adf19fc3961befe32429972f8a3f9692a0f25d2c5",
-    "scripts/validate_faults.py": "152665f2bbcd2d6416c02e4b24abcff8ea94aacbccce998c060030e869700a11",
+    "scripts/validate_faults.py": "3f97f6c5f26cba8a4277211f1530eecd460b1a41db64c70a3f900a173b3f2e0f",
     "tests/fixtures/gates_and_branches.bench": "3e9584c6ef43c821a38070f7ac356480859bc8215ec7d1ee3d1e5b7de32d3492"
   },
   "scope": "Two extremes plus 64 seeded random patterns; not exhaustive",

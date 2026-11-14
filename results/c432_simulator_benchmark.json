@@ -1,0 +1,41 @@
+{
+  "circuit": "c432",
+  "netlist_sha256": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
+  "source_sha256": {
+    "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
+    "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
+    "src/dft_effectiveness/faults.py": "0ecafc5e12fb4bf92cc6f07ba8c167ee402e4caa45cdaf6c96e53255ca19385e",
+    "scripts/iverilog_reference.py": "f941ed516f1e8077b54f0d3adf19fc3961befe32429972f8a3f9692a0f25d2c5",
+    "scripts/validate_faults.py": "3f97f6c5f26cba8a4277211f1530eecd460b1a41db64c70a3f900a173b3f2e0f",
+    "tests/fixtures/gates_and_branches.bench": "3e9584c6ef43c821a38070f7ac356480859bc8215ec7d1ee3d1e5b7de32d3492"
+  },
+  "benchmark_script_sha256": "bf8eba600fdb91f0c543486d9bafc775e668aaf94291789e521a14a20e0d30bc",
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "patterns_per_run": 256,
+  "pattern_seed": 20261109,
+  "fault_count": 864,
+  "repeats_per_engine": 3,
+  "seconds_by_run": {
+    "deductive": [
+      0.31780947599997944,
+      0.3178749109999899,
+      0.3278091739999809
+    ],
+    "serial": [
+      11.284452385000009,
+      11.695376906999968,
+      10.884037540000008
+    ]
+  },
+  "median_seconds": {
+    "deductive": 0.3178749109999899,
+    "serial": 11.284452385000009
+  },
+  "serial_over_deductive_ratio": 35.4996635295963,
+  "exact_pattern_set_comparisons": 1280,
+  "mismatch_count": 0,
+  "detection_sets_sha256": "9fc090f54854bdba8b399398042fd617713d5a74ce5789a2c523e8d76ab1803a",
+  "timing_scope": "Warm public detector calls, including healthy logic and full sets; excludes parsing, initial universe enumeration, verification, and I/O.",
+  "limitations": "Three runs on 256 c432 patterns in one environment; not a universal speedup or an ML benefit measurement."
+}

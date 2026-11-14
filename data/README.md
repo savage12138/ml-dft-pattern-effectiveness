@@ -67,6 +67,11 @@ their configuration belong in the repository.
 The first pilot is reproducible with `.venv/bin/python scripts/run_pilot.py` after
 successful current-source validation with `scripts/validate_faults.py`.
 
+The default label generator uses deductive fault-list propagation. The fault
+universe, candidate seed, schema, and full per-pattern labels retain the same
+meaning as the original serial pilot; only the algorithm and measured timings
+change. The serial detector remains available for exact set comparisons.
+
 - `processed/c432_pilot.jsonl`: 1,000 unfiltered candidates, seed 20261109. Each row
   has `pattern_id`, input bits in original declaration order, the complete sorted
   `detected_faults` list, `detection_count`, and `simulation_seconds`.

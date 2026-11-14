@@ -7,7 +7,7 @@ The study compares ridge regression and shallow decision trees with random order
 structural heuristics, and informed post-simulation references. It does not assume
 that ML will outperform simpler methods.
 
-**Status:** single stuck-at simulation and the first c432 labeling/coverage pilot
+**Status:** deductive single stuck-at simulation and the first c432 labeling/coverage pilot
 are implemented. Independent Icarus Verilog checks cover every c17 pattern, a
 separate c432 reference sample, and a small all-gates/branch fixture. The original
 [fault-free walkthrough](notebooks/01_circuit_simulation.ipynb) and the new
@@ -194,6 +194,15 @@ No fault collapsing or cross-pattern fault dropping is applied to this universe.
 `simulate_fault` returns primary outputs; `detect_faults` returns an immutable
 set of every fault detected by that candidate.
 
+The default detector now uses **deductive fault simulation**: evaluate healthy
+logic once, then propagate sets of faults that would flip each signal. The gate
+rules include intersection/difference for controlling inputs and symmetric
+difference for XOR/XNOR, preserving reconvergent-fanout behavior. See the
+[algorithm and propagation table](docs/fault-model.md#deductive-implementation).
+`deductive_output_faults` returns the per-output sets. `simulate_fault` still
+evaluates one explicit fault, and `detect_faults_serial` retains the original
+serial detector for validation and timing comparisons.
+
 ```python
 from dft_effectiveness import Fault, detect_faults, read_bench, simulate_fault
 
@@ -211,7 +220,8 @@ The independent reference translates raw BENCH text with a separate parser into
 native Verilog operators and single-fault switches. Icarus Verilog 12.0 evaluates
 the resulting circuit. It does not reuse the Python parser or gate evaluator.
 Checks compare fault identities, port order, healthy outputs, and every faulty
-output vector. Saved results include:
+output vector for both Python algorithms. The counts below are per algorithm;
+each report records serial and deductive mismatches separately. Saved results include:
 
 - [c17 fault validation](results/c17_fault_validation.json): all 32 input patterns,
   all 34 faults, and healthy operation: **1,120 output-vector comparisons**.
@@ -272,6 +282,14 @@ Next: add inexpensive input/fault-free features, structural-heuristic rankings,
 and held-out ridge/tree experiments. Expand to the other development circuits,
 define rarity from a separate reference sample, and keep c1908 reserved for the
 final evaluation. Gradio is installed, but no demo application exists yet.
+
+To measure the simulator change, run `.venv/bin/python scripts/benchmark_fault_simulators.py`.
+The [timing report](results/c432_simulator_benchmark.json) compares three alternating
+runs per algorithm on the same 256 seeded c432 patterns and checks exact full-set
+equality. Timings include healthy evaluation and detection-set construction, but
+exclude parsing, initial universe enumeration, equality checks, and file I/O.
+Notebook 02 displays the report. This measures simulator implementation performance;
+it does not demonstrate any ML-ranking benefit or guarantee the same ratio on other circuits.
 
 ## Git workflow
 
