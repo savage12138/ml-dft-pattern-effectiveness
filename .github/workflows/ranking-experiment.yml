@@ -1,0 +1,28 @@
+name: Ranking experiment verification
+on:
+  push:
+    branches: [codex/c432-ranking-20261123]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install the locked project environment
+        run: bash scripts/setup_environment.sh
+      - name: Check existing implementation
+        run: |
+          .venv/bin/python -m pytest -q
+          .venv/bin/ruff check src scripts tests notebooks
+          sha256sum -c data/raw/SHA256SUMS
