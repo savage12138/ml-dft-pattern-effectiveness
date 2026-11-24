@@ -1,0 +1,37 @@
+{
+  "families": [
+    [
+      "c432"
+    ],
+    [
+      "c880"
+    ],
+    [
+      "c499",
+      "c1355"
+    ]
+  ],
+  "reserved_final": "c1908",
+  "training_seeds": {
+    "c432": 20261109,
+    "c880": 20261202,
+    "c499": 20261203,
+    "c1355": 20261204
+  },
+  "evaluation_seeds": {
+    "c432": 20261211,
+    "c880": 20261212,
+    "c499": 20261213,
+    "c1355": 20261214
+  },
+  "reference_seeds": {
+    "c499": 882499,
+    "c880": 882880,
+    "c1355": 883355
+  },
+  "reference_random_count": 16,
+  "pool_size": 1000,
+  "ranking_protocol": "configs/c432_ranking_v1.json",
+  "selection": "Nested leave-one-family-out. Average validation coverage over budgets, then circuits within each family, then families equally. Break exact ties by lower analogously averaged count RMSE, then declared grid order.",
+  "timing": "Three rotating full-pool replays per outer circuit, identical scopes to c432. Random distribution seeds 0..29; only seed 0 timed."
+}

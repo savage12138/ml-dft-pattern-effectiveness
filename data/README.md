@@ -54,9 +54,29 @@ shasum -a 256 -c data/raw/SHA256SUMS
 If a checksum differs, inspect the source change before accepting a new version.
 The committed copies remain the reference versions for this project.
 
-The other proposed circuits (c499, c880, c1355, and c1908) are available from the
-same collection and will be added as the study expands.
-c1908 remains reserved for final evaluation.
+## Cross-circuit development benchmarks
+
+These three original USC SPORT Lab files were downloaded on 2026-11-23. Their
+raw bytes are pinned in a [separate checksum manifest](raw/SHA256SUMS.cross-circuit)
+to preserve the fingerprint of the original c432 experiment. Verify them from
+the repository root with `shasum -a 256 -c data/raw/SHA256SUMS.cross-circuit`.
+
+| Circuit | Inputs | Outputs | Gate definitions | Uncollapsed faults | Original BENCH file |
+| --- | ---: | ---: | ---: | ---: | --- |
+| c499 | 41 | 32 | 202 | 998 | [USC c499](https://sportlab.usc.edu/~msabrishami/files/bench/c499.bench) |
+| c880 | 60 | 26 | 383 | 1,760 | [USC c880](https://sportlab.usc.edu/~msabrishami/files/bench/c880.bench) |
+| c1355 | 41 | 32 | 546 | 2,710 | [USC c1355](https://sportlab.usc.edu/~msabrishami/files/bench/c1355.bench) |
+
+Each netlist passed structural parsing and independent native-Verilog checks of
+healthy and every single-fault output on 18 reference inputs. Complete reports
+are in `results/<circuit>_fault_validation.json`. The linked
+[cross-circuit experiment](../docs/cross-circuit.md) keeps c499 and c1355 in the
+same family for both levels of validation. The final benchmark c1908 remains sealed.
+
+The ignored directory `processed/cross_circuit_v1/<circuit>/` holds the ordered
+training labels, pre-label outer ranking snapshot, and fresh evaluation labels
+and raw replay costs. Circuit name, pool, candidate ID and bit string identify
+a row. A fault ID belongs to the universe of its own circuit.
 
 ## Generated data
 

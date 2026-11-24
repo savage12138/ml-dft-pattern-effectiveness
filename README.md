@@ -17,7 +17,8 @@ contain executed results. A label-independent feature extractor now generates
 [c432 ranking experiment](docs/ranking-experiment.md) evaluates an independent
 1,000-pattern test pool. At 50 patterns, random ordering averaged 747.87 distinct
 faults and SPE covered 732. SPE reached 98% coverage in 186 patterns versus 724
-for timed random seed 0. Multi-circuit and rare-fault analysis remain open.
+for timed random seed 0. The [cross-circuit study](docs/cross-circuit.md) evaluates
+transfer among four development circuits. c1908 remains reserved for final testing.
 
 Python source, scripts, tests, and notebook cells include explanatory comments
 above every non-import code line. Existing docstrings and multiline text/data
@@ -337,6 +338,15 @@ The [five-pool c432 replication](docs/c432-five-pools.md) applies these fixed
 models to 5,000 fresh candidates. It reports distinct coverage after 50 patterns,
 patterns and measured time to 98%, and the position of seed 0 among 30 random
 orders on each pool. Reproduce it with `.venv/bin/python scripts/repeat_c432.py`.
+
+## Cross-circuit development-family validation
+
+The [held-circuit report](docs/cross-circuit.md) compares all five rankings on
+fresh 1,000-pattern pools. The inner and outer splits both keep c499 and c1355
+together. At 50 patterns, random forest exceeded the random mean on c499
+(815 versus 775.53 faults). The random mean led on the other three circuits.
+At 98% coverage the fastest measured methods differed by circuit, and the c1355
+pool fell two faults short of the target. c1908 remains reserved for final testing.
 
 ## Git workflow
 

@@ -10,7 +10,8 @@ independent Verilog checks; c432 has sampled checks. The first 1,000-pattern c43
 pilot compares random and informed coverage orderings. Feature schema v1 provides
 35 label-independent numeric columns; see docs/features.md and notebook 03.
 The fixed c432 held-out ranking experiment is complete. See docs/ranking-experiment.md
-and executed notebook 04. Multi-circuit and empirical rare-fault experiments remain open.
+and executed notebook 04. The nested development-family study is documented in
+docs/cross-circuit.md. Reserve c1908 for final testing. Empirical rare-fault work remains open.
 
 ## GitHub and local synchronization
 
