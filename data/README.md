@@ -84,7 +84,8 @@ change. The serial detector remains available for exact set comparisons.
 
 Do not filter duplicate or ineffective patterns or remove already-detected faults
 from later labels. Undetected faults are retained in the coverage denominator.
-Trained-model predictions and rare-fault labels are not present yet.
+The pilot contains full detection sets and counts. The ranking experiment below
+adds held-out model scores. Empirical rare-fault labels remain future work.
 
 Generate features separately with `.venv/bin/python scripts/extract_features.py`:
 
@@ -102,3 +103,21 @@ Feature generation regenerates input vectors from the pilot seed and input order
 it does not read label files or simulate faults. Verify both candidate IDs and bit
 strings, along with source and generation settings, before any later label join.
 No scaling, feature selection, splitting, or model fitting occurs in extraction.
+
+## c432 ranking records
+
+Run `.venv/bin/python scripts/run_ranking_experiment.py` to regenerate the ignored
+directory `processed/c432_ranking_v1/`. IDs start at zero within each pool. Pair
+records by pool, candidate ID and full input bit string.
+
+| File | Contents |
+| --- | --- |
+| `development.jsonl` | All 1,000 ordered pilot rows with full detected-fault sets and counts. The timing-free fingerprint matches the original pilot. |
+| `test.jsonl` | All 1,000 independently drawn test rows in generation order, with the same label schema. |
+| `frozen.json` | Test IDs and bits, every learned score in input order, the four learned permutations and all 30 random permutations, written before test labeling. |
+| `evaluation.json` | Development split indices, full coverage curves and three rotating timing replays, including individual detector durations and cumulative online time. |
+
+The versioned summary records SHA-256 hashes for these four files. Label and
+candidate fingerprints exclude timings. Per-replay elapsed values and their file
+hashes are run-specific. [Methods and results](../docs/ranking-experiment.md) ·
+[Compact results](../results/c432_ranking_summary.json)

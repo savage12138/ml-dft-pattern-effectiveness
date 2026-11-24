@@ -9,7 +9,8 @@ references for inspection and verification. c17 has exhaustive
 independent Verilog checks; c432 has sampled checks. The first 1,000-pattern c432
 pilot compares random and informed coverage orderings. Feature schema v1 provides
 35 label-independent numeric columns; see docs/features.md and notebook 03.
-ML experiments remain open.
+The fixed c432 held-out ranking experiment is complete. See docs/ranking-experiment.md
+and executed notebook 04. Multi-circuit and empirical rare-fault experiments remain open.
 
 ## GitHub and local synchronization
 
@@ -69,6 +70,10 @@ ML experiments remain open.
 - Run `.venv/bin/python scripts/benchmark_fault_simulators.py` for paired serial
   versus deductive timings with full detection-set equality checks. Describe its
   measured workload and environment; do not generalize the speed ratio to ML gains.
+- Run `.venv/bin/python scripts/run_ranking_experiment.py` to regenerate c432 ranking
+  results from the fixed protocol, then execute notebook 04 to refresh its outputs.
+  Verify the original development fingerprints and pre-label test freeze. Pair each
+  random timing measurement with seed zero's coverage.
 - Run meaningful checks after changes to parsing, Boolean logic, or fault semantics.
   Report what was actually verified and what remains unverified.
 

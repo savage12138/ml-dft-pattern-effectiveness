@@ -3,9 +3,8 @@
 ECE 8803 project investigating whether inexpensive machine-learning predictions can
 prioritize candidate test patterns before exhaustive single stuck-at fault simulation.
 
-The study compares ridge regression and shallow decision trees with random ordering,
-structural heuristics, and informed post-simulation references. It does not assume
-that ML will outperform simpler methods.
+The first held-out experiment compares random ordering, ridge regression, random
+forest regression, PCA plus ridge, and SPE novelty ranking on c432.
 
 **Status:** deductive single stuck-at simulation and the first c432 labeling/coverage pilot
 are implemented. Independent Icarus Verilog checks cover every c17 pattern, a
@@ -14,8 +13,11 @@ separate c432 reference sample, and a small all-gates/branch fixture. The origin
 [fault simulation and pilot walkthrough](notebooks/02_fault_simulation_and_pilot.ipynb)
 contain executed results. A label-independent feature extractor now generates
 35 numeric features for all 1,000 c432 candidates; see the executed
-[feature walkthrough](notebooks/03_feature_extraction.ipynb). Trained ML models,
-rare-fault analysis, and the demonstration application remain to be built.
+[feature walkthrough](notebooks/03_feature_extraction.ipynb). The completed
+[c432 ranking experiment](docs/ranking-experiment.md) evaluates an independent
+1,000-pattern test pool. At 50 patterns, random ordering averaged 747.87 distinct
+faults and SPE covered 732. SPE reached 98% coverage in 186 patterns versus 724
+for timed random seed 0. Multi-circuit and rare-fault analysis remain open.
 
 Python source, scripts, tests, and notebook cells include explanatory comments
 above every non-import code line. Existing docstrings and multiline text/data
@@ -271,8 +273,8 @@ Coverage uses the entire 864-fault denominator. The random baseline summarizes
 Known-count sorting and greedy new-coverage ordering use post-simulation labels
 and are informed diagnostics. Greedy is not guaranteed globally optimal. These
 curves do not establish ML benefit or runtime savings. Reported runtimes are
-machine-dependent; the feature milestone below measures extraction separately,
-and model inference remains future work.
+machine-dependent. The held-out ranking experiment below measures feature extraction,
+model inference, ordering and prefix simulation.
 
 The saved pilot detects **853/864 faults (98.73%)** across 1,000 candidates. The
 remaining 11 are undetected by this pool, not proven untestable. At 50 patterns,
@@ -281,8 +283,8 @@ known-count ordering covers 662 faults, compared with a random-order mean of
 not necessarily prioritize complementary patterns well; evaluate actual unique
 coverage when choosing the ML objective. These observations concern this one pool.
 
-Next: add structural-heuristic rankings and held-out ridge/tree experiments
-using the features below. Expand to the other development circuits,
+The following milestones provide the features and held-out c432 rankings.
+Future work can evaluate structural heuristics, expand to other development circuits,
 define rarity from a separate reference sample, and keep c1908 reserved for the
 final evaluation. Gradio is installed, but no demo application exists yet.
 
@@ -318,6 +320,18 @@ are metadata. All 35 columns remain in the table, including constants; future
 learned transformations must use training data only. See the
 [executed notebook](notebooks/03_feature_extraction.ipynb) for a hand-calculated
 example and [label-free distributions](results/c432_feature_distributions.png).
+
+## Held-out c432 ranking experiment
+
+Run `.venv/bin/python scripts/run_ranking_experiment.py` to regenerate the fixed
+750/250 development split, fit the selected models, freeze independent test
+rankings, and verify three ordered simulation replays for each of five methods.
+All methods reached 852 of 864 faults on the complete test pool. Random forest
+had the smallest count RMSE (9.70 faults) and covered 625 distinct faults at 50
+patterns. The report gives all eight budgets and measured costs to 90%, 95% and
+98% coverage. [Experiment report](docs/ranking-experiment.md) ·
+[Executed notebook 04](notebooks/04_ml_ranking_experiment.ipynb) ·
+[Compact results](results/c432_ranking_summary.json)
 
 ## Git workflow
 
