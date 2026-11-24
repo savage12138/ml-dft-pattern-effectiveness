@@ -3,6 +3,8 @@
 ECE 8803 project investigating whether inexpensive machine-learning predictions can
 prioritize candidate test patterns before exhaustive single stuck-at fault simulation.
 
+[Read the final project report](docs/final-project-report.md) for the development comparisons, held-out c1908 results, and measured runtime at matched coverage.
+
 The first held-out experiment compares random ordering, ridge regression, random
 forest regression, PCA plus ridge, and SPE novelty ranking on c432.
 
