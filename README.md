@@ -333,6 +333,11 @@ patterns. The report gives all eight budgets and measured costs to 90%, 95% and
 [Executed notebook 04](notebooks/04_ml_ranking_experiment.ipynb) ·
 [Compact results](results/c432_ranking_summary.json)
 
+The [five-pool c432 replication](docs/c432-five-pools.md) applies these fixed
+models to 5,000 fresh candidates. It reports distinct coverage after 50 patterns,
+patterns and measured time to 98%, and the position of seed 0 among 30 random
+orders on each pool. Reproduce it with `.venv/bin/python scripts/repeat_c432.py`.
+
 ## Git workflow
 
 Run these commands from the repository root:

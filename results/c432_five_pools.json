@@ -1,0 +1,1008 @@
+{
+  "baseline_sha256": "54292aba444814e94b88941ceb138f3b251a42c83eed3e5ffcf715886e24468f",
+  "driver_sha256": "7fd4ad8424b70899a3e58666464b3b83f80015ace6df2f142258a2fd35592abe",
+  "original_freeze_sha256": "7c306562aa996f54f3e64228d3b1afd720bf2eef2950f95775d85321d24ffe46",
+  "environment": [
+    "macOS-27.2.1-arm64-arm-64bit",
+    "3.12.16",
+    "2.5.4",
+    "1.9.1"
+  ],
+  "fault_count": 864,
+  "pool_size": 1000,
+  "pool_seeds": [
+    20261125,
+    20261126,
+    20261127,
+    20261128,
+    20261129
+  ],
+  "timing_scope": "All-pool topology, extraction/matrix assembly, scoring, ordering, then prefix detector calls. Random uses seed 0 and pays only ordering and detector costs. Excludes common parsing/universe, candidate generation, offline work, evaluation labels, equality checks, coverage bookkeeping and file I/O. Three repetitions describe this machine and workload.",
+  "pools": {
+    "20261125": {
+      "unique_inputs": 1000,
+      "total_detected": 852,
+      "methods": {
+        "random": {
+          "faults_at_50": 765,
+          "at_98_percent": {
+            "patterns": 472,
+            "detected": 847,
+            "seconds": [
+              0.508770207175985,
+              0.48386569949798286,
+              0.4812301682541147
+            ],
+            "median_seconds": 0.48386569949798286
+          }
+        },
+        "ridge": {
+          "faults_at_50": 656,
+          "at_98_percent": {
+            "patterns": 299,
+            "detected": 847,
+            "seconds": [
+              0.4350903192535043,
+              0.4399936654372141,
+              0.4390257097547874
+            ],
+            "median_seconds": 0.4390257097547874
+          }
+        },
+        "random_forest": {
+          "faults_at_50": 652,
+          "at_98_percent": {
+            "patterns": 332,
+            "detected": 848,
+            "seconds": [
+              0.4770586723461747,
+              0.4750050838338211,
+              0.48185516661033034
+            ],
+            "median_seconds": 0.4770586723461747
+          }
+        },
+        "pca_ridge": {
+          "faults_at_50": 677,
+          "at_98_percent": {
+            "patterns": 239,
+            "detected": 847,
+            "seconds": [
+              0.3827455098507926,
+              0.39652640535496175,
+              0.403154875501059
+            ],
+            "median_seconds": 0.39652640535496175
+          }
+        },
+        "spe": {
+          "faults_at_50": 747,
+          "at_98_percent": {
+            "patterns": 231,
+            "detected": 847,
+            "seconds": [
+              0.36804928816854954,
+              0.3652793773217127,
+              0.36729253944940865
+            ],
+            "median_seconds": 0.36729253944940865
+          }
+        }
+      },
+      "random_by_seed": {
+        "0": {
+          "faults_at_50": 765,
+          "patterns_to_98": 472
+        },
+        "1": {
+          "faults_at_50": 775,
+          "patterns_to_98": 328
+        },
+        "2": {
+          "faults_at_50": 708,
+          "patterns_to_98": 428
+        },
+        "3": {
+          "faults_at_50": 735,
+          "patterns_to_98": 377
+        },
+        "4": {
+          "faults_at_50": 753,
+          "patterns_to_98": 437
+        },
+        "5": {
+          "faults_at_50": 727,
+          "patterns_to_98": 419
+        },
+        "6": {
+          "faults_at_50": 720,
+          "patterns_to_98": 686
+        },
+        "7": {
+          "faults_at_50": 758,
+          "patterns_to_98": 550
+        },
+        "8": {
+          "faults_at_50": 724,
+          "patterns_to_98": 653
+        },
+        "9": {
+          "faults_at_50": 784,
+          "patterns_to_98": 322
+        },
+        "10": {
+          "faults_at_50": 749,
+          "patterns_to_98": 540
+        },
+        "11": {
+          "faults_at_50": 739,
+          "patterns_to_98": 438
+        },
+        "12": {
+          "faults_at_50": 762,
+          "patterns_to_98": 389
+        },
+        "13": {
+          "faults_at_50": 758,
+          "patterns_to_98": 282
+        },
+        "14": {
+          "faults_at_50": 740,
+          "patterns_to_98": 678
+        },
+        "15": {
+          "faults_at_50": 745,
+          "patterns_to_98": 736
+        },
+        "16": {
+          "faults_at_50": 766,
+          "patterns_to_98": 683
+        },
+        "17": {
+          "faults_at_50": 728,
+          "patterns_to_98": 485
+        },
+        "18": {
+          "faults_at_50": 780,
+          "patterns_to_98": 397
+        },
+        "19": {
+          "faults_at_50": 763,
+          "patterns_to_98": 423
+        },
+        "20": {
+          "faults_at_50": 734,
+          "patterns_to_98": 240
+        },
+        "21": {
+          "faults_at_50": 747,
+          "patterns_to_98": 726
+        },
+        "22": {
+          "faults_at_50": 741,
+          "patterns_to_98": 426
+        },
+        "23": {
+          "faults_at_50": 713,
+          "patterns_to_98": 560
+        },
+        "24": {
+          "faults_at_50": 705,
+          "patterns_to_98": 425
+        },
+        "25": {
+          "faults_at_50": 731,
+          "patterns_to_98": 556
+        },
+        "26": {
+          "faults_at_50": 698,
+          "patterns_to_98": 528
+        },
+        "27": {
+          "faults_at_50": 742,
+          "patterns_to_98": 544
+        },
+        "28": {
+          "faults_at_50": 761,
+          "patterns_to_98": 332
+        },
+        "29": {
+          "faults_at_50": 732,
+          "patterns_to_98": 439
+        }
+      },
+      "bulk_sha256": {
+        "frozen.json": "7f15e4cdd9a07580958467363a8fbf705762bc23e5e954ca87cb8299d4e71997",
+        "evaluation.json": "e895cb380a6664377d66eff8e0222da3d4a0fde9648e8f458cedf1d29b23fd79"
+      }
+    },
+    "20261126": {
+      "unique_inputs": 1000,
+      "total_detected": 853,
+      "methods": {
+        "random": {
+          "faults_at_50": 730,
+          "at_98_percent": {
+            "patterns": 614,
+            "detected": 850,
+            "seconds": [
+              0.6547680780058727,
+              0.6210777157684788,
+              0.6255846611456946
+            ],
+            "median_seconds": 0.6255846611456946
+          }
+        },
+        "ridge": {
+          "faults_at_50": 682,
+          "at_98_percent": {
+            "patterns": 346,
+            "detected": 851,
+            "seconds": [
+              0.48484549473505467,
+              0.4854108339641243,
+              0.4932545805349946
+            ],
+            "median_seconds": 0.4854108339641243
+          }
+        },
+        "random_forest": {
+          "faults_at_50": 626,
+          "at_98_percent": {
+            "patterns": 520,
+            "detected": 853,
+            "seconds": [
+              0.7024879187811166,
+              0.6655784628819674,
+              0.6915155871538445
+            ],
+            "median_seconds": 0.6915155871538445
+          }
+        },
+        "pca_ridge": {
+          "faults_at_50": 697,
+          "at_98_percent": {
+            "patterns": 224,
+            "detected": 847,
+            "seconds": [
+              0.389314878731966,
+              0.37032783147878945,
+              0.36165950365830213
+            ],
+            "median_seconds": 0.37032783147878945
+          }
+        },
+        "spe": {
+          "faults_at_50": 712,
+          "at_98_percent": {
+            "patterns": 207,
+            "detected": 847,
+            "seconds": [
+              0.3423982901731506,
+              0.33942650514654815,
+              0.3393964618444443
+            ],
+            "median_seconds": 0.33942650514654815
+          }
+        }
+      },
+      "random_by_seed": {
+        "0": {
+          "faults_at_50": 730,
+          "patterns_to_98": 614
+        },
+        "1": {
+          "faults_at_50": 699,
+          "patterns_to_98": 253
+        },
+        "2": {
+          "faults_at_50": 737,
+          "patterns_to_98": 363
+        },
+        "3": {
+          "faults_at_50": 764,
+          "patterns_to_98": 373
+        },
+        "4": {
+          "faults_at_50": 776,
+          "patterns_to_98": 246
+        },
+        "5": {
+          "faults_at_50": 768,
+          "patterns_to_98": 292
+        },
+        "6": {
+          "faults_at_50": 705,
+          "patterns_to_98": 289
+        },
+        "7": {
+          "faults_at_50": 752,
+          "patterns_to_98": 366
+        },
+        "8": {
+          "faults_at_50": 770,
+          "patterns_to_98": 230
+        },
+        "9": {
+          "faults_at_50": 727,
+          "patterns_to_98": 609
+        },
+        "10": {
+          "faults_at_50": 702,
+          "patterns_to_98": 341
+        },
+        "11": {
+          "faults_at_50": 759,
+          "patterns_to_98": 232
+        },
+        "12": {
+          "faults_at_50": 737,
+          "patterns_to_98": 418
+        },
+        "13": {
+          "faults_at_50": 791,
+          "patterns_to_98": 307
+        },
+        "14": {
+          "faults_at_50": 754,
+          "patterns_to_98": 276
+        },
+        "15": {
+          "faults_at_50": 727,
+          "patterns_to_98": 528
+        },
+        "16": {
+          "faults_at_50": 701,
+          "patterns_to_98": 407
+        },
+        "17": {
+          "faults_at_50": 750,
+          "patterns_to_98": 372
+        },
+        "18": {
+          "faults_at_50": 764,
+          "patterns_to_98": 574
+        },
+        "19": {
+          "faults_at_50": 752,
+          "patterns_to_98": 512
+        },
+        "20": {
+          "faults_at_50": 774,
+          "patterns_to_98": 307
+        },
+        "21": {
+          "faults_at_50": 749,
+          "patterns_to_98": 378
+        },
+        "22": {
+          "faults_at_50": 715,
+          "patterns_to_98": 323
+        },
+        "23": {
+          "faults_at_50": 780,
+          "patterns_to_98": 287
+        },
+        "24": {
+          "faults_at_50": 724,
+          "patterns_to_98": 379
+        },
+        "25": {
+          "faults_at_50": 740,
+          "patterns_to_98": 427
+        },
+        "26": {
+          "faults_at_50": 708,
+          "patterns_to_98": 319
+        },
+        "27": {
+          "faults_at_50": 744,
+          "patterns_to_98": 501
+        },
+        "28": {
+          "faults_at_50": 758,
+          "patterns_to_98": 257
+        },
+        "29": {
+          "faults_at_50": 752,
+          "patterns_to_98": 332
+        }
+      },
+      "bulk_sha256": {
+        "frozen.json": "c1395da7c22d775d1c4959f37b0bc0375abd159c14d75cbd84adc0823c44bc81",
+        "evaluation.json": "ba797d75bfc98cbe15d96418761330cccf76937ba21717a3d70195f25ae24088"
+      }
+    },
+    "20261127": {
+      "unique_inputs": 1000,
+      "total_detected": 854,
+      "methods": {
+        "random": {
+          "faults_at_50": 727,
+          "at_98_percent": {
+            "patterns": 454,
+            "detected": 847,
+            "seconds": [
+              0.4885079183150083,
+              0.4612720722798258,
+              0.4604535299586132
+            ],
+            "median_seconds": 0.4612720722798258
+          }
+        },
+        "ridge": {
+          "faults_at_50": 662,
+          "at_98_percent": {
+            "patterns": 212,
+            "detected": 847,
+            "seconds": [
+              0.35135970439296216,
+              0.5017750336555764,
+              0.35396941052749753
+            ],
+            "median_seconds": 0.35396941052749753
+          }
+        },
+        "random_forest": {
+          "faults_at_50": 609,
+          "at_98_percent": {
+            "patterns": 239,
+            "detected": 847,
+            "seconds": [
+              0.3819359195185825,
+              0.383186423801817,
+              0.39201728778425604
+            ],
+            "median_seconds": 0.383186423801817
+          }
+        },
+        "pca_ridge": {
+          "faults_at_50": 644,
+          "at_98_percent": {
+            "patterns": 187,
+            "detected": 847,
+            "seconds": [
+              0.32700395956635475,
+              0.32532804121728987,
+              0.33289045793935657
+            ],
+            "median_seconds": 0.32700395956635475
+          }
+        },
+        "spe": {
+          "faults_at_50": 748,
+          "at_98_percent": {
+            "patterns": 217,
+            "detected": 847,
+            "seconds": [
+              0.3577282461337745,
+              0.35778458800632507,
+              0.3528018397046253
+            ],
+            "median_seconds": 0.3577282461337745
+          }
+        }
+      },
+      "random_by_seed": {
+        "0": {
+          "faults_at_50": 727,
+          "patterns_to_98": 454
+        },
+        "1": {
+          "faults_at_50": 766,
+          "patterns_to_98": 303
+        },
+        "2": {
+          "faults_at_50": 728,
+          "patterns_to_98": 437
+        },
+        "3": {
+          "faults_at_50": 756,
+          "patterns_to_98": 459
+        },
+        "4": {
+          "faults_at_50": 766,
+          "patterns_to_98": 379
+        },
+        "5": {
+          "faults_at_50": 747,
+          "patterns_to_98": 473
+        },
+        "6": {
+          "faults_at_50": 711,
+          "patterns_to_98": 447
+        },
+        "7": {
+          "faults_at_50": 740,
+          "patterns_to_98": 495
+        },
+        "8": {
+          "faults_at_50": 742,
+          "patterns_to_98": 341
+        },
+        "9": {
+          "faults_at_50": 775,
+          "patterns_to_98": 464
+        },
+        "10": {
+          "faults_at_50": 722,
+          "patterns_to_98": 244
+        },
+        "11": {
+          "faults_at_50": 729,
+          "patterns_to_98": 497
+        },
+        "12": {
+          "faults_at_50": 765,
+          "patterns_to_98": 304
+        },
+        "13": {
+          "faults_at_50": 758,
+          "patterns_to_98": 628
+        },
+        "14": {
+          "faults_at_50": 757,
+          "patterns_to_98": 371
+        },
+        "15": {
+          "faults_at_50": 758,
+          "patterns_to_98": 308
+        },
+        "16": {
+          "faults_at_50": 745,
+          "patterns_to_98": 374
+        },
+        "17": {
+          "faults_at_50": 770,
+          "patterns_to_98": 273
+        },
+        "18": {
+          "faults_at_50": 756,
+          "patterns_to_98": 609
+        },
+        "19": {
+          "faults_at_50": 734,
+          "patterns_to_98": 379
+        },
+        "20": {
+          "faults_at_50": 758,
+          "patterns_to_98": 234
+        },
+        "21": {
+          "faults_at_50": 723,
+          "patterns_to_98": 415
+        },
+        "22": {
+          "faults_at_50": 797,
+          "patterns_to_98": 255
+        },
+        "23": {
+          "faults_at_50": 731,
+          "patterns_to_98": 478
+        },
+        "24": {
+          "faults_at_50": 738,
+          "patterns_to_98": 533
+        },
+        "25": {
+          "faults_at_50": 718,
+          "patterns_to_98": 382
+        },
+        "26": {
+          "faults_at_50": 706,
+          "patterns_to_98": 496
+        },
+        "27": {
+          "faults_at_50": 770,
+          "patterns_to_98": 286
+        },
+        "28": {
+          "faults_at_50": 752,
+          "patterns_to_98": 396
+        },
+        "29": {
+          "faults_at_50": 744,
+          "patterns_to_98": 252
+        }
+      },
+      "bulk_sha256": {
+        "frozen.json": "25399099f2d84b073f7f38d77de1b7977fe2b9dc7f6adc4937bf583ccf53222b",
+        "evaluation.json": "af5d1fe9b5f64a17604d23ccc4869ba41aed4fe288f8228199ba6ea5a401c82e"
+      }
+    },
+    "20261128": {
+      "unique_inputs": 1000,
+      "total_detected": 853,
+      "methods": {
+        "random": {
+          "faults_at_50": 711,
+          "at_98_percent": {
+            "patterns": 679,
+            "detected": 852,
+            "seconds": [
+              0.7147009550826624,
+              0.6984637413406745,
+              0.6877127217594534
+            ],
+            "median_seconds": 0.6984637413406745
+          }
+        },
+        "ridge": {
+          "faults_at_50": 605,
+          "at_98_percent": {
+            "patterns": 238,
+            "detected": 847,
+            "seconds": [
+              0.37967970536556095,
+              0.37994425219949335,
+              0.3818932590074837
+            ],
+            "median_seconds": 0.37994425219949335
+          }
+        },
+        "random_forest": {
+          "faults_at_50": 592,
+          "at_98_percent": {
+            "patterns": 329,
+            "detected": 851,
+            "seconds": [
+              0.4796555455541238,
+              0.478590453392826,
+              0.4761065385537222
+            ],
+            "median_seconds": 0.478590453392826
+          }
+        },
+        "pca_ridge": {
+          "faults_at_50": 618,
+          "at_98_percent": {
+            "patterns": 226,
+            "detected": 849,
+            "seconds": [
+              0.36398008454125375,
+              0.3787572932196781,
+              0.3727116258814931
+            ],
+            "median_seconds": 0.3727116258814931
+          }
+        },
+        "spe": {
+          "faults_at_50": 744,
+          "at_98_percent": {
+            "patterns": 493,
+            "detected": 850,
+            "seconds": [
+              0.6310637147398666,
+              0.6332976707490161,
+              0.6326487066689879
+            ],
+            "median_seconds": 0.6326487066689879
+          }
+        }
+      },
+      "random_by_seed": {
+        "0": {
+          "faults_at_50": 711,
+          "patterns_to_98": 679
+        },
+        "1": {
+          "faults_at_50": 747,
+          "patterns_to_98": 542
+        },
+        "2": {
+          "faults_at_50": 753,
+          "patterns_to_98": 456
+        },
+        "3": {
+          "faults_at_50": 724,
+          "patterns_to_98": 461
+        },
+        "4": {
+          "faults_at_50": 775,
+          "patterns_to_98": 398
+        },
+        "5": {
+          "faults_at_50": 748,
+          "patterns_to_98": 329
+        },
+        "6": {
+          "faults_at_50": 771,
+          "patterns_to_98": 560
+        },
+        "7": {
+          "faults_at_50": 761,
+          "patterns_to_98": 391
+        },
+        "8": {
+          "faults_at_50": 746,
+          "patterns_to_98": 278
+        },
+        "9": {
+          "faults_at_50": 758,
+          "patterns_to_98": 381
+        },
+        "10": {
+          "faults_at_50": 741,
+          "patterns_to_98": 935
+        },
+        "11": {
+          "faults_at_50": 731,
+          "patterns_to_98": 538
+        },
+        "12": {
+          "faults_at_50": 750,
+          "patterns_to_98": 996
+        },
+        "13": {
+          "faults_at_50": 715,
+          "patterns_to_98": 989
+        },
+        "14": {
+          "faults_at_50": 740,
+          "patterns_to_98": 623
+        },
+        "15": {
+          "faults_at_50": 719,
+          "patterns_to_98": 326
+        },
+        "16": {
+          "faults_at_50": 716,
+          "patterns_to_98": 979
+        },
+        "17": {
+          "faults_at_50": 726,
+          "patterns_to_98": 408
+        },
+        "18": {
+          "faults_at_50": 739,
+          "patterns_to_98": 373
+        },
+        "19": {
+          "faults_at_50": 737,
+          "patterns_to_98": 585
+        },
+        "20": {
+          "faults_at_50": 739,
+          "patterns_to_98": 832
+        },
+        "21": {
+          "faults_at_50": 743,
+          "patterns_to_98": 838
+        },
+        "22": {
+          "faults_at_50": 758,
+          "patterns_to_98": 457
+        },
+        "23": {
+          "faults_at_50": 766,
+          "patterns_to_98": 506
+        },
+        "24": {
+          "faults_at_50": 730,
+          "patterns_to_98": 473
+        },
+        "25": {
+          "faults_at_50": 732,
+          "patterns_to_98": 347
+        },
+        "26": {
+          "faults_at_50": 732,
+          "patterns_to_98": 967
+        },
+        "27": {
+          "faults_at_50": 739,
+          "patterns_to_98": 265
+        },
+        "28": {
+          "faults_at_50": 744,
+          "patterns_to_98": 365
+        },
+        "29": {
+          "faults_at_50": 737,
+          "patterns_to_98": 514
+        }
+      },
+      "bulk_sha256": {
+        "frozen.json": "4e9b8da127e52f50475120f335d2110ccfa6bb01175a95d01773f7aa50cd1a98",
+        "evaluation.json": "cfa638d341b97fde3d668aecf99a4594ac74de1e3650837683529c89185c67b2"
+      }
+    },
+    "20261129": {
+      "unique_inputs": 1000,
+      "total_detected": 853,
+      "methods": {
+        "random": {
+          "faults_at_50": 730,
+          "at_98_percent": {
+            "patterns": 595,
+            "detected": 853,
+            "seconds": [
+              0.6412252993322909,
+              0.613754591322504,
+              0.6068850656738505
+            ],
+            "median_seconds": 0.613754591322504
+          }
+        },
+        "ridge": {
+          "faults_at_50": 706,
+          "at_98_percent": {
+            "patterns": 316,
+            "detected": 849,
+            "seconds": [
+              0.45844866486731917,
+              0.4640638583805412,
+              0.4601565017364919
+            ],
+            "median_seconds": 0.4601565017364919
+          }
+        },
+        "random_forest": {
+          "faults_at_50": 659,
+          "at_98_percent": {
+            "patterns": 261,
+            "detected": 847,
+            "seconds": [
+              0.41124912130180746,
+              0.40362757549155504,
+              0.405199603526853
+            ],
+            "median_seconds": 0.405199603526853
+          }
+        },
+        "pca_ridge": {
+          "faults_at_50": 721,
+          "at_98_percent": {
+            "patterns": 312,
+            "detected": 847,
+            "seconds": [
+              0.45512782561127096,
+              0.46726308844517916,
+              0.4579590450739488
+            ],
+            "median_seconds": 0.4579590450739488
+          }
+        },
+        "spe": {
+          "faults_at_50": 762,
+          "at_98_percent": {
+            "patterns": 161,
+            "detected": 847,
+            "seconds": [
+              0.29559821577277035,
+              0.29817237483803183,
+              0.3022130804602057
+            ],
+            "median_seconds": 0.29817237483803183
+          }
+        }
+      },
+      "random_by_seed": {
+        "0": {
+          "faults_at_50": 730,
+          "patterns_to_98": 595
+        },
+        "1": {
+          "faults_at_50": 771,
+          "patterns_to_98": 291
+        },
+        "2": {
+          "faults_at_50": 725,
+          "patterns_to_98": 793
+        },
+        "3": {
+          "faults_at_50": 753,
+          "patterns_to_98": 499
+        },
+        "4": {
+          "faults_at_50": 741,
+          "patterns_to_98": 949
+        },
+        "5": {
+          "faults_at_50": 764,
+          "patterns_to_98": 422
+        },
+        "6": {
+          "faults_at_50": 702,
+          "patterns_to_98": 518
+        },
+        "7": {
+          "faults_at_50": 764,
+          "patterns_to_98": 684
+        },
+        "8": {
+          "faults_at_50": 726,
+          "patterns_to_98": 795
+        },
+        "9": {
+          "faults_at_50": 733,
+          "patterns_to_98": 561
+        },
+        "10": {
+          "faults_at_50": 742,
+          "patterns_to_98": 318
+        },
+        "11": {
+          "faults_at_50": 759,
+          "patterns_to_98": 250
+        },
+        "12": {
+          "faults_at_50": 765,
+          "patterns_to_98": 962
+        },
+        "13": {
+          "faults_at_50": 779,
+          "patterns_to_98": 308
+        },
+        "14": {
+          "faults_at_50": 742,
+          "patterns_to_98": 950
+        },
+        "15": {
+          "faults_at_50": 757,
+          "patterns_to_98": 731
+        },
+        "16": {
+          "faults_at_50": 754,
+          "patterns_to_98": 244
+        },
+        "17": {
+          "faults_at_50": 741,
+          "patterns_to_98": 741
+        },
+        "18": {
+          "faults_at_50": 751,
+          "patterns_to_98": 260
+        },
+        "19": {
+          "faults_at_50": 746,
+          "patterns_to_98": 370
+        },
+        "20": {
+          "faults_at_50": 777,
+          "patterns_to_98": 172
+        },
+        "21": {
+          "faults_at_50": 720,
+          "patterns_to_98": 425
+        },
+        "22": {
+          "faults_at_50": 774,
+          "patterns_to_98": 569
+        },
+        "23": {
+          "faults_at_50": 739,
+          "patterns_to_98": 791
+        },
+        "24": {
+          "faults_at_50": 770,
+          "patterns_to_98": 435
+        },
+        "25": {
+          "faults_at_50": 739,
+          "patterns_to_98": 332
+        },
+        "26": {
+          "faults_at_50": 790,
+          "patterns_to_98": 284
+        },
+        "27": {
+          "faults_at_50": 744,
+          "patterns_to_98": 951
+        },
+        "28": {
+          "faults_at_50": 758,
+          "patterns_to_98": 375
+        },
+        "29": {
+          "faults_at_50": 733,
+          "patterns_to_98": 607
+        }
+      },
+      "bulk_sha256": {
+        "frozen.json": "c3c7ca98c7516ea5afbf64524d6bd427c7ea524f4993dd24989c318d6b253756",
+        "evaluation.json": "f094d2d16881cbcf197c15ca62ac98f856b71fd030d3e01a4f04179d057ae503"
+      }
+    }
+  }
+}
