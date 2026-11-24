@@ -71,7 +71,7 @@ Each netlist passed structural parsing and independent native-Verilog checks of
 healthy and every single-fault output on 18 reference inputs. Complete reports
 are in `results/<circuit>_fault_validation.json`. The linked
 [cross-circuit experiment](../docs/cross-circuit.md) keeps c499 and c1355 in the
-same family for both levels of validation. The final benchmark c1908 remains sealed.
+same family for both levels of validation. c1908 was excluded throughout development.
 
 The ignored directory `processed/cross_circuit_v1/<circuit>/` holds the ordered
 training labels, pre-label outer ranking snapshot, and fresh evaluation labels
@@ -159,3 +159,9 @@ The [reference summary](../results/rare_reference_summary.json) records the
 per-circuit histograms, rare sets, reference-unobserved IDs and fingerprints.
 The [experiment report](../docs/rare-faults.md) gives the principal comparisons
 and links to the complete machine-readable results.
+
+## Final c1908 benchmark and observations
+
+The [original USC SPORT Lab c1908 BENCH file](https://sportlab.usc.edu/~msabrishami/files/bench/c1908.bench) was acquired on 2026-11-23 after the model and protocol freeze. Original bytes are stored in `raw/c1908.bench`. Run `shasum -a 256 -c data/raw/SHA256SUMS.c1908` from the repository root to verify the acquisition. The two independent parsers agreed on the 33 primary inputs, 25 outputs and fault universe. The production parser found 880 gates and 3,816 uncollapsed faults. Both Python engines agreed with the native-Verilog reference on each healthy and single-fault output vector for all 18 reserved validation patterns. [Validation report](../results/c1908_fault_validation.json)
+
+The original raw evidence is under the ignored `processed/c1908_final_v1/` directory. `freeze.json` fingerprints all five pre-label ranking snapshots and reference input identities. `reference.json` contains the evaluator's 4,096 inputs, hexadecimal detection masks and the sorted fault-ID dictionary. For each pool seed, `frozen.json` contains the exact inputs, raw scores and full permutations. `labels.json` contains the same input identities and all 1,000 complete fault masks. Bit zero denotes the first fault ID. `timing.json` retains the three rotations, fixed phases, incremental diversity costs and an individual pair of wall/CPU seconds for every detector call. The small result summary binds all raw files by SHA-256. [Final experiment and reproduction](../docs/c1908-final.md)

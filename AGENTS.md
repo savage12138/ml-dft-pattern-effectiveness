@@ -13,7 +13,7 @@ The fixed c432 held-out ranking experiment is complete. See docs/ranking-experim
 and executed notebook 04. The nested development-family study is documented in
 docs/cross-circuit.md. The independent-reference rare-fault comparison is documented in
 docs/rare-faults.md. The final fitted models and five-pool c1908 protocol are frozen
-as described in docs/development-freeze.md. Reserve c1908 for final testing.
+as described in docs/development-freeze.md. The authorized final evaluation is documented in docs/c1908-final.md.
 
 ## GitHub and local synchronization
 
@@ -94,7 +94,7 @@ as described in docs/development-freeze.md. Reserve c1908 for final testing.
 - Define the fault universe, fanout-branch handling, and collapsing policy before
   implementing fault labels. Do not assume that gate count equals fault count.
 - Use independent reference patterns for empirical rare-fault definitions.
-- Keep c499 and c1355 grouped during validation; reserve c1908 for final evaluation.
+- Keep c499 and c1355 grouped during validation. Preserve the frozen c1908 evaluation as the final test of the original models.
 - Distinguish structural checks, fault-free reference checks, and independent
   fault-simulator validation. c432 checks are sampled, not exhaustive. The informed
   coverage references require complete labels and are not deployable ML rankings.

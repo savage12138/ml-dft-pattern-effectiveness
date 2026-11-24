@@ -19,7 +19,7 @@ contain executed results. A label-independent feature extractor now generates
 faults and SPE covered 732. SPE reached 98% coverage in 186 patterns versus 724
 for timed random seed 0. The [cross-circuit study](docs/cross-circuit.md) evaluates
 transfer among four development circuits. The [rare-fault experiment](docs/rare-faults.md)
-uses independent reference pools on those same circuits. c1908 remains reserved for final testing.
+uses independent reference pools on those same circuits. The [final c1908 evaluation](docs/c1908-final.md) uses five pools on the previously unseen circuit.
 
 Python source, scripts, tests, and notebook cells include explanatory comments
 above every non-import code line. Existing docstrings and multiline text/data
@@ -346,7 +346,7 @@ fresh 1,000-pattern pools. The inner and outer splits both keep c499 and c1355
 together. At 50 patterns, random forest exceeded the random mean on c499
 (815 versus 775.53 faults). The random mean led on the other three circuits.
 At 98% coverage the fastest measured methods differed by circuit, and the c1355
-pool fell two faults short of the target. c1908 remains reserved for final testing.
+pool fell two faults short of the target. c1908 was held out of this study.
 
 ### Input diversity and normalized regression
 
@@ -374,8 +374,18 @@ The development feature comparison and ten within-circuit training-label shuffle
 are complete. The frozen total-fault models (ridge and a shallow tree) use the
 input one-fraction. The rare-fault classifier uses all 35 features. Each pipeline
 was refitted on 8,000 development rows. The final protocol reserves five uniform
-1,000-pattern pools on c1908, which remains sealed.
+1,000-pattern pools on c1908 for the final held-out evaluation.
 [Development results](docs/development-freeze.md) · [Fitted pipelines](results/c1908_freeze_v1/manifest.json) · [Final protocol](configs/c1908_final_v1.json)
+
+### Final c1908 results
+
+Across five held-out pools, the frozen rare-fault classifier had the highest
+early total and rare coverage on every pool. At 50 patterns it found 325.8 rare
+faults on average, versus 79.2 for the 30-order random mean and 90.2 for input
+diversity. Input-only ridge met the prespecified runtime criterion, reaching 95%
+of pool-achievable coverage in 387.4 patterns and 2.528 s on average, versus
+499.6 patterns and 3.218 s for timed random seed 0.
+[Final report and figure](docs/c1908-final.md) · [Complete results](results/c1908_final_summary.json)
 
 ## Git workflow
 
