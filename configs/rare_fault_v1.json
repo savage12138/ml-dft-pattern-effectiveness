@@ -1,0 +1,26 @@
+{
+  "baseline": "results/cross_circuit_summary.json",
+  "paired": "results/diversity_fraction_summary.json",
+  "reference_count": 4096,
+  "reference_seeds": {
+    "c432": 7310432,
+    "c880": 7310880,
+    "c499": 7310499,
+    "c1355": 7311355
+  },
+  "primary_percent": 0.5,
+  "sensitivity_percent": [
+    0.25,
+    1
+  ],
+  "zero_reference": "Separate unobserved class. Never include in the rare denominator.",
+  "classifier": {
+    "C": 1,
+    "class_weight": "balanced",
+    "solver": "lbfgs",
+    "max_iter": 2000
+  },
+  "min_training_per_class": 10,
+  "estimability": "Require both classes in each eligible training family and at least ten pooled training examples of each class. Exclude undefined targets on circuits with an empty rare set.",
+  "primary_endpoint": "Mean distinct rare coverage over prefixes 1..250; also report precision, recall, AP, total coverage, unobserved discoveries and runtime. Sensitivity rescoring uses the primary frozen orders."
+}

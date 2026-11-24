@@ -11,7 +11,8 @@ pilot compares random and informed coverage orderings. Feature schema v1 provide
 35 label-independent numeric columns; see docs/features.md and notebook 03.
 The fixed c432 held-out ranking experiment is complete. See docs/ranking-experiment.md
 and executed notebook 04. The nested development-family study is documented in
-docs/cross-circuit.md. Reserve c1908 for final testing. Empirical rare-fault work remains open.
+docs/cross-circuit.md. The independent-reference rare-fault comparison is documented in
+docs/rare-faults.md. Reserve c1908 for final testing.
 
 ## GitHub and local synchronization
 

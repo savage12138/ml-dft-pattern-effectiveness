@@ -1,0 +1,5595 @@
+{
+  "protocol": {
+    "baseline": "results/cross_circuit_summary.json",
+    "paired": "results/diversity_fraction_summary.json",
+    "reference_count": 4096,
+    "reference_seeds": {
+      "c432": 7310432,
+      "c880": 7310880,
+      "c499": 7310499,
+      "c1355": 7311355
+    },
+    "primary_percent": 0.5,
+    "sensitivity_percent": [
+      0.25,
+      1
+    ],
+    "zero_reference": "Separate unobserved class. Never include in the rare denominator.",
+    "classifier": {
+      "C": 1,
+      "class_weight": "balanced",
+      "solver": "lbfgs",
+      "max_iter": 2000
+    },
+    "min_training_per_class": 10,
+    "estimability": "Require both classes in each eligible training family and at least ten pooled training examples of each class. Exclude undefined targets on circuits with an empty rare set.",
+    "primary_endpoint": "Mean distinct rare coverage over prefixes 1..250; also report precision, recall, AP, total coverage, unobserved discoveries and runtime. Sensitivity rescoring uses the primary frozen orders."
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.16",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1",
+    "threadpool_limit": 1
+  },
+  "source_sha256": {
+    "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
+    "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
+    "src/dft_effectiveness/faults.py": "0ecafc5e12fb4bf92cc6f07ba8c167ee402e4caa45cdaf6c96e53255ca19385e",
+    "scripts/iverilog_reference.py": "f941ed516f1e8077b54f0d3adf19fc3961befe32429972f8a3f9692a0f25d2c5",
+    "scripts/validate_faults.py": "3f97f6c5f26cba8a4277211f1530eecd460b1a41db64c70a3f900a173b3f2e0f",
+    "tests/fixtures/gates_and_branches.bench": "3e9584c6ef43c821a38070f7ac356480859bc8215ec7d1ee3d1e5b7de32d3492",
+    "configs/cross_circuit_v1.json": "3d5238909db4537e8224cf23eb679ec7f2f99c2d9c8df58b74444db0f1394eaf",
+    "configs/c432_ranking_v1.json": "1c890919220eb7cba4e633625ce4e28a5e908fd5a3d409c564ff87b153fe8da6",
+    "scripts/run_cross_circuit.py": "35c1f91718aa522e2916559fb5b85a3b1255b9cb3e8445a048bed3d17a4feb94",
+    "scripts/validate_cross_circuits.py": "e2bab32aacfba93800d392e9ed0bab7e1ce8a19dfa7aec033f03d0f8dd3a68b3",
+    "scripts/run_ranking_experiment.py": "062849f479cd6bb67da4f8eb7f0ea794eec6c8b55875c45fc6ed73d88931196d",
+    "src/dft_effectiveness/ranking.py": "5f79e8045bb6750763ab68508a64dcae59117e19c98cb51adfa1ad2334a27d93",
+    "src/dft_effectiveness/features.py": "9bcfddc7234a471c5c657255d0a6d14e6a515a1291128191181c0bdfb3593606",
+    "src/dft_effectiveness/coverage.py": "c87f30357ed5e07c5ba03a9ced65c60ebbfb1fc346ab6f82e0f312e8ea3c4d77",
+    "data/raw/SHA256SUMS.cross-circuit": "64aafa8e1a392ca7da056cf15f420a3eb14a16a7dbd3ae945a0b2da7bdb94713",
+    "data/raw/SHA256SUMS": "1be8bf3dab0b4655358e61f3278c1f5a7cf16fa18f9166a7af4a7e2d02164081",
+    "requirements-lock.txt": "63d84200fb7abc127a63fe89060317c6d3ac42532ddac2f22db6b25ef364f30d",
+    "data/raw/c432.bench": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
+    "results/c432_fault_validation.json": "d4fc3c41b11becd66288034f6bb2e166fb619ff82ad4c6d1a4ceff73dcc21ea3",
+    "data/raw/c880.bench": "df84f82bdbff1d08d6c05025e3c1dd2c7fb3d39fb1d3030d639b7a5cedf10b0d",
+    "results/c880_fault_validation.json": "698ec59155837ab6f929bbd5a136b33283bbb76e98ad83ce6a1d6398ab7f0f89",
+    "data/raw/c499.bench": "76d9c8584add3643b24b8cfd52fc0fce693487577d9576970b1a9ee29868be5c",
+    "results/c499_fault_validation.json": "45bd2a84667f8e70913c36539629ddfa567ab06405dac9194faa7dc1a6365343",
+    "data/raw/c1355.bench": "5bc0dcff362d03133d34102be5cf0364adbefb746688caaa4b7e325b430476c5",
+    "results/c1355_fault_validation.json": "31e1fed5a1045bff7630c0bc1f2ac8af75ddcab2ae21ebe852e64dd2aba6e57a",
+    "configs/rare_fault_v1.json": "32a7d021b79f4bd4492469af3fcf0dfd42c013d798b269d8b69ba5a5675bfcbb",
+    "results/rare_reference_summary.json": "9f452c9643c04892b701754c3d768996d279c0713e79f1f14fd27a5212609c48",
+    "results/cross_circuit_summary.json": "bcc6de90ac703475bc3bd9e87d202593bd62b255d837eae88fca20db487919c4",
+    "results/diversity_fraction_summary.json": "e7718136992574ef5e4a43c9529ee949e8ea4eb49187ce2b99808f81a80f2725",
+    "scripts/build_rare_reference.py": "55261db3c704b6c82ae830a7148e3ef7c5766a9b861b0600a22d17874e352770",
+    "scripts/run_rare_faults.py": "145d1d4ad45a28860f5dcaaf89c9a68032103bf581ecd60c163c41f226594a25",
+    "scripts/run_diversity_fraction.py": "f20ed5a5efa82dfd7a727a54f685dc2bab81dbeb8a4a6353c0a4ed57548135a8"
+  },
+  "folds": {
+    "c432": {
+      "training_families": [
+        [
+          "c880"
+        ],
+        [
+          "c499",
+          "c1355"
+        ]
+      ],
+      "training_classes": {
+        "c880": {
+          "positive": 50,
+          "negative": 950
+        },
+        "c499": {
+          "positive": 94,
+          "negative": 906
+        },
+        "c1355": {
+          "positive": 136,
+          "negative": 864
+        }
+      },
+      "estimated": true,
+      "fit_seconds": 0.035747666959650815
+    },
+    "c880": {
+      "training_families": [
+        [
+          "c432"
+        ],
+        [
+          "c499",
+          "c1355"
+        ]
+      ],
+      "training_classes": {
+        "c432": {
+          "positive": 44,
+          "negative": 956
+        },
+        "c499": {
+          "positive": 94,
+          "negative": 906
+        },
+        "c1355": {
+          "positive": 136,
+          "negative": 864
+        }
+      },
+      "estimated": true,
+      "fit_seconds": 0.01506195799447596
+    },
+    "c499+c1355": {
+      "training_families": [
+        [
+          "c432"
+        ],
+        [
+          "c880"
+        ]
+      ],
+      "training_classes": {
+        "c432": {
+          "positive": 44,
+          "negative": 956
+        },
+        "c880": {
+          "positive": 50,
+          "negative": 950
+        }
+      },
+      "estimated": true,
+      "fit_seconds": 0.011098582996055484
+    }
+  },
+  "training_preparation_seconds": {
+    "c432": 1.1842011670814827,
+    "c880": 2.892765208031051,
+    "c499": 1.7097868750570342,
+    "c1355": 4.70562720799353
+  },
+  "circuits": {
+    "c432": {
+      "thresholds": {
+        "0.5": {
+          "rare_faults": 33,
+          "positive_patterns": 40,
+          "prevalence": 0.04,
+          "median_total": 88.0,
+          "low_positives": 1,
+          "methods": {
+            "random": {
+              "rare_area": 0.15745454545454546,
+              "total_area": 0.8735185185185186,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 84,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 395,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 1,
+                  "total": 651,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.025,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 1,
+                  "total": 750,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.02,
+                  "recall": 0.025,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "100": {
+                  "rare": 2,
+                  "total": 787,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.02,
+                  "recall": 0.05,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "250": {
+                  "rare": 9,
+                  "total": 818,
+                  "unobserved": 0,
+                  "positive": 5,
+                  "precision": 0.02,
+                  "recall": 0.125,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                },
+                "500": {
+                  "rare": 16,
+                  "total": 835,
+                  "unobserved": 0,
+                  "positive": 15,
+                  "precision": 0.03,
+                  "recall": 0.375,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                },
+                "1000": {
+                  "rare": 33,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 40,
+                  "precision": 0.04,
+                  "recall": 1.0,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                }
+              },
+              "online_seconds": {
+                "1": 0.0011770001146942377,
+                "10": 0.010473625967279077,
+                "25": 0.025852335151284933,
+                "50": 0.05116150132380426,
+                "100": 0.10228458617348224,
+                "250": 0.2614502488868311,
+                "500": 0.5204025402199477,
+                "1000": 1.0426302384585142
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 501,
+                  "detected": 18,
+                  "seconds": [
+                    0.527350747375749,
+                    0.5143723665969446,
+                    0.5214502902235836
+                  ],
+                  "median_seconds": 0.5214502902235836
+                },
+                "90": {
+                  "patterns": 601,
+                  "detected": 31,
+                  "seconds": [
+                    0.632980536785908,
+                    0.6171044099610299,
+                    0.6232792098307982
+                  ],
+                  "median_seconds": 0.6232792098307982
+                },
+                "100": {
+                  "patterns": 739,
+                  "detected": 33,
+                  "seconds": [
+                    0.7763612032867968,
+                    0.7569382912479341,
+                    0.7700838844757527
+                  ],
+                  "median_seconds": 0.7700838844757527
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.5846060606060607,
+              "total_area": 0.9004166666666668,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 78,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 468,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 1,
+                  "total": 630,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.08,
+                  "recall": 0.05,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 1,
+                  "total": 757,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.04,
+                  "recall": 0.05,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "100": {
+                  "rare": 25,
+                  "total": 827,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.06,
+                  "recall": 0.15,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "250": {
+                  "rare": 30,
+                  "total": 848,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.044,
+                  "recall": 0.275,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "500": {
+                  "rare": 32,
+                  "total": 853,
+                  "unobserved": 0,
+                  "positive": 18,
+                  "precision": 0.036,
+                  "recall": 0.45,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                },
+                "1000": {
+                  "rare": 33,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 40,
+                  "precision": 0.04,
+                  "recall": 1.0,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                }
+              },
+              "online_seconds": {
+                "1": 0.0021222910145297647,
+                "10": 0.012224668054841459,
+                "25": 0.028452003025449812,
+                "50": 0.05489624827168882,
+                "100": 0.10721924772951752,
+                "250": 0.26924695540219545,
+                "500": 0.5284262826899067,
+                "1000": 1.0597497009439394
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 82,
+                  "detected": 22,
+                  "seconds": [
+                    0.0872423283290118,
+                    0.09003799909260124,
+                    0.08816791605204344
+                  ],
+                  "median_seconds": 0.08816791605204344
+                },
+                "90": {
+                  "patterns": 229,
+                  "detected": 30,
+                  "seconds": [
+                    0.24023391550872475,
+                    0.24776307365391403,
+                    0.24678595829755068
+                  ],
+                  "median_seconds": 0.24678595829755068
+                },
+                "100": {
+                  "patterns": 517,
+                  "detected": 33,
+                  "seconds": [
+                    0.5468900764826685,
+                    0.554313731030561,
+                    0.543727163458243
+                  ],
+                  "median_seconds": 0.5468900764826685
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.8804848484848485,
+              "total_area": 0.7913935185185186,
+              "budgets": {
+                "1": {
+                  "rare": 14,
+                  "total": 169,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 1.0,
+                  "recall": 0.025,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 25,
+                  "total": 348,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.9,
+                  "recall": 0.225,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 26,
+                  "total": 446,
+                  "unobserved": 0,
+                  "positive": 13,
+                  "precision": 0.52,
+                  "recall": 0.325,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 27,
+                  "total": 576,
+                  "unobserved": 0,
+                  "positive": 20,
+                  "precision": 0.4,
+                  "recall": 0.5,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "100": {
+                  "rare": 29,
+                  "total": 713,
+                  "unobserved": 0,
+                  "positive": 23,
+                  "precision": 0.23,
+                  "recall": 0.575,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "250": {
+                  "rare": 32,
+                  "total": 825,
+                  "unobserved": 0,
+                  "positive": 31,
+                  "precision": 0.124,
+                  "recall": 0.775,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "500": {
+                  "rare": 33,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 40,
+                  "precision": 0.08,
+                  "recall": 1.0,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                },
+                "1000": {
+                  "rare": 33,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 40,
+                  "precision": 0.04,
+                  "recall": 1.0,
+                  "low_positive": 1,
+                  "low_recall": 1.0
+                }
+              },
+              "online_seconds": {
+                "1": 0.12795137416105717,
+                "10": 0.13761983218137175,
+                "25": 0.15338895609602332,
+                "50": 0.18018312635831535,
+                "100": 0.2332995847100392,
+                "250": 0.3895849612308666,
+                "500": 0.6500999921699986,
+                "1000": 1.1658627862343565
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 2,
+                  "detected": 17,
+                  "seconds": [
+                    0.1290716661605984,
+                    0.13093720900360495,
+                    0.12849012517835945
+                  ],
+                  "median_seconds": 0.1290716661605984
+                },
+                "90": {
+                  "patterns": 120,
+                  "detected": 30,
+                  "seconds": [
+                    0.2544386681402102,
+                    0.2555314179044217,
+                    0.2524281668011099
+                  ],
+                  "median_seconds": 0.2544386681402102
+                },
+                "100": {
+                  "patterns": 332,
+                  "detected": 33,
+                  "seconds": [
+                    0.47653249197173864,
+                    0.47332145797554404,
+                    0.4688645425485447
+                  ],
+                  "median_seconds": 0.47332145797554404
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.4032727272727273,
+            "rare_area_by_seed": [
+              0.15745454545454546,
+              0.4901818181818181,
+              0.14,
+              0.2598787878787879,
+              0.3273939393939394,
+              0.3823030303030303,
+              0.5726060606060607,
+              0.20872727272727273,
+              0.5077575757575757,
+              0.6046060606060607,
+              0.15236363636363634,
+              0.7064242424242425,
+              0.2997575757575757,
+              0.1555151515151515,
+              0.5216969696969698,
+              0.2469090909090909,
+              0.5564848484848485,
+              0.27575757575757576,
+              0.6557575757575758,
+              0.39151515151515154,
+              0.7627878787878788,
+              0.2504242424242424,
+              0.39854545454545454,
+              0.5706666666666667,
+              0.5907878787878788,
+              0.32157575757575757,
+              0.1690909090909091,
+              0.47333333333333333,
+              0.5772121212121212,
+              0.37066666666666664
+            ],
+            "total_area": 0.8881300925925926,
+            "budgets": {
+              "1": {
+                "rare": 0.03333333333333333,
+                "total": 107.66666666666667,
+                "unobserved": 0,
+                "positive": 0.03333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.0008333333333333334,
+                "low_positive": 0,
+                "low_recall": 0.0,
+                "rare_range": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "rare": 1.2,
+                "total": 430.53333333333336,
+                "unobserved": 0,
+                "positive": 0.3333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.008333333333333333,
+                "low_positive": 0.03333333333333333,
+                "low_recall": 0.03333333333333333,
+                "rare_range": [
+                  0,
+                  16
+                ]
+              },
+              "25": {
+                "rare": 3.5,
+                "total": 633.2,
+                "unobserved": 0,
+                "positive": 1,
+                "precision": 0.04,
+                "recall": 0.025,
+                "low_positive": 0.06666666666666667,
+                "low_recall": 0.06666666666666667,
+                "rare_range": [
+                  0,
+                  18
+                ]
+              },
+              "50": {
+                "rare": 6.3,
+                "total": 742.9333333333333,
+                "unobserved": 0,
+                "positive": 2.1,
+                "precision": 0.042,
+                "recall": 0.0525,
+                "low_positive": 0.06666666666666667,
+                "low_recall": 0.06666666666666667,
+                "rare_range": [
+                  0,
+                  21
+                ]
+              },
+              "100": {
+                "rare": 12.666666666666666,
+                "total": 802.8,
+                "unobserved": 0,
+                "positive": 4.233333333333333,
+                "precision": 0.042333333333333334,
+                "recall": 0.10583333333333333,
+                "low_positive": 0.1,
+                "low_recall": 0.1,
+                "rare_range": [
+                  1,
+                  26
+                ]
+              },
+              "250": {
+                "rare": 21.933333333333334,
+                "total": 838.4666666666667,
+                "unobserved": 0,
+                "positive": 10.3,
+                "precision": 0.0412,
+                "recall": 0.2575,
+                "low_positive": 0.23333333333333334,
+                "low_recall": 0.23333333333333334,
+                "rare_range": [
+                  7,
+                  32
+                ]
+              },
+              "500": {
+                "rare": 29.966666666666665,
+                "total": 850.6666666666666,
+                "unobserved": 0,
+                "positive": 20.133333333333333,
+                "precision": 0.040266666666666666,
+                "recall": 0.5033333333333333,
+                "low_positive": 0.5333333333333333,
+                "low_recall": 0.5333333333333333,
+                "rare_range": [
+                  16,
+                  33
+                ]
+              },
+              "1000": {
+                "rare": 33,
+                "total": 854,
+                "unobserved": 0,
+                "positive": 40,
+                "precision": 0.04,
+                "recall": 1.0,
+                "low_positive": 1,
+                "low_recall": 1.0,
+                "rare_range": [
+                  33,
+                  33
+                ]
+              }
+            }
+          },
+          "average_precision": 0.4473828975141643
+        },
+        "0.25": {
+          "rare_faults": 18,
+          "positive_patterns": 12,
+          "prevalence": 0.012,
+          "median_total": 88.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.09533333333333333,
+              "total_area": 0.8735185185185186,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 84,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 395,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 651,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 750,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 787,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 3,
+                  "total": 818,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.004,
+                  "recall": 0.08333333333333333,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 6,
+                  "total": 835,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.008,
+                  "recall": 0.3333333333333333,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 18,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.012,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.6455555555555555,
+              "total_area": 0.9004166666666668,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 78,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 468,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 630,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 757,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 16,
+                  "total": 827,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.02,
+                  "recall": 0.16666666666666666,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 17,
+                  "total": 848,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.012,
+                  "recall": 0.25,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 18,
+                  "total": 853,
+                  "unobserved": 0,
+                  "positive": 5,
+                  "precision": 0.01,
+                  "recall": 0.4166666666666667,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 18,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.012,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.9962222222222221,
+              "total_area": 0.7913935185185186,
+              "budgets": {
+                "1": {
+                  "rare": 12,
+                  "total": 169,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 1.0,
+                  "recall": 0.08333333333333333,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 18,
+                  "total": 348,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.9,
+                  "recall": 0.75,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 18,
+                  "total": 446,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.48,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 18,
+                  "total": 576,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.24,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 18,
+                  "total": 713,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.12,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 18,
+                  "total": 825,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.048,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 18,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.024,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 18,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.012,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.38782222222222223,
+            "rare_area_by_seed": [
+              0.09533333333333333,
+              0.6073333333333334,
+              0.0,
+              0.21733333333333332,
+              0.2611111111111111,
+              0.3068888888888889,
+              0.6771111111111111,
+              0.07733333333333332,
+              0.6022222222222222,
+              0.6000000000000001,
+              0.05333333333333333,
+              0.7933333333333333,
+              0.19777777777777777,
+              0.09000000000000001,
+              0.6706666666666666,
+              0.08533333333333333,
+              0.6906666666666667,
+              0.16533333333333333,
+              0.8151111111111111,
+              0.2826666666666667,
+              0.8548888888888889,
+              0.06422222222222222,
+              0.37933333333333336,
+              0.6006666666666667,
+              0.7044444444444444,
+              0.19955555555555557,
+              0.08355555555555555,
+              0.5760000000000001,
+              0.7248888888888889,
+              0.1582222222222222
+            ],
+            "total_area": 0.8881300925925926,
+            "budgets": {
+              "1": {
+                "rare": 0,
+                "total": 107.66666666666667,
+                "unobserved": 0,
+                "positive": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  0
+                ]
+              },
+              "10": {
+                "rare": 0.5666666666666667,
+                "total": 430.53333333333336,
+                "unobserved": 0,
+                "positive": 0.1,
+                "precision": 0.01,
+                "recall": 0.008333333333333333,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  12
+                ]
+              },
+              "25": {
+                "rare": 1.9,
+                "total": 633.2,
+                "unobserved": 0,
+                "positive": 0.3,
+                "precision": 0.012,
+                "recall": 0.024999999999999998,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  15
+                ]
+              },
+              "50": {
+                "rare": 3.2333333333333334,
+                "total": 742.9333333333333,
+                "unobserved": 0,
+                "positive": 0.5,
+                "precision": 0.01,
+                "recall": 0.041666666666666664,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  15
+                ]
+              },
+              "100": {
+                "rare": 7,
+                "total": 802.8,
+                "unobserved": 0,
+                "positive": 0.9333333333333333,
+                "precision": 0.009333333333333334,
+                "recall": 0.07777777777777778,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  16
+                ]
+              },
+              "250": {
+                "rare": 11.5,
+                "total": 838.4666666666667,
+                "unobserved": 0,
+                "positive": 2.933333333333333,
+                "precision": 0.011733333333333333,
+                "recall": 0.24444444444444444,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  18
+                ]
+              },
+              "500": {
+                "rare": 16.2,
+                "total": 850.6666666666666,
+                "unobserved": 0,
+                "positive": 5.9,
+                "precision": 0.0118,
+                "recall": 0.4916666666666667,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  6,
+                  18
+                ]
+              },
+              "1000": {
+                "rare": 18,
+                "total": 854,
+                "unobserved": 0,
+                "positive": 12,
+                "precision": 0.012,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  18,
+                  18
+                ]
+              }
+            }
+          }
+        },
+        "1": {
+          "rare_faults": 72,
+          "positive_patterns": 153,
+          "prevalence": 0.153,
+          "median_total": 88.0,
+          "low_positives": 69,
+          "methods": {
+            "random": {
+              "rare_area": 0.35238888888888886,
+              "total_area": 0.8735185185185186,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 84,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 1,
+                  "total": 395,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.006535947712418301,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 3,
+                  "total": 651,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.08,
+                  "recall": 0.013071895424836602,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 14,
+                  "total": 750,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.12,
+                  "recall": 0.0392156862745098,
+                  "low_positive": 3,
+                  "low_recall": 0.043478260869565216
+                },
+                "100": {
+                  "rare": 23,
+                  "total": 787,
+                  "unobserved": 0,
+                  "positive": 18,
+                  "precision": 0.18,
+                  "recall": 0.11764705882352941,
+                  "low_positive": 12,
+                  "low_recall": 0.17391304347826086
+                },
+                "250": {
+                  "rare": 39,
+                  "total": 818,
+                  "unobserved": 0,
+                  "positive": 36,
+                  "precision": 0.144,
+                  "recall": 0.23529411764705882,
+                  "low_positive": 23,
+                  "low_recall": 0.3333333333333333
+                },
+                "500": {
+                  "rare": 53,
+                  "total": 835,
+                  "unobserved": 0,
+                  "positive": 72,
+                  "precision": 0.144,
+                  "recall": 0.47058823529411764,
+                  "low_positive": 40,
+                  "low_recall": 0.5797101449275363
+                },
+                "1000": {
+                  "rare": 72,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 153,
+                  "precision": 0.153,
+                  "recall": 1.0,
+                  "low_positive": 69,
+                  "low_recall": 1.0
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.6447777777777778,
+              "total_area": 0.9004166666666668,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 78,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 1,
+                  "total": 468,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.006535947712418301,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 6,
+                  "total": 630,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.24,
+                  "recall": 0.0392156862745098,
+                  "low_positive": 2,
+                  "low_recall": 0.028985507246376812
+                },
+                "50": {
+                  "rare": 15,
+                  "total": 757,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.22,
+                  "recall": 0.0718954248366013,
+                  "low_positive": 5,
+                  "low_recall": 0.07246376811594203
+                },
+                "100": {
+                  "rare": 59,
+                  "total": 827,
+                  "unobserved": 0,
+                  "positive": 21,
+                  "precision": 0.21,
+                  "recall": 0.13725490196078433,
+                  "low_positive": 10,
+                  "low_recall": 0.14492753623188406
+                },
+                "250": {
+                  "rare": 66,
+                  "total": 848,
+                  "unobserved": 0,
+                  "positive": 38,
+                  "precision": 0.152,
+                  "recall": 0.24836601307189543,
+                  "low_positive": 15,
+                  "low_recall": 0.21739130434782608
+                },
+                "500": {
+                  "rare": 71,
+                  "total": 853,
+                  "unobserved": 0,
+                  "positive": 78,
+                  "precision": 0.156,
+                  "recall": 0.5098039215686274,
+                  "low_positive": 38,
+                  "low_recall": 0.5507246376811594
+                },
+                "1000": {
+                  "rare": 72,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 153,
+                  "precision": 0.153,
+                  "recall": 1.0,
+                  "low_positive": 69,
+                  "low_recall": 1.0
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.8981111111111111,
+              "total_area": 0.7913935185185186,
+              "budgets": {
+                "1": {
+                  "rare": 23,
+                  "total": 169,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 1.0,
+                  "recall": 0.006535947712418301,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 49,
+                  "total": 348,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.9,
+                  "recall": 0.058823529411764705,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 52,
+                  "total": 446,
+                  "unobserved": 0,
+                  "positive": 13,
+                  "precision": 0.52,
+                  "recall": 0.08496732026143791,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 58,
+                  "total": 576,
+                  "unobserved": 0,
+                  "positive": 21,
+                  "precision": 0.42,
+                  "recall": 0.13725490196078433,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "100": {
+                  "rare": 66,
+                  "total": 713,
+                  "unobserved": 0,
+                  "positive": 36,
+                  "precision": 0.36,
+                  "recall": 0.23529411764705882,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "250": {
+                  "rare": 71,
+                  "total": 825,
+                  "unobserved": 0,
+                  "positive": 68,
+                  "precision": 0.272,
+                  "recall": 0.4444444444444444,
+                  "low_positive": 4,
+                  "low_recall": 0.057971014492753624
+                },
+                "500": {
+                  "rare": 72,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 119,
+                  "precision": 0.238,
+                  "recall": 0.7777777777777778,
+                  "low_positive": 36,
+                  "low_recall": 0.5217391304347826
+                },
+                "1000": {
+                  "rare": 72,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 153,
+                  "precision": 0.153,
+                  "recall": 1.0,
+                  "low_positive": 69,
+                  "low_recall": 1.0
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.534787037037037,
+            "rare_area_by_seed": [
+              0.35238888888888886,
+              0.5791666666666667,
+              0.3571111111111111,
+              0.4525555555555556,
+              0.4723333333333334,
+              0.5936111111111111,
+              0.6138333333333333,
+              0.401,
+              0.5676111111111112,
+              0.6325555555555555,
+              0.36016666666666663,
+              0.7268333333333333,
+              0.5495555555555556,
+              0.34349999999999997,
+              0.6267777777777778,
+              0.48577777777777775,
+              0.6604444444444444,
+              0.47794444444444445,
+              0.7108888888888889,
+              0.5057222222222222,
+              0.7478333333333333,
+              0.4947777777777778,
+              0.45433333333333337,
+              0.6211666666666666,
+              0.6338333333333334,
+              0.4311666666666667,
+              0.37472222222222223,
+              0.5707222222222222,
+              0.636888888888889,
+              0.6083888888888889
+            ],
+            "total_area": 0.8881300925925926,
+            "budgets": {
+              "1": {
+                "rare": 0.43333333333333335,
+                "total": 107.66666666666667,
+                "unobserved": 0,
+                "positive": 0.23333333333333334,
+                "precision": 0.23333333333333334,
+                "recall": 0.001525054466230937,
+                "low_positive": 0.03333333333333333,
+                "low_recall": 0.0004830917874396135,
+                "rare_range": [
+                  0,
+                  4
+                ]
+              },
+              "10": {
+                "rare": 4.466666666666667,
+                "total": 430.53333333333336,
+                "unobserved": 0,
+                "positive": 1.6666666666666667,
+                "precision": 0.16666666666666666,
+                "recall": 0.010893246187363835,
+                "low_positive": 0.7333333333333333,
+                "low_recall": 0.010628019323671498,
+                "rare_range": [
+                  0,
+                  30
+                ]
+              },
+              "25": {
+                "rare": 12.033333333333333,
+                "total": 633.2,
+                "unobserved": 0,
+                "positive": 3.9,
+                "precision": 0.156,
+                "recall": 0.025490196078431372,
+                "low_positive": 1.8,
+                "low_recall": 0.02608695652173913,
+                "rare_range": [
+                  2,
+                  37
+                ]
+              },
+              "50": {
+                "rare": 21.8,
+                "total": 742.9333333333333,
+                "unobserved": 0,
+                "positive": 7.866666666666666,
+                "precision": 0.15733333333333333,
+                "recall": 0.0514161220043573,
+                "low_positive": 3.6666666666666665,
+                "low_recall": 0.05314009661835749,
+                "rare_range": [
+                  4,
+                  47
+                ]
+              },
+              "100": {
+                "rare": 37.86666666666667,
+                "total": 802.8,
+                "unobserved": 0,
+                "positive": 15.8,
+                "precision": 0.158,
+                "recall": 0.10326797385620914,
+                "low_positive": 7.133333333333334,
+                "low_recall": 0.10338164251207729,
+                "rare_range": [
+                  13,
+                  57
+                ]
+              },
+              "250": {
+                "rare": 57.833333333333336,
+                "total": 838.4666666666667,
+                "unobserved": 0,
+                "positive": 38.8,
+                "precision": 0.1552,
+                "recall": 0.25359477124183005,
+                "low_positive": 17.633333333333333,
+                "low_recall": 0.25555555555555554,
+                "rare_range": [
+                  37,
+                  70
+                ]
+              },
+              "500": {
+                "rare": 68.66666666666667,
+                "total": 850.6666666666666,
+                "unobserved": 0,
+                "positive": 76.8,
+                "precision": 0.1536,
+                "recall": 0.5019607843137255,
+                "low_positive": 35.2,
+                "low_recall": 0.5101449275362319,
+                "rare_range": [
+                  53,
+                  72
+                ]
+              },
+              "1000": {
+                "rare": 72,
+                "total": 854,
+                "unobserved": 0,
+                "positive": 153,
+                "precision": 0.153,
+                "recall": 1.0,
+                "low_positive": 69,
+                "low_recall": 1.0,
+                "rare_range": [
+                  72,
+                  72
+                ]
+              }
+            }
+          }
+        }
+      },
+      "evaluation_labeling_seconds": 1.0614474170142785,
+      "bulk_sha256": {
+        "frozen.json": "74cf86d291fa8d1001168d7e1a7f2bc8a05954e12cbf23f1ba8a1ebb81b97eb0",
+        "evaluation.json": "fb4924da2ab4e9d21474485d4cd183d99142450197d634a9af51072bf8b6ee2b"
+      }
+    },
+    "c880": {
+      "thresholds": {
+        "0.5": {
+          "rare_faults": 97,
+          "positive_patterns": 48,
+          "prevalence": 0.048,
+          "median_total": 352.0,
+          "low_positives": 22,
+          "methods": {
+            "random": {
+              "rare_area": 0.3291134020618557,
+              "total_area": 0.8897090909090909,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 437,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 21,
+                  "total": 1160,
+                  "unobserved": 9,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.041666666666666664,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 29,
+                  "total": 1461,
+                  "unobserved": 9,
+                  "positive": 5,
+                  "precision": 0.2,
+                  "recall": 0.10416666666666667,
+                  "low_positive": 1,
+                  "low_recall": 0.045454545454545456
+                },
+                "50": {
+                  "rare": 31,
+                  "total": 1519,
+                  "unobserved": 9,
+                  "positive": 6,
+                  "precision": 0.12,
+                  "recall": 0.125,
+                  "low_positive": 2,
+                  "low_recall": 0.09090909090909091
+                },
+                "100": {
+                  "rare": 32,
+                  "total": 1605,
+                  "unobserved": 9,
+                  "positive": 7,
+                  "precision": 0.07,
+                  "recall": 0.14583333333333334,
+                  "low_positive": 3,
+                  "low_recall": 0.13636363636363635
+                },
+                "250": {
+                  "rare": 40,
+                  "total": 1664,
+                  "unobserved": 9,
+                  "positive": 13,
+                  "precision": 0.052,
+                  "recall": 0.2708333333333333,
+                  "low_positive": 5,
+                  "low_recall": 0.22727272727272727
+                },
+                "500": {
+                  "rare": 74,
+                  "total": 1726,
+                  "unobserved": 9,
+                  "positive": 27,
+                  "precision": 0.054,
+                  "recall": 0.5625,
+                  "low_positive": 14,
+                  "low_recall": 0.6363636363636364
+                },
+                "1000": {
+                  "rare": 83,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 48,
+                  "precision": 0.048,
+                  "recall": 1.0,
+                  "low_positive": 22,
+                  "low_recall": 1.0
+                }
+              },
+              "online_seconds": {
+                "1": 0.0027216249145567417,
+                "10": 0.024973335093818605,
+                "25": 0.06208533339668065,
+                "50": 0.15282128937542439,
+                "100": 0.27448316023219377,
+                "250": 0.6399588715285063,
+                "500": 1.2746495737228543,
+                "1000": 2.521675492054783
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 330,
+                  "detected": 60,
+                  "seconds": [
+                    0.835869709844701,
+                    0.8414621556876227,
+                    0.8322539085056633
+                  ],
+                  "median_seconds": 0.835869709844701
+                },
+                "90": null,
+                "100": null
+              }
+            },
+            "diversity": {
+              "rare_area": 0.39043298969072165,
+              "total_area": 0.8946659090909092,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 460,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 1192,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 15,
+                  "total": 1399,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.020833333333333332,
+                  "low_positive": 1,
+                  "low_recall": 0.045454545454545456
+                },
+                "50": {
+                  "rare": 19,
+                  "total": 1534,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.08,
+                  "recall": 0.08333333333333333,
+                  "low_positive": 3,
+                  "low_recall": 0.13636363636363635
+                },
+                "100": {
+                  "rare": 36,
+                  "total": 1592,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.06,
+                  "recall": 0.125,
+                  "low_positive": 4,
+                  "low_recall": 0.18181818181818182
+                },
+                "250": {
+                  "rare": 63,
+                  "total": 1712,
+                  "unobserved": 9,
+                  "positive": 13,
+                  "precision": 0.052,
+                  "recall": 0.2708333333333333,
+                  "low_positive": 6,
+                  "low_recall": 0.2727272727272727
+                },
+                "500": {
+                  "rare": 73,
+                  "total": 1733,
+                  "unobserved": 9,
+                  "positive": 22,
+                  "precision": 0.044,
+                  "recall": 0.4583333333333333,
+                  "low_positive": 10,
+                  "low_recall": 0.45454545454545453
+                },
+                "1000": {
+                  "rare": 83,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 48,
+                  "precision": 0.048,
+                  "recall": 1.0,
+                  "low_positive": 22,
+                  "low_recall": 1.0
+                }
+              },
+              "online_seconds": {
+                "1": 0.0037308760220184922,
+                "10": 0.02570137707516551,
+                "25": 0.09295999992173165,
+                "50": 0.1546597887063399,
+                "100": 0.2806300356751308,
+                "250": 0.6479940267745405,
+                "500": 1.2936022687936202,
+                "1000": 2.56583217123989
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 165,
+                  "detected": 58,
+                  "seconds": [
+                    0.4476058284053579,
+                    0.4391495755407959,
+                    0.4075570048298687
+                  ],
+                  "median_seconds": 0.4391495755407959
+                },
+                "90": null,
+                "100": null
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.30795876288659796,
+              "total_area": 0.8551454545454545,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 261,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 690,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 2,
+                  "total": 1115,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.08,
+                  "recall": 0.041666666666666664,
+                  "low_positive": 2,
+                  "low_recall": 0.09090909090909091
+                },
+                "50": {
+                  "rare": 5,
+                  "total": 1445,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.12,
+                  "recall": 0.125,
+                  "low_positive": 5,
+                  "low_recall": 0.22727272727272727
+                },
+                "100": {
+                  "rare": 27,
+                  "total": 1583,
+                  "unobserved": 0,
+                  "positive": 8,
+                  "precision": 0.08,
+                  "recall": 0.16666666666666666,
+                  "low_positive": 7,
+                  "low_recall": 0.3181818181818182
+                },
+                "250": {
+                  "rare": 59,
+                  "total": 1693,
+                  "unobserved": 0,
+                  "positive": 17,
+                  "precision": 0.068,
+                  "recall": 0.3541666666666667,
+                  "low_positive": 13,
+                  "low_recall": 0.5909090909090909
+                },
+                "500": {
+                  "rare": 70,
+                  "total": 1721,
+                  "unobserved": 0,
+                  "positive": 32,
+                  "precision": 0.064,
+                  "recall": 0.6666666666666666,
+                  "low_positive": 19,
+                  "low_recall": 0.8636363636363636
+                },
+                "1000": {
+                  "rare": 83,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 48,
+                  "precision": 0.048,
+                  "recall": 1.0,
+                  "low_positive": 22,
+                  "low_recall": 1.0
+                }
+              },
+              "online_seconds": {
+                "1": 0.28006183286197484,
+                "10": 0.3029671229887754,
+                "25": 0.33949145721271634,
+                "50": 0.4016702042426914,
+                "100": 0.5269308334682137,
+                "250": 0.9201933309668675,
+                "500": 1.532879570266232,
+                "1000": 2.7833127786871046
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 201,
+                  "detected": 56,
+                  "seconds": [
+                    0.780432082596235,
+                    0.765954282716848,
+                    0.7726034562801942
+                  ],
+                  "median_seconds": 0.7726034562801942
+                },
+                "90": null,
+                "100": null
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.20736219931271477,
+            "rare_area_by_seed": [
+              0.3291134020618557,
+              0.10136082474226805,
+              0.18890721649484538,
+              0.23649484536082477,
+              0.29129896907216496,
+              0.1794639175257732,
+              0.22771134020618558,
+              0.21344329896907216,
+              0.0803298969072165,
+              0.14317525773195877,
+              0.2550103092783505,
+              0.304,
+              0.1947216494845361,
+              0.3028865979381443,
+              0.091340206185567,
+              0.13711340206185568,
+              0.17797938144329897,
+              0.05868041237113402,
+              0.21938144329896908,
+              0.27018556701030927,
+              0.21797938144329895,
+              0.13942268041237113,
+              0.14837113402061855,
+              0.08865979381443298,
+              0.1058556701030928,
+              0.16845360824742267,
+              0.3177319587628866,
+              0.28169072164948455,
+              0.2076701030927835,
+              0.5424329896907216
+            ],
+            "total_area": 0.8837319696969697,
+            "budgets": {
+              "1": {
+                "rare": 0.03333333333333333,
+                "total": 346.93333333333334,
+                "unobserved": 0,
+                "positive": 0.03333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.0006944444444444444,
+                "low_positive": 0.03333333333333333,
+                "low_recall": 0.0015151515151515152,
+                "rare_range": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "rare": 3.5,
+                "total": 1158.4,
+                "unobserved": 0.9,
+                "positive": 0.4666666666666667,
+                "precision": 0.04666666666666667,
+                "recall": 0.009722222222222222,
+                "low_positive": 0.16666666666666666,
+                "low_recall": 0.007575757575757576,
+                "rare_range": [
+                  0,
+                  22
+                ]
+              },
+              "25": {
+                "rare": 5.766666666666667,
+                "total": 1381.2333333333333,
+                "unobserved": 0.9,
+                "positive": 1.2333333333333334,
+                "precision": 0.04933333333333333,
+                "recall": 0.025694444444444443,
+                "low_positive": 0.6,
+                "low_recall": 0.027272727272727275,
+                "rare_range": [
+                  0,
+                  29
+                ]
+              },
+              "50": {
+                "rare": 9.4,
+                "total": 1498.2666666666667,
+                "unobserved": 1.2,
+                "positive": 2.3333333333333335,
+                "precision": 0.04666666666666667,
+                "recall": 0.04861111111111111,
+                "low_positive": 1.1333333333333333,
+                "low_recall": 0.051515151515151514,
+                "rare_range": [
+                  0,
+                  43
+                ]
+              },
+              "100": {
+                "rare": 15.766666666666667,
+                "total": 1588.7666666666667,
+                "unobserved": 1.2,
+                "positive": 4.466666666666667,
+                "precision": 0.04466666666666667,
+                "recall": 0.09305555555555556,
+                "low_positive": 2.2333333333333334,
+                "low_recall": 0.10151515151515152,
+                "rare_range": [
+                  2,
+                  60
+                ]
+              },
+              "250": {
+                "rare": 34.6,
+                "total": 1673.7666666666667,
+                "unobserved": 3,
+                "positive": 12.433333333333334,
+                "precision": 0.04973333333333333,
+                "recall": 0.2590277777777778,
+                "low_positive": 5.766666666666667,
+                "low_recall": 0.26212121212121214,
+                "rare_range": [
+                  13,
+                  64
+                ]
+              },
+              "500": {
+                "rare": 55.96666666666667,
+                "total": 1710.4333333333334,
+                "unobserved": 4.8,
+                "positive": 24.533333333333335,
+                "precision": 0.04906666666666667,
+                "recall": 0.5111111111111111,
+                "low_positive": 11.4,
+                "low_recall": 0.5181818181818182,
+                "rare_range": [
+                  26,
+                  76
+                ]
+              },
+              "1000": {
+                "rare": 83,
+                "total": 1743,
+                "unobserved": 9,
+                "positive": 48,
+                "precision": 0.048,
+                "recall": 1.0,
+                "low_positive": 22,
+                "low_recall": 1.0,
+                "rare_range": [
+                  83,
+                  83
+                ]
+              }
+            }
+          },
+          "average_precision": 0.07261854087511517
+        },
+        "0.25": {
+          "rare_faults": 76,
+          "positive_patterns": 19,
+          "prevalence": 0.019,
+          "median_total": 352.0,
+          "low_positives": 10,
+          "methods": {
+            "random": {
+              "rare_area": 0.28526315789473683,
+              "total_area": 0.8897090909090909,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 437,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 20,
+                  "total": 1160,
+                  "unobserved": 9,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.05263157894736842,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 21,
+                  "total": 1461,
+                  "unobserved": 9,
+                  "positive": 2,
+                  "precision": 0.08,
+                  "recall": 0.10526315789473684,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 21,
+                  "total": 1519,
+                  "unobserved": 9,
+                  "positive": 2,
+                  "precision": 0.04,
+                  "recall": 0.10526315789473684,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "100": {
+                  "rare": 22,
+                  "total": 1605,
+                  "unobserved": 9,
+                  "positive": 3,
+                  "precision": 0.03,
+                  "recall": 0.15789473684210525,
+                  "low_positive": 1,
+                  "low_recall": 0.1
+                },
+                "250": {
+                  "rare": 27,
+                  "total": 1664,
+                  "unobserved": 9,
+                  "positive": 6,
+                  "precision": 0.024,
+                  "recall": 0.3157894736842105,
+                  "low_positive": 3,
+                  "low_recall": 0.3
+                },
+                "500": {
+                  "rare": 55,
+                  "total": 1726,
+                  "unobserved": 9,
+                  "positive": 11,
+                  "precision": 0.022,
+                  "recall": 0.5789473684210527,
+                  "low_positive": 7,
+                  "low_recall": 0.7
+                },
+                "1000": {
+                  "rare": 63,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 19,
+                  "precision": 0.019,
+                  "recall": 1.0,
+                  "low_positive": 10,
+                  "low_recall": 1.0
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.3893684210526316,
+              "total_area": 0.8946659090909092,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 460,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 1192,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 11,
+                  "total": 1399,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.05263157894736842,
+                  "low_positive": 1,
+                  "low_recall": 0.1
+                },
+                "50": {
+                  "rare": 12,
+                  "total": 1534,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.06,
+                  "recall": 0.15789473684210525,
+                  "low_positive": 2,
+                  "low_recall": 0.2
+                },
+                "100": {
+                  "rare": 28,
+                  "total": 1592,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.04,
+                  "recall": 0.21052631578947367,
+                  "low_positive": 3,
+                  "low_recall": 0.3
+                },
+                "250": {
+                  "rare": 51,
+                  "total": 1712,
+                  "unobserved": 9,
+                  "positive": 6,
+                  "precision": 0.024,
+                  "recall": 0.3157894736842105,
+                  "low_positive": 3,
+                  "low_recall": 0.3
+                },
+                "500": {
+                  "rare": 53,
+                  "total": 1733,
+                  "unobserved": 9,
+                  "positive": 10,
+                  "precision": 0.02,
+                  "recall": 0.5263157894736842,
+                  "low_positive": 4,
+                  "low_recall": 0.4
+                },
+                "1000": {
+                  "rare": 63,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 19,
+                  "precision": 0.019,
+                  "recall": 1.0,
+                  "low_positive": 10,
+                  "low_recall": 1.0
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.2788947368421053,
+              "total_area": 0.8551454545454545,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 261,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 690,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 1115,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "50": {
+                  "rare": 1,
+                  "total": 1445,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.02,
+                  "recall": 0.05263157894736842,
+                  "low_positive": 1,
+                  "low_recall": 0.1
+                },
+                "100": {
+                  "rare": 17,
+                  "total": 1583,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.02,
+                  "recall": 0.10526315789473684,
+                  "low_positive": 2,
+                  "low_recall": 0.2
+                },
+                "250": {
+                  "rare": 47,
+                  "total": 1693,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.024,
+                  "recall": 0.3157894736842105,
+                  "low_positive": 5,
+                  "low_recall": 0.5
+                },
+                "500": {
+                  "rare": 51,
+                  "total": 1721,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.018,
+                  "recall": 0.47368421052631576,
+                  "low_positive": 7,
+                  "low_recall": 0.7
+                },
+                "1000": {
+                  "rare": 63,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 19,
+                  "precision": 0.019,
+                  "recall": 1.0,
+                  "low_positive": 10,
+                  "low_recall": 1.0
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.18497894736842105,
+            "rare_area_by_seed": [
+              0.28526315789473683,
+              0.07178947368421053,
+              0.18152631578947367,
+              0.19578947368421054,
+              0.31842105263157894,
+              0.14021052631578948,
+              0.2123684210526316,
+              0.19247368421052632,
+              0.046052631578947366,
+              0.10868421052631579,
+              0.22178947368421054,
+              0.34036842105263154,
+              0.13526315789473684,
+              0.29257894736842105,
+              0.05263157894736842,
+              0.11721052631578947,
+              0.15710526315789472,
+              0.03342105263157895,
+              0.18794736842105264,
+              0.21878947368421053,
+              0.22094736842105264,
+              0.1453157894736842,
+              0.10947368421052632,
+              0.04905263157894737,
+              0.03963157894736842,
+              0.1725263157894737,
+              0.31105263157894736,
+              0.2157894736842105,
+              0.20573684210526313,
+              0.5701578947368421
+            ],
+            "total_area": 0.8837319696969697,
+            "budgets": {
+              "1": {
+                "rare": 0.03333333333333333,
+                "total": 346.93333333333334,
+                "unobserved": 0,
+                "positive": 0.03333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.0017543859649122805,
+                "low_positive": 0.03333333333333333,
+                "low_recall": 0.0033333333333333335,
+                "rare_range": [
+                  0,
+                  1
+                ]
+              },
+              "10": {
+                "rare": 3.033333333333333,
+                "total": 1158.4,
+                "unobserved": 0.9,
+                "positive": 0.3,
+                "precision": 0.030000000000000002,
+                "recall": 0.015789473684210527,
+                "low_positive": 0.1,
+                "low_recall": 0.01,
+                "rare_range": [
+                  0,
+                  20
+                ]
+              },
+              "25": {
+                "rare": 4.133333333333334,
+                "total": 1381.2333333333333,
+                "unobserved": 0.9,
+                "positive": 0.5666666666666667,
+                "precision": 0.02266666666666667,
+                "recall": 0.02982456140350877,
+                "low_positive": 0.2,
+                "low_recall": 0.02,
+                "rare_range": [
+                  0,
+                  21
+                ]
+              },
+              "50": {
+                "rare": 6.766666666666667,
+                "total": 1498.2666666666667,
+                "unobserved": 1.2,
+                "positive": 1.0333333333333334,
+                "precision": 0.020666666666666667,
+                "recall": 0.0543859649122807,
+                "low_positive": 0.36666666666666664,
+                "low_recall": 0.03666666666666667,
+                "rare_range": [
+                  0,
+                  36
+                ]
+              },
+              "100": {
+                "rare": 10.966666666666667,
+                "total": 1588.7666666666667,
+                "unobserved": 1.2,
+                "positive": 2.033333333333333,
+                "precision": 0.020333333333333335,
+                "recall": 0.10701754385964912,
+                "low_positive": 1,
+                "low_recall": 0.1,
+                "rare_range": [
+                  0,
+                  50
+                ]
+              },
+              "250": {
+                "rare": 23.833333333333332,
+                "total": 1673.7666666666667,
+                "unobserved": 3,
+                "positive": 5.166666666666667,
+                "precision": 0.020666666666666667,
+                "recall": 0.27192982456140347,
+                "low_positive": 2.7333333333333334,
+                "low_recall": 0.2733333333333333,
+                "rare_range": [
+                  4,
+                  51
+                ]
+              },
+              "500": {
+                "rare": 38.93333333333333,
+                "total": 1710.4333333333334,
+                "unobserved": 4.8,
+                "positive": 9.633333333333333,
+                "precision": 0.019266666666666668,
+                "recall": 0.5070175438596491,
+                "low_positive": 4.966666666666667,
+                "low_recall": 0.49666666666666665,
+                "rare_range": [
+                  12,
+                  62
+                ]
+              },
+              "1000": {
+                "rare": 63,
+                "total": 1743,
+                "unobserved": 9,
+                "positive": 19,
+                "precision": 0.019,
+                "recall": 1.0,
+                "low_positive": 10,
+                "low_recall": 1.0,
+                "rare_range": [
+                  63,
+                  63
+                ]
+              }
+            }
+          }
+        },
+        "1": {
+          "rare_faults": 169,
+          "positive_patterns": 168,
+          "prevalence": 0.168,
+          "median_total": 352.0,
+          "low_positives": 67,
+          "methods": {
+            "random": {
+              "rare_area": 0.3636449704142012,
+              "total_area": 0.8897090909090909,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 437,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 23,
+                  "total": 1160,
+                  "unobserved": 9,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.011904761904761904,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 40,
+                  "total": 1461,
+                  "unobserved": 9,
+                  "positive": 7,
+                  "precision": 0.28,
+                  "recall": 0.041666666666666664,
+                  "low_positive": 1,
+                  "low_recall": 0.014925373134328358
+                },
+                "50": {
+                  "rare": 43,
+                  "total": 1519,
+                  "unobserved": 9,
+                  "positive": 10,
+                  "precision": 0.2,
+                  "recall": 0.05952380952380952,
+                  "low_positive": 2,
+                  "low_recall": 0.029850746268656716
+                },
+                "100": {
+                  "rare": 59,
+                  "total": 1605,
+                  "unobserved": 9,
+                  "positive": 15,
+                  "precision": 0.15,
+                  "recall": 0.08928571428571429,
+                  "low_positive": 4,
+                  "low_recall": 0.05970149253731343
+                },
+                "250": {
+                  "rare": 90,
+                  "total": 1664,
+                  "unobserved": 9,
+                  "positive": 37,
+                  "precision": 0.148,
+                  "recall": 0.22023809523809523,
+                  "low_positive": 10,
+                  "low_recall": 0.14925373134328357
+                },
+                "500": {
+                  "rare": 142,
+                  "total": 1726,
+                  "unobserved": 9,
+                  "positive": 79,
+                  "precision": 0.158,
+                  "recall": 0.47023809523809523,
+                  "low_positive": 30,
+                  "low_recall": 0.44776119402985076
+                },
+                "1000": {
+                  "rare": 155,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 168,
+                  "precision": 0.168,
+                  "recall": 1.0,
+                  "low_positive": 67,
+                  "low_recall": 1.0
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.43261538461538457,
+              "total_area": 0.8946659090909092,
+              "budgets": {
+                "1": {
+                  "rare": 1,
+                  "total": 460,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 1.0,
+                  "recall": 0.005952380952380952,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 1,
+                  "total": 1192,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.005952380952380952,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "25": {
+                  "rare": 18,
+                  "total": 1399,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.16,
+                  "recall": 0.023809523809523808,
+                  "low_positive": 2,
+                  "low_recall": 0.029850746268656716
+                },
+                "50": {
+                  "rare": 44,
+                  "total": 1534,
+                  "unobserved": 0,
+                  "positive": 12,
+                  "precision": 0.24,
+                  "recall": 0.07142857142857142,
+                  "low_positive": 5,
+                  "low_recall": 0.07462686567164178
+                },
+                "100": {
+                  "rare": 65,
+                  "total": 1592,
+                  "unobserved": 0,
+                  "positive": 20,
+                  "precision": 0.2,
+                  "recall": 0.11904761904761904,
+                  "low_positive": 10,
+                  "low_recall": 0.14925373134328357
+                },
+                "250": {
+                  "rare": 132,
+                  "total": 1712,
+                  "unobserved": 9,
+                  "positive": 42,
+                  "precision": 0.168,
+                  "recall": 0.25,
+                  "low_positive": 17,
+                  "low_recall": 0.2537313432835821
+                },
+                "500": {
+                  "rare": 145,
+                  "total": 1733,
+                  "unobserved": 9,
+                  "positive": 85,
+                  "precision": 0.17,
+                  "recall": 0.5059523809523809,
+                  "low_positive": 31,
+                  "low_recall": 0.4626865671641791
+                },
+                "1000": {
+                  "rare": 155,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 168,
+                  "precision": 0.168,
+                  "recall": 1.0,
+                  "low_positive": 67,
+                  "low_recall": 1.0
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.4408284023668639,
+              "total_area": 0.8551454545454545,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 261,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": 0.0
+                },
+                "10": {
+                  "rare": 1,
+                  "total": 690,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.011904761904761904,
+                  "low_positive": 2,
+                  "low_recall": 0.029850746268656716
+                },
+                "25": {
+                  "rare": 26,
+                  "total": 1115,
+                  "unobserved": 0,
+                  "positive": 8,
+                  "precision": 0.32,
+                  "recall": 0.047619047619047616,
+                  "low_positive": 8,
+                  "low_recall": 0.11940298507462686
+                },
+                "50": {
+                  "rare": 44,
+                  "total": 1445,
+                  "unobserved": 0,
+                  "positive": 17,
+                  "precision": 0.34,
+                  "recall": 0.10119047619047619,
+                  "low_positive": 15,
+                  "low_recall": 0.22388059701492538
+                },
+                "100": {
+                  "rare": 74,
+                  "total": 1583,
+                  "unobserved": 0,
+                  "positive": 22,
+                  "precision": 0.22,
+                  "recall": 0.13095238095238096,
+                  "low_positive": 20,
+                  "low_recall": 0.29850746268656714
+                },
+                "250": {
+                  "rare": 116,
+                  "total": 1693,
+                  "unobserved": 0,
+                  "positive": 49,
+                  "precision": 0.196,
+                  "recall": 0.2916666666666667,
+                  "low_positive": 35,
+                  "low_recall": 0.5223880597014925
+                },
+                "500": {
+                  "rare": 142,
+                  "total": 1721,
+                  "unobserved": 0,
+                  "positive": 98,
+                  "precision": 0.196,
+                  "recall": 0.5833333333333334,
+                  "low_positive": 55,
+                  "low_recall": 0.8208955223880597
+                },
+                "1000": {
+                  "rare": 155,
+                  "total": 1743,
+                  "unobserved": 9,
+                  "positive": 168,
+                  "precision": 0.168,
+                  "recall": 1.0,
+                  "low_positive": 67,
+                  "low_recall": 1.0
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.35290808678500984,
+            "rare_area_by_seed": [
+              0.3636449704142012,
+              0.3354082840236686,
+              0.3518579881656805,
+              0.37952662721893493,
+              0.46435502958579883,
+              0.3421065088757397,
+              0.30338461538461536,
+              0.37285207100591716,
+              0.2619881656804734,
+              0.34288757396449704,
+              0.40378698224852067,
+              0.42764497041420124,
+              0.2838579881656805,
+              0.3577278106508876,
+              0.31519526627218936,
+              0.401207100591716,
+              0.28475739644970416,
+              0.23185798816568046,
+              0.35519526627218934,
+              0.4501538461538461,
+              0.3442603550295858,
+              0.30454437869822487,
+              0.2787455621301775,
+              0.2976094674556213,
+              0.29289940828402367,
+              0.3104378698224852,
+              0.36733727810650885,
+              0.437775147928994,
+              0.36231952662721895,
+              0.5619171597633136
+            ],
+            "total_area": 0.8837319696969697,
+            "budgets": {
+              "1": {
+                "rare": 0.8666666666666667,
+                "total": 346.93333333333334,
+                "unobserved": 0,
+                "positive": 0.13333333333333333,
+                "precision": 0.13333333333333333,
+                "recall": 0.0007936507936507937,
+                "low_positive": 0.03333333333333333,
+                "low_recall": 0.0004975124378109452,
+                "rare_range": [
+                  0,
+                  12
+                ]
+              },
+              "10": {
+                "rare": 8.033333333333333,
+                "total": 1158.4,
+                "unobserved": 0.9,
+                "positive": 1.7,
+                "precision": 0.17,
+                "recall": 0.010119047619047618,
+                "low_positive": 0.7,
+                "low_recall": 0.010447761194029851,
+                "rare_range": [
+                  0,
+                  26
+                ]
+              },
+              "25": {
+                "rare": 16.6,
+                "total": 1381.2333333333333,
+                "unobserved": 0.9,
+                "positive": 4.166666666666667,
+                "precision": 0.16666666666666669,
+                "recall": 0.0248015873015873,
+                "low_positive": 1.8,
+                "low_recall": 0.026865671641791045,
+                "rare_range": [
+                  0,
+                  40
+                ]
+              },
+              "50": {
+                "rare": 31.166666666666668,
+                "total": 1498.2666666666667,
+                "unobserved": 1.2,
+                "positive": 8.1,
+                "precision": 0.162,
+                "recall": 0.04821428571428571,
+                "low_positive": 3.566666666666667,
+                "low_recall": 0.05323383084577114,
+                "rare_range": [
+                  1,
+                  60
+                ]
+              },
+              "100": {
+                "rare": 52.1,
+                "total": 1588.7666666666667,
+                "unobserved": 1.2,
+                "positive": 15.833333333333334,
+                "precision": 0.15833333333333333,
+                "recall": 0.09424603174603174,
+                "low_positive": 6.633333333333334,
+                "low_recall": 0.0990049751243781,
+                "rare_range": [
+                  31,
+                  108
+                ]
+              },
+              "250": {
+                "rare": 97.4,
+                "total": 1673.7666666666667,
+                "unobserved": 3,
+                "positive": 41.86666666666667,
+                "precision": 0.16746666666666668,
+                "recall": 0.2492063492063492,
+                "low_positive": 17.4,
+                "low_recall": 0.25970149253731345,
+                "rare_range": [
+                  72,
+                  130
+                ]
+              },
+              "500": {
+                "rare": 126.96666666666667,
+                "total": 1710.4333333333334,
+                "unobserved": 4.8,
+                "positive": 83.5,
+                "precision": 0.167,
+                "recall": 0.49702380952380953,
+                "low_positive": 34.233333333333334,
+                "low_recall": 0.5109452736318408,
+                "rare_range": [
+                  98,
+                  148
+                ]
+              },
+              "1000": {
+                "rare": 155,
+                "total": 1743,
+                "unobserved": 9,
+                "positive": 168,
+                "precision": 0.168,
+                "recall": 1.0,
+                "low_positive": 67,
+                "low_recall": 1.0,
+                "rare_range": [
+                  155,
+                  155
+                ]
+              }
+            }
+          }
+        }
+      },
+      "evaluation_labeling_seconds": 2.6197437499649823,
+      "bulk_sha256": {
+        "frozen.json": "ba16b1c1388adca17060f9790a61bc1f26de5c3acfa02d9e751150aaff512c6a",
+        "evaluation.json": "ac59accb07553eafb15927459a1931a30f91890a5cb178de56ae3f942e722d45"
+      }
+    },
+    "c499": {
+      "thresholds": {
+        "0.5": {
+          "rare_faults": 72,
+          "positive_patterns": 86,
+          "prevalence": 0.086,
+          "median_total": 177.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.3571666666666667,
+              "total_area": 0.8385450901803607,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 156,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 3,
+                  "total": 545,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.011627906976744186,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 9,
+                  "total": 722,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.12,
+                  "recall": 0.03488372093023256,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 9,
+                  "total": 774,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.06,
+                  "recall": 0.03488372093023256,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 21,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 8,
+                  "precision": 0.08,
+                  "recall": 0.09302325581395349,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 45,
+                  "total": 948,
+                  "unobserved": 0,
+                  "positive": 22,
+                  "precision": 0.088,
+                  "recall": 0.2558139534883721,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 57,
+                  "total": 972,
+                  "unobserved": 0,
+                  "positive": 41,
+                  "precision": 0.082,
+                  "recall": 0.47674418604651164,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 72,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 86,
+                  "precision": 0.086,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              },
+              "online_seconds": {
+                "1": 0.001565749989822507,
+                "10": 0.01427095988765359,
+                "25": 0.035578961949795485,
+                "50": 0.07039754698053002,
+                "100": 0.16710838326252997,
+                "250": 0.3775773801608011,
+                "500": 0.7267475357512012,
+                "1000": 1.4468391160480678
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 142,
+                  "detected": 36,
+                  "seconds": [
+                    0.22633188392501324,
+                    0.23051475186366588,
+                    0.1986101563088596
+                  ],
+                  "median_seconds": 0.22633188392501324
+                },
+                "90": {
+                  "patterns": 637,
+                  "detected": 66,
+                  "seconds": [
+                    0.9121707800077274,
+                    0.9522889110958204,
+                    0.9288556352257729
+                  ],
+                  "median_seconds": 0.9288556352257729
+                },
+                "100": {
+                  "patterns": 948,
+                  "detected": 72,
+                  "seconds": [
+                    1.3746551144868135,
+                    1.3917217397829518,
+                    1.3724407961126417
+                  ],
+                  "median_seconds": 1.3746551144868135
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.3611666666666667,
+              "total_area": 0.8357194388777555,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 156,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 509,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 3,
+                  "total": 661,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.011627906976744186,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 3,
+                  "total": 704,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.02,
+                  "recall": 0.011627906976744186,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 27,
+                  "total": 858,
+                  "unobserved": 0,
+                  "positive": 10,
+                  "precision": 0.1,
+                  "recall": 0.11627906976744186,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 45,
+                  "total": 953,
+                  "unobserved": 0,
+                  "positive": 17,
+                  "precision": 0.068,
+                  "recall": 0.19767441860465115,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 57,
+                  "total": 972,
+                  "unobserved": 0,
+                  "positive": 38,
+                  "precision": 0.076,
+                  "recall": 0.4418604651162791,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 72,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 86,
+                  "precision": 0.086,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              },
+              "online_seconds": {
+                "1": 0.002418750082142651,
+                "10": 0.014970372430980206,
+                "25": 0.03584362450055778,
+                "50": 0.07070991524960846,
+                "100": 0.14112008886877447,
+                "250": 0.3847194955451414,
+                "500": 0.7361179476138204,
+                "1000": 1.471429288154468
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 183,
+                  "detected": 36,
+                  "seconds": [
+                    0.2573397171217948,
+                    0.2873155336128548,
+                    0.2907334122573957
+                  ],
+                  "median_seconds": 0.2873155336128548
+                },
+                "90": {
+                  "patterns": 676,
+                  "detected": 66,
+                  "seconds": [
+                    0.9854740333976224,
+                    0.9873975245282054,
+                    1.0093726878985763
+                  ],
+                  "median_seconds": 0.9873975245282054
+                },
+                "100": {
+                  "patterns": 851,
+                  "detected": 72,
+                  "seconds": [
+                    1.2317945741815493,
+                    1.2662962349131703,
+                    1.2593503596726805
+                  ],
+                  "median_seconds": 1.2593503596726805
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.02033333333333333,
+              "total_area": 0.5915150300601202,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 160,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 291,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 410,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 466,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 599,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 9,
+                  "total": 762,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.012,
+                  "recall": 0.03488372093023256,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 21,
+                  "total": 888,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.018,
+                  "recall": 0.10465116279069768,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 72,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 86,
+                  "precision": 0.086,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              },
+              "online_seconds": {
+                "1": 0.15394674998242408,
+                "10": 0.16664829209912568,
+                "25": 0.1876862517092377,
+                "50": 0.22340232587885112,
+                "100": 0.29364391521085054,
+                "250": 0.5025766713079065,
+                "500": 0.8892421786440536,
+                "1000": 1.5974067550851032
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 537,
+                  "detected": 36,
+                  "seconds": [
+                    0.9343785076634958,
+                    0.9462150565814227,
+                    0.9411581358872354
+                  ],
+                  "median_seconds": 0.9411581358872354
+                },
+                "90": {
+                  "patterns": 725,
+                  "detected": 66,
+                  "seconds": [
+                    1.19617918797303,
+                    1.209255010006018,
+                    1.2014406685484573
+                  ],
+                  "median_seconds": 1.2014406685484573
+                },
+                "100": {
+                  "patterns": 900,
+                  "detected": 72,
+                  "seconds": [
+                    1.4395116391824558,
+                    1.456751880934462,
+                    1.474925129325129
+                  ],
+                  "median_seconds": 1.456751880934462
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.3396,
+            "rare_area_by_seed": [
+              0.3571666666666667,
+              0.36983333333333335,
+              0.33366666666666667,
+              0.3945,
+              0.25183333333333335,
+              0.4238333333333333,
+              0.3436666666666667,
+              0.303,
+              0.37066666666666664,
+              0.3068333333333333,
+              0.27666666666666667,
+              0.3393333333333333,
+              0.39266666666666666,
+              0.33116666666666666,
+              0.361,
+              0.35733333333333334,
+              0.374,
+              0.26566666666666666,
+              0.49733333333333335,
+              0.36416666666666664,
+              0.372,
+              0.37116666666666664,
+              0.24416666666666664,
+              0.2738333333333334,
+              0.418,
+              0.3436666666666667,
+              0.26899999999999996,
+              0.32833333333333337,
+              0.198,
+              0.3555
+            ],
+            "total_area": 0.8434824315297261,
+            "budgets": {
+              "1": {
+                "rare": 0.1,
+                "total": 186.43333333333334,
+                "unobserved": 0,
+                "positive": 0.03333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.0003875968992248062,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  3
+                ]
+              },
+              "10": {
+                "rare": 2.3,
+                "total": 538.0333333333333,
+                "unobserved": 0,
+                "positive": 0.8,
+                "precision": 0.08,
+                "recall": 0.009302325581395349,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  12
+                ]
+              },
+              "25": {
+                "rare": 6.2,
+                "total": 682.8333333333334,
+                "unobserved": 0,
+                "positive": 2.1333333333333333,
+                "precision": 0.08533333333333333,
+                "recall": 0.024806201550387597,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  21
+                ]
+              },
+              "50": {
+                "rare": 11.6,
+                "total": 775.5333333333333,
+                "unobserved": 0,
+                "positive": 4.166666666666667,
+                "precision": 0.08333333333333333,
+                "recall": 0.04844961240310078,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  6,
+                  21
+                ]
+              },
+              "100": {
+                "rare": 21.4,
+                "total": 862.6666666666666,
+                "unobserved": 0,
+                "positive": 8.266666666666667,
+                "precision": 0.08266666666666667,
+                "recall": 0.09612403100775194,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  12,
+                  39
+                ]
+              },
+              "250": {
+                "rare": 43.9,
+                "total": 948.4,
+                "unobserved": 0,
+                "positive": 21.666666666666668,
+                "precision": 0.08666666666666667,
+                "recall": 0.25193798449612403,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  33,
+                  57
+                ]
+              },
+              "500": {
+                "rare": 61.3,
+                "total": 976.4333333333333,
+                "unobserved": 0,
+                "positive": 42.266666666666666,
+                "precision": 0.08453333333333334,
+                "recall": 0.49147286821705427,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  51,
+                  69
+                ]
+              },
+              "1000": {
+                "rare": 72,
+                "total": 990,
+                "unobserved": 0,
+                "positive": 86,
+                "precision": 0.086,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  72,
+                  72
+                ]
+              }
+            }
+          },
+          "average_precision": 0.05609283358375212
+        },
+        "0.25": {
+          "rare_faults": 9,
+          "positive_patterns": 11,
+          "prevalence": 0.011,
+          "median_total": 177.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.7200000000000001,
+              "total_area": 0.8385450901803607,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 156,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 545,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 3,
+                  "total": 722,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.09090909090909091,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 3,
+                  "total": 774,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.02,
+                  "recall": 0.09090909090909091,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 6,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.02,
+                  "recall": 0.18181818181818182,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 9,
+                  "total": 948,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.016,
+                  "recall": 0.36363636363636365,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 9,
+                  "total": 972,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.012,
+                  "recall": 0.5454545454545454,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 9,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.011,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.39066666666666666,
+              "total_area": 0.8357194388777555,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 156,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 509,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 3,
+                  "total": 661,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.09090909090909091,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 3,
+                  "total": 704,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.02,
+                  "recall": 0.09090909090909091,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 3,
+                  "total": 858,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.01,
+                  "recall": 0.09090909090909091,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 6,
+                  "total": 953,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.008,
+                  "recall": 0.18181818181818182,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 6,
+                  "total": 972,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.004,
+                  "recall": 0.18181818181818182,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 9,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.011,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.03333333333333333,
+              "total_area": 0.5915150300601202,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 160,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 291,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 410,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 466,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 599,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 3,
+                  "total": 762,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.004,
+                  "recall": 0.09090909090909091,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 3,
+                  "total": 888,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.004,
+                  "recall": 0.18181818181818182,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 9,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.011,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.3291555555555556,
+            "rare_area_by_seed": [
+              0.7200000000000001,
+              0.5146666666666666,
+              0.24933333333333335,
+              0.42266666666666663,
+              0.26,
+              0.5893333333333334,
+              0.28800000000000003,
+              0.0,
+              0.15866666666666665,
+              0.21066666666666667,
+              0.2426666666666667,
+              0.15466666666666665,
+              0.21866666666666668,
+              0.12400000000000001,
+              0.324,
+              0.42533333333333334,
+              0.29200000000000004,
+              0.15066666666666667,
+              0.29733333333333334,
+              0.42933333333333334,
+              0.392,
+              0.536,
+              0.42933333333333334,
+              0.232,
+              0.7879999999999999,
+              0.32666666666666666,
+              0.308,
+              0.04933333333333333,
+              0.16,
+              0.5813333333333334
+            ],
+            "total_area": 0.8434824315297261,
+            "budgets": {
+              "1": {
+                "rare": 0,
+                "total": 186.43333333333334,
+                "unobserved": 0,
+                "positive": 0,
+                "precision": 0.0,
+                "recall": 0.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  0
+                ]
+              },
+              "10": {
+                "rare": 0.2,
+                "total": 538.0333333333333,
+                "unobserved": 0,
+                "positive": 0.1,
+                "precision": 0.01,
+                "recall": 0.00909090909090909,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  3
+                ]
+              },
+              "25": {
+                "rare": 0.7,
+                "total": 682.8333333333334,
+                "unobserved": 0,
+                "positive": 0.26666666666666666,
+                "precision": 0.010666666666666666,
+                "recall": 0.024242424242424242,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  6
+                ]
+              },
+              "50": {
+                "rare": 1.2,
+                "total": 775.5333333333333,
+                "unobserved": 0,
+                "positive": 0.5,
+                "precision": 0.01,
+                "recall": 0.045454545454545456,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  6
+                ]
+              },
+              "100": {
+                "rare": 2.3,
+                "total": 862.6666666666666,
+                "unobserved": 0,
+                "positive": 1.0333333333333334,
+                "precision": 0.010333333333333333,
+                "recall": 0.09393939393939393,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  6
+                ]
+              },
+              "250": {
+                "rare": 5.4,
+                "total": 948.4,
+                "unobserved": 0,
+                "positive": 2.9,
+                "precision": 0.011600000000000001,
+                "recall": 0.2636363636363636,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  9
+                ]
+              },
+              "500": {
+                "rare": 7.9,
+                "total": 976.4333333333333,
+                "unobserved": 0,
+                "positive": 5.633333333333334,
+                "precision": 0.011266666666666666,
+                "recall": 0.5121212121212121,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  3,
+                  9
+                ]
+              },
+              "1000": {
+                "rare": 9,
+                "total": 990,
+                "unobserved": 0,
+                "positive": 11,
+                "precision": 0.011,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  9,
+                  9
+                ]
+              }
+            }
+          }
+        },
+        "1": {
+          "rare_faults": 101,
+          "positive_patterns": 117,
+          "prevalence": 0.117,
+          "median_total": 177.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.3440792079207921,
+              "total_area": 0.8385450901803607,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 156,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 3,
+                  "total": 545,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.008547008547008548,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 12,
+                  "total": 722,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.12,
+                  "recall": 0.02564102564102564,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 15,
+                  "total": 774,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.08,
+                  "recall": 0.03418803418803419,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 27,
+                  "total": 854,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.09,
+                  "recall": 0.07692307692307693,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 62,
+                  "total": 948,
+                  "unobserved": 0,
+                  "positive": 27,
+                  "precision": 0.108,
+                  "recall": 0.23076923076923078,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 83,
+                  "total": 972,
+                  "unobserved": 0,
+                  "positive": 52,
+                  "precision": 0.104,
+                  "recall": 0.4444444444444444,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 101,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 117,
+                  "precision": 0.117,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.35172277227722776,
+              "total_area": 0.8357194388777555,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 156,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 509,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 3,
+                  "total": 661,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.008547008547008548,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 3,
+                  "total": 704,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.02,
+                  "recall": 0.008547008547008548,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 34,
+                  "total": 858,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.11,
+                  "recall": 0.09401709401709402,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 65,
+                  "total": 953,
+                  "unobserved": 0,
+                  "positive": 24,
+                  "precision": 0.096,
+                  "recall": 0.20512820512820512,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 83,
+                  "total": 972,
+                  "unobserved": 0,
+                  "positive": 52,
+                  "precision": 0.104,
+                  "recall": 0.4444444444444444,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 101,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 117,
+                  "precision": 0.117,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.0201980198019802,
+              "total_area": 0.5915150300601202,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 160,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 291,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 410,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 466,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 599,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 12,
+                  "total": 762,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.012,
+                  "recall": 0.02564102564102564,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 41,
+                  "total": 888,
+                  "unobserved": 0,
+                  "positive": 15,
+                  "precision": 0.03,
+                  "recall": 0.1282051282051282,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 101,
+                  "total": 990,
+                  "unobserved": 0,
+                  "positive": 117,
+                  "precision": 0.117,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.35254389438943895,
+            "rare_area_by_seed": [
+              0.3440792079207921,
+              0.3973069306930693,
+              0.34415841584158413,
+              0.4115247524752475,
+              0.3313663366336634,
+              0.41968316831683167,
+              0.3041980198019802,
+              0.30344554455445544,
+              0.33342574257425744,
+              0.3527920792079208,
+              0.3510891089108911,
+              0.3637227722772277,
+              0.3907722772277228,
+              0.3190891089108911,
+              0.40217821782178215,
+              0.34142574257425745,
+              0.3963564356435643,
+              0.2689108910891089,
+              0.4972277227722772,
+              0.392,
+              0.43695049504950495,
+              0.3722772277227723,
+              0.252,
+              0.2811485148514852,
+              0.38863366336633665,
+              0.3367524752475248,
+              0.2779009900990099,
+              0.3732277227722772,
+              0.2854653465346535,
+              0.3072079207920792
+            ],
+            "total_area": 0.8434824315297261,
+            "budgets": {
+              "1": {
+                "rare": 0.13333333333333333,
+                "total": 186.43333333333334,
+                "unobserved": 0,
+                "positive": 0.03333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.00028490028490028494,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  4
+                ]
+              },
+              "10": {
+                "rare": 3.1,
+                "total": 538.0333333333333,
+                "unobserved": 0,
+                "positive": 0.9666666666666667,
+                "precision": 0.09666666666666666,
+                "recall": 0.008262108262108263,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  19
+                ]
+              },
+              "25": {
+                "rare": 8.466666666666667,
+                "total": 682.8333333333334,
+                "unobserved": 0,
+                "positive": 2.6,
+                "precision": 0.104,
+                "recall": 0.022222222222222223,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  28
+                ]
+              },
+              "50": {
+                "rare": 16.1,
+                "total": 775.5333333333333,
+                "unobserved": 0,
+                "positive": 5.166666666666667,
+                "precision": 0.10333333333333333,
+                "recall": 0.044159544159544165,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  6,
+                  31
+                ]
+              },
+              "100": {
+                "rare": 31.766666666666666,
+                "total": 862.6666666666666,
+                "unobserved": 0,
+                "positive": 11.066666666666666,
+                "precision": 0.11066666666666666,
+                "recall": 0.0945868945868946,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  18,
+                  56
+                ]
+              },
+              "250": {
+                "rare": 64.13333333333334,
+                "total": 948.4,
+                "unobserved": 0,
+                "positive": 29.433333333333334,
+                "precision": 0.11773333333333333,
+                "recall": 0.2515669515669516,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  55,
+                  77
+                ]
+              },
+              "500": {
+                "rare": 87.7,
+                "total": 976.4333333333333,
+                "unobserved": 0,
+                "positive": 57.8,
+                "precision": 0.1156,
+                "recall": 0.49401709401709404,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  77,
+                  98
+                ]
+              },
+              "1000": {
+                "rare": 101,
+                "total": 990,
+                "unobserved": 0,
+                "positive": 117,
+                "precision": 0.117,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  101,
+                  101
+                ]
+              }
+            }
+          }
+        }
+      },
+      "evaluation_labeling_seconds": 1.4991082499036565,
+      "bulk_sha256": {
+        "frozen.json": "c0b8ed427ee208604e26de0d8a939b9ba1ab8e8bb8b8126126163902d5a87c44",
+        "evaluation.json": "2629846e3014f656d5587319ae343c1c7e3182d582566d1b8ce7093c58002dbe"
+      }
+    },
+    "c1355": {
+      "thresholds": {
+        "0.5": {
+          "rare_faults": 375,
+          "positive_patterns": 129,
+          "prevalence": 0.129,
+          "median_total": 368.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.24968533333333334,
+              "total_area": 0.8430243542435424,
+              "budgets": {
+                "1": {
+                  "rare": 5,
+                  "total": 790,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 1.0,
+                  "recall": 0.007751937984496124,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 12,
+                  "total": 1604,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.015503875968992248,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 19,
+                  "total": 1961,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.12,
+                  "recall": 0.023255813953488372,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 42,
+                  "total": 2213,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.12,
+                  "recall": 0.046511627906976744,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 95,
+                  "total": 2363,
+                  "unobserved": 0,
+                  "positive": 14,
+                  "precision": 0.14,
+                  "recall": 0.10852713178294573,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 162,
+                  "total": 2474,
+                  "unobserved": 0,
+                  "positive": 31,
+                  "precision": 0.124,
+                  "recall": 0.24031007751937986,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 257,
+                  "total": 2584,
+                  "unobserved": 0,
+                  "positive": 62,
+                  "precision": 0.124,
+                  "recall": 0.4806201550387597,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 327,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 129,
+                  "precision": 0.129,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              },
+              "online_seconds": {
+                "1": 0.004552792990580201,
+                "10": 0.04200770775787532,
+                "25": 0.10186046070884913,
+                "50": 0.2310432498343289,
+                "100": 0.4345085029490292,
+                "250": 1.0758587026502937,
+                "500": 2.09920170949772,
+                "1000": 4.234433040255681
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 295,
+                  "detected": 188,
+                  "seconds": [
+                    1.2605736665427685,
+                    1.2534001211170107,
+                    1.2239600446773693
+                  ],
+                  "median_seconds": 1.2534001211170107
+                },
+                "90": null,
+                "100": null
+              }
+            },
+            "diversity": {
+              "rare_area": 0.25543466666666664,
+              "total_area": 0.8509136531365314,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 308,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 16,
+                  "total": 1639,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.015503875968992248,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 32,
+                  "total": 2107,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.16,
+                  "recall": 0.031007751937984496,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 40,
+                  "total": 2237,
+                  "unobserved": 0,
+                  "positive": 5,
+                  "precision": 0.1,
+                  "recall": 0.03875968992248062,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 85,
+                  "total": 2367,
+                  "unobserved": 0,
+                  "positive": 14,
+                  "precision": 0.14,
+                  "recall": 0.10852713178294573,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 164,
+                  "total": 2483,
+                  "unobserved": 0,
+                  "positive": 32,
+                  "precision": 0.128,
+                  "recall": 0.24806201550387597,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 213,
+                  "total": 2537,
+                  "unobserved": 0,
+                  "positive": 58,
+                  "precision": 0.116,
+                  "recall": 0.4496124031007752,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 327,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 129,
+                  "precision": 0.129,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              },
+              "online_seconds": {
+                "1": 0.005137292086146772,
+                "10": 0.04372504306957126,
+                "25": 0.10520704707596451,
+                "50": 0.2074898798018694,
+                "100": 0.4141545402817428,
+                "250": 1.0672867568209767,
+                "500": 2.103508236585185,
+                "1000": 4.223317159572616
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 317,
+                  "detected": 189,
+                  "seconds": [
+                    1.3098525878740475,
+                    1.3405965766869485,
+                    1.374559961608611
+                  ],
+                  "median_seconds": 1.3405965766869485
+                },
+                "90": null,
+                "100": null
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.0,
+              "total_area": 0.365340221402214,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 314,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 552,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 558,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 674,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 839,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 0,
+                  "total": 1792,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 0,
+                  "total": 2097,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 327,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 129,
+                  "precision": 0.129,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              },
+              "online_seconds": {
+                "1": 0.38120704307220876,
+                "10": 0.41696333209984004,
+                "25": 0.47543645719997585,
+                "50": 0.576051710289903,
+                "100": 0.8026254561264068,
+                "250": 1.4174656585091725,
+                "500": 2.464105646009557,
+                "1000": 4.607599393231794
+              },
+              "rare_targets": {
+                "50": {
+                  "patterns": 676,
+                  "detected": 191,
+                  "seconds": [
+                    3.1830624965950847,
+                    3.2208837282378227,
+                    3.257346790516749
+                  ],
+                  "median_seconds": 3.2208837282378227
+                },
+                "90": null,
+                "100": null
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.2596920888888889,
+            "rare_area_by_seed": [
+              0.24968533333333334,
+              0.25677866666666666,
+              0.277568,
+              0.24877866666666668,
+              0.28986666666666666,
+              0.23210666666666668,
+              0.2743893333333333,
+              0.24568533333333334,
+              0.253152,
+              0.2647893333333334,
+              0.2902186666666666,
+              0.23841066666666666,
+              0.3091413333333333,
+              0.315808,
+              0.24372266666666667,
+              0.25751466666666667,
+              0.3060693333333333,
+              0.32179199999999997,
+              0.21554133333333333,
+              0.27332266666666666,
+              0.17010133333333333,
+              0.31574399999999997,
+              0.23515733333333333,
+              0.2542506666666666,
+              0.2181226666666667,
+              0.216832,
+              0.30210133333333333,
+              0.2279786666666667,
+              0.22366933333333336,
+              0.26246400000000003
+            ],
+            "total_area": 0.8357149815498155,
+            "budgets": {
+              "1": {
+                "rare": 0.8333333333333334,
+                "total": 406.1666666666667,
+                "unobserved": 0,
+                "positive": 0.13333333333333333,
+                "precision": 0.13333333333333333,
+                "recall": 0.0010335917312661498,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  8
+                ]
+              },
+              "10": {
+                "rare": 8.333333333333334,
+                "total": 1357.7333333333333,
+                "unobserved": 0,
+                "positive": 1.2,
+                "precision": 0.12000000000000001,
+                "recall": 0.009302325581395349,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  28
+                ]
+              },
+              "25": {
+                "rare": 22.466666666666665,
+                "total": 1915.3666666666666,
+                "unobserved": 0,
+                "positive": 3.3,
+                "precision": 0.132,
+                "recall": 0.02558139534883721,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  5,
+                  48
+                ]
+              },
+              "50": {
+                "rare": 42.43333333333333,
+                "total": 2174.733333333333,
+                "unobserved": 0,
+                "positive": 6.233333333333333,
+                "precision": 0.12466666666666666,
+                "recall": 0.04832041343669251,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  16,
+                  69
+                ]
+              },
+              "100": {
+                "rare": 85.13333333333334,
+                "total": 2346.6,
+                "unobserved": 0,
+                "positive": 13.3,
+                "precision": 0.133,
+                "recall": 0.10310077519379846,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  29,
+                  110
+                ]
+              },
+              "250": {
+                "rare": 172.73333333333332,
+                "total": 2489.6,
+                "unobserved": 0,
+                "positive": 33.1,
+                "precision": 0.1324,
+                "recall": 0.2565891472868217,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  144,
+                  202
+                ]
+              },
+              "500": {
+                "rare": 260.3,
+                "total": 2586.633333333333,
+                "unobserved": 0,
+                "positive": 66.36666666666666,
+                "precision": 0.13273333333333334,
+                "recall": 0.5144702842377261,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  231,
+                  292
+                ]
+              },
+              "1000": {
+                "rare": 327,
+                "total": 2654,
+                "unobserved": 0,
+                "positive": 129,
+                "precision": 0.129,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  327,
+                  327
+                ]
+              }
+            }
+          },
+          "average_precision": 0.08152770278118696
+        },
+        "0.25": {
+          "rare_faults": 243,
+          "positive_patterns": 102,
+          "prevalence": 0.102,
+          "median_total": 368.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.2105349794238683,
+              "total_area": 0.8430243542435424,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 790,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 4,
+                  "total": 1604,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.1,
+                  "recall": 0.00980392156862745,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 8,
+                  "total": 1961,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.08,
+                  "recall": 0.0196078431372549,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 25,
+                  "total": 2213,
+                  "unobserved": 0,
+                  "positive": 5,
+                  "precision": 0.1,
+                  "recall": 0.049019607843137254,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 53,
+                  "total": 2363,
+                  "unobserved": 0,
+                  "positive": 11,
+                  "precision": 0.11,
+                  "recall": 0.10784313725490197,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 94,
+                  "total": 2474,
+                  "unobserved": 0,
+                  "positive": 25,
+                  "precision": 0.1,
+                  "recall": 0.24509803921568626,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 154,
+                  "total": 2584,
+                  "unobserved": 0,
+                  "positive": 50,
+                  "precision": 0.1,
+                  "recall": 0.49019607843137253,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 202,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 102,
+                  "precision": 0.102,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.19415637860082305,
+              "total_area": 0.8509136531365314,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 308,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 1639,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 5,
+                  "total": 2107,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 0.04,
+                  "recall": 0.00980392156862745,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 10,
+                  "total": 2237,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.04,
+                  "recall": 0.0196078431372549,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 35,
+                  "total": 2367,
+                  "unobserved": 0,
+                  "positive": 9,
+                  "precision": 0.09,
+                  "recall": 0.08823529411764706,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 96,
+                  "total": 2483,
+                  "unobserved": 0,
+                  "positive": 25,
+                  "precision": 0.1,
+                  "recall": 0.24509803921568626,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 130,
+                  "total": 2537,
+                  "unobserved": 0,
+                  "positive": 45,
+                  "precision": 0.09,
+                  "recall": 0.4411764705882353,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 202,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 102,
+                  "precision": 0.102,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.0,
+              "total_area": 0.365340221402214,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 314,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 552,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 558,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 674,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 839,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 0,
+                  "total": 1792,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 0,
+                  "total": 2097,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 202,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 102,
+                  "precision": 0.102,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.21265240054869686,
+            "rare_area_by_seed": [
+              0.2105349794238683,
+              0.18131687242798356,
+              0.27930864197530864,
+              0.20442798353909467,
+              0.2406255144032922,
+              0.20627160493827162,
+              0.21588477366255143,
+              0.16597530864197532,
+              0.14474074074074073,
+              0.2342716049382716,
+              0.24839506172839507,
+              0.18618930041152262,
+              0.24044444444444443,
+              0.22990946502057613,
+              0.2362962962962963,
+              0.2558847736625514,
+              0.2974979423868313,
+              0.28085596707818933,
+              0.18144855967078188,
+              0.22210699588477367,
+              0.11934156378600823,
+              0.24763786008230454,
+              0.17835390946502058,
+              0.19761316872427984,
+              0.1785514403292181,
+              0.1574650205761317,
+              0.265037037037037,
+              0.15616460905349794,
+              0.1959670781893004,
+              0.22105349794238682
+            ],
+            "total_area": 0.8357149815498155,
+            "budgets": {
+              "1": {
+                "rare": 0.13333333333333333,
+                "total": 406.1666666666667,
+                "unobserved": 0,
+                "positive": 0.03333333333333333,
+                "precision": 0.03333333333333333,
+                "recall": 0.000326797385620915,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  4
+                ]
+              },
+              "10": {
+                "rare": 4.066666666666666,
+                "total": 1357.7333333333333,
+                "unobserved": 0,
+                "positive": 0.9,
+                "precision": 0.09,
+                "recall": 0.008823529411764706,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  15
+                ]
+              },
+              "25": {
+                "rare": 11.7,
+                "total": 1915.3666666666666,
+                "unobserved": 0,
+                "positive": 2.533333333333333,
+                "precision": 0.10133333333333333,
+                "recall": 0.02483660130718954,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  30
+                ]
+              },
+              "50": {
+                "rare": 22.133333333333333,
+                "total": 2174.733333333333,
+                "unobserved": 0,
+                "positive": 4.8,
+                "precision": 0.096,
+                "recall": 0.047058823529411764,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  5,
+                  37
+                ]
+              },
+              "100": {
+                "rare": 44.36666666666667,
+                "total": 2346.6,
+                "unobserved": 0,
+                "positive": 10.166666666666666,
+                "precision": 0.10166666666666667,
+                "recall": 0.09967320261437909,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  13,
+                  69
+                ]
+              },
+              "250": {
+                "rare": 94.5,
+                "total": 2489.6,
+                "unobserved": 0,
+                "positive": 25.566666666666666,
+                "precision": 0.10226666666666667,
+                "recall": 0.2506535947712418,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  76,
+                  122
+                ]
+              },
+              "500": {
+                "rare": 151.9,
+                "total": 2586.633333333333,
+                "unobserved": 0,
+                "positive": 51.06666666666667,
+                "precision": 0.10213333333333334,
+                "recall": 0.5006535947712418,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  132,
+                  170
+                ]
+              },
+              "1000": {
+                "rare": 202,
+                "total": 2654,
+                "unobserved": 0,
+                "positive": 102,
+                "precision": 0.102,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  202,
+                  202
+                ]
+              }
+            }
+          }
+        },
+        "1": {
+          "rare_faults": 389,
+          "positive_patterns": 129,
+          "prevalence": 0.129,
+          "median_total": 368.0,
+          "low_positives": 0,
+          "methods": {
+            "random": {
+              "rare_area": 0.2611516709511568,
+              "total_area": 0.8430243542435424,
+              "budgets": {
+                "1": {
+                  "rare": 8,
+                  "total": 790,
+                  "unobserved": 0,
+                  "positive": 1,
+                  "precision": 1.0,
+                  "recall": 0.007751937984496124,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 17,
+                  "total": 1604,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.015503875968992248,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 25,
+                  "total": 1961,
+                  "unobserved": 0,
+                  "positive": 3,
+                  "precision": 0.12,
+                  "recall": 0.023255813953488372,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 50,
+                  "total": 2213,
+                  "unobserved": 0,
+                  "positive": 6,
+                  "precision": 0.12,
+                  "recall": 0.046511627906976744,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 103,
+                  "total": 2363,
+                  "unobserved": 0,
+                  "positive": 14,
+                  "precision": 0.14,
+                  "recall": 0.10852713178294573,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 173,
+                  "total": 2474,
+                  "unobserved": 0,
+                  "positive": 31,
+                  "precision": 0.124,
+                  "recall": 0.24031007751937986,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 271,
+                  "total": 2584,
+                  "unobserved": 0,
+                  "positive": 62,
+                  "precision": 0.124,
+                  "recall": 0.4806201550387597,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 341,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 129,
+                  "precision": 0.129,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "diversity": {
+              "rare_area": 0.26033933161953726,
+              "total_area": 0.8509136531365314,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 308,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 16,
+                  "total": 1639,
+                  "unobserved": 0,
+                  "positive": 2,
+                  "precision": 0.2,
+                  "recall": 0.015503875968992248,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 32,
+                  "total": 2107,
+                  "unobserved": 0,
+                  "positive": 4,
+                  "precision": 0.16,
+                  "recall": 0.031007751937984496,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 40,
+                  "total": 2237,
+                  "unobserved": 0,
+                  "positive": 5,
+                  "precision": 0.1,
+                  "recall": 0.03875968992248062,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 90,
+                  "total": 2367,
+                  "unobserved": 0,
+                  "positive": 14,
+                  "precision": 0.14,
+                  "recall": 0.10852713178294573,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 172,
+                  "total": 2483,
+                  "unobserved": 0,
+                  "positive": 32,
+                  "precision": 0.128,
+                  "recall": 0.24806201550387597,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 224,
+                  "total": 2537,
+                  "unobserved": 0,
+                  "positive": 58,
+                  "precision": 0.116,
+                  "recall": 0.4496124031007752,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 341,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 129,
+                  "precision": 0.129,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            },
+            "rare_logistic": {
+              "rare_area": 0.0,
+              "total_area": 0.365340221402214,
+              "budgets": {
+                "1": {
+                  "rare": 0,
+                  "total": 314,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "10": {
+                  "rare": 0,
+                  "total": 552,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "25": {
+                  "rare": 0,
+                  "total": 558,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "50": {
+                  "rare": 0,
+                  "total": 674,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "100": {
+                  "rare": 0,
+                  "total": 839,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "250": {
+                  "rare": 0,
+                  "total": 1792,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "500": {
+                  "rare": 0,
+                  "total": 2097,
+                  "unobserved": 0,
+                  "positive": 0,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                },
+                "1000": {
+                  "rare": 341,
+                  "total": 2654,
+                  "unobserved": 0,
+                  "positive": 129,
+                  "precision": 0.129,
+                  "recall": 1.0,
+                  "low_positive": 0,
+                  "low_recall": null
+                }
+              }
+            }
+          },
+          "random": {
+            "rare_area": 0.27046512425021424,
+            "rare_area_by_seed": [
+              0.2611516709511568,
+              0.2694910025706941,
+              0.28461696658097685,
+              0.26495629820051414,
+              0.29032390745501285,
+              0.24619023136246787,
+              0.2900874035989717,
+              0.26732133676092545,
+              0.2694910025706941,
+              0.2784370179948586,
+              0.2993624678663239,
+              0.252,
+              0.32131619537275063,
+              0.32761953727506427,
+              0.25486889460154244,
+              0.2707763496143959,
+              0.3209357326478149,
+              0.3209460154241645,
+              0.22959383033419023,
+              0.28067866323907453,
+              0.18288946015424165,
+              0.31863239074550126,
+              0.24161439588688946,
+              0.267146529562982,
+              0.22476092544987147,
+              0.2239383033419023,
+              0.31722365038560413,
+              0.24302313624678665,
+              0.23068380462724936,
+              0.26387660668380464
+            ],
+            "total_area": 0.8357149815498155,
+            "budgets": {
+              "1": {
+                "rare": 1.0333333333333334,
+                "total": 406.1666666666667,
+                "unobserved": 0,
+                "positive": 0.13333333333333333,
+                "precision": 0.13333333333333333,
+                "recall": 0.0010335917312661498,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  8
+                ]
+              },
+              "10": {
+                "rare": 9.633333333333333,
+                "total": 1357.7333333333333,
+                "unobserved": 0,
+                "positive": 1.2,
+                "precision": 0.12000000000000001,
+                "recall": 0.009302325581395349,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  0,
+                  31
+                ]
+              },
+              "25": {
+                "rare": 25.7,
+                "total": 1915.3666666666666,
+                "unobserved": 0,
+                "positive": 3.3,
+                "precision": 0.132,
+                "recall": 0.02558139534883721,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  8,
+                  54
+                ]
+              },
+              "50": {
+                "rare": 47.5,
+                "total": 2174.733333333333,
+                "unobserved": 0,
+                "positive": 6.233333333333333,
+                "precision": 0.12466666666666666,
+                "recall": 0.04832041343669251,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  23,
+                  74
+                ]
+              },
+              "100": {
+                "rare": 93,
+                "total": 2346.6,
+                "unobserved": 0,
+                "positive": 13.3,
+                "precision": 0.133,
+                "recall": 0.10310077519379846,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  36,
+                  121
+                ]
+              },
+              "250": {
+                "rare": 184.13333333333333,
+                "total": 2489.6,
+                "unobserved": 0,
+                "positive": 33.1,
+                "precision": 0.1324,
+                "recall": 0.2565891472868217,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  155,
+                  216
+                ]
+              },
+              "500": {
+                "rare": 273.8,
+                "total": 2586.633333333333,
+                "unobserved": 0,
+                "positive": 66.36666666666666,
+                "precision": 0.13273333333333334,
+                "recall": 0.5144702842377261,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  245,
+                  306
+                ]
+              },
+              "1000": {
+                "rare": 341,
+                "total": 2654,
+                "unobserved": 0,
+                "positive": 129,
+                "precision": 0.129,
+                "recall": 1.0,
+                "low_positive": 0,
+                "low_recall": null,
+                "rare_range": [
+                  341,
+                  341
+                ]
+              }
+            }
+          }
+        }
+      },
+      "evaluation_labeling_seconds": 4.340554082999006,
+      "bulk_sha256": {
+        "frozen.json": "0ddb62212bb86b74944cc2f5606fc945b4fdf6956490dad19fe5c26e74ebd88d",
+        "evaluation.json": "7414f318e33217cfc2f2842b753e1de124089c2a27f6379db4bb1b37e478c52e"
+      }
+    }
+  }
+}

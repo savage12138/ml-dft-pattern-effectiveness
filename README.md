@@ -18,7 +18,8 @@ contain executed results. A label-independent feature extractor now generates
 1,000-pattern test pool. At 50 patterns, random ordering averaged 747.87 distinct
 faults and SPE covered 732. SPE reached 98% coverage in 186 patterns versus 724
 for timed random seed 0. The [cross-circuit study](docs/cross-circuit.md) evaluates
-transfer among four development circuits. c1908 remains reserved for final testing.
+transfer among four development circuits. The [rare-fault experiment](docs/rare-faults.md)
+uses independent reference pools on those same circuits. c1908 remains reserved for final testing.
 
 Python source, scripts, tests, and notebook cells include explanatory comments
 above every non-import code line. Existing docstrings and multiline text/data
@@ -285,9 +286,8 @@ not necessarily prioritize complementary patterns well; evaluate actual unique
 coverage when choosing the ML objective. These observations concern this one pool.
 
 The following milestones provide the features and held-out c432 rankings.
-Future work can evaluate structural heuristics, expand to other development circuits,
-define rarity from a separate reference sample, and keep c1908 reserved for the
-final evaluation. Gradio is installed, but no demo application exists yet.
+Later sections report cross-circuit validation and empirical rarity under
+independent uniform input sampling. Gradio is installed, but no demo application exists yet.
 
 To measure the simulator change, run `.venv/bin/python scripts/benchmark_fault_simulators.py`.
 The [timing report](results/c432_simulator_benchmark.json) compares three alternating
@@ -358,6 +358,15 @@ the random permutation ranges. Diversity had the lowest measured time to 98% on
 each of the three attainable pools, including 0.784 s on c880 versus 1.156 s
 for random seed 0. Full settings, fold diagnostics, and timings are in the
 [compact results](results/diversity_fraction_summary.json).
+
+### Ranking for rare faults
+
+With 4,096 independent reference patterns per circuit, the rare-fault classifier
+found 27 of 33 rare faults on c432 in its first 50 patterns. The random mean was
+6.3 and input diversity found one. On the held-out c499/c1355 family the classifier
+found zero rare faults at that budget on either circuit. The report compares rare
+and total coverage, positive-pattern retrieval, runtime and threshold sensitivity.
+[Experiment report](docs/rare-faults.md) · [Results](results/rare_fault_summary.json)
 
 ## Git workflow
 

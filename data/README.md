@@ -100,12 +100,12 @@ change. The serial detector remains available for exact set comparisons.
 - The [versioned pilot summary](../results/c432_pilot_summary.json) stores a
   deterministic hash of inputs/labels excluding variable timing measurements.
 - The external-check sample uses seed 99173 and is separate from the candidate
-  pool. It is not the future rare-fault reference sample.
+  pool and the 4,096-vector rarity reference pool.
 
 Do not filter duplicate or ineffective patterns or remove already-detected faults
 from later labels. Undetected faults are retained in the coverage denominator.
 The pilot contains full detection sets and counts. The ranking experiment below
-adds held-out model scores. Empirical rare-fault labels remain future work.
+adds held-out model scores. The rare-fault experiment uses separate reference detections.
 
 Generate features separately with `.venv/bin/python scripts/extract_features.py`:
 
@@ -141,3 +141,21 @@ The versioned summary records SHA-256 hashes for these four files. Label and
 candidate fingerprints exclude timings. Per-replay elapsed values and their file
 hashes are run-specific. [Methods and results](../docs/ranking-experiment.md) ·
 [Compact results](../results/c432_ranking_summary.json)
+
+## Empirical rare-fault records
+
+Run `.venv/bin/python scripts/build_rare_reference.py` and then
+`.venv/bin/python scripts/run_rare_faults.py` from the repository root. Each
+development circuit has an ignored directory `processed/rare_fault_v1/<circuit>/`.
+
+| File | Contents |
+| --- | --- |
+| `reference.json` | The 4,096 reference IDs and input strings, a sorted fault dictionary, and one hexadecimal detection mask per input. Bit zero represents the first fault. |
+| `frequencies.csv` | A row per fault with its detection count, estimated uniform-input probability and marginal 95% Wilson interval. |
+| `frozen.json` | Evaluation candidate IDs, input strings, classifier scores, three method orders and all 30 random permutations. |
+| `evaluation.json` | Complete held-out labels and all three verified timing replays for each method. |
+
+The [reference summary](../results/rare_reference_summary.json) records the
+per-circuit histograms, rare sets, reference-unobserved IDs and fingerprints.
+The [experiment report](../docs/rare-faults.md) gives the principal comparisons
+and links to the complete machine-readable results.
