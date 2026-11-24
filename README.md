@@ -348,6 +348,17 @@ together. At 50 patterns, random forest exceeded the random mean on c499
 At 98% coverage the fastest measured methods differed by circuit, and the c1355
 pool fell two faults short of the target. c1908 remains reserved for final testing.
 
+### Input diversity and normalized regression
+
+A [paired follow-up](docs/diversity-fraction.md) measures farthest-first input
+diversity, ridge and a shallow regression tree trained on per-circuit detection
+fractions, and random ordering on the same four held-out pools. At 50 patterns,
+diversity beat the random mean on three circuits, with all four results inside
+the random permutation ranges. Diversity had the lowest measured time to 98% on
+each of the three attainable pools, including 0.784 s on c880 versus 1.156 s
+for random seed 0. Full settings, fold diagnostics, and timings are in the
+[compact results](results/diversity_fraction_summary.json).
+
 ## Git workflow
 
 Run these commands from the repository root:

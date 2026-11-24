@@ -1,0 +1,18 @@
+{
+  "base_summary": "results/cross_circuit_summary.json",
+  "ridge_alphas": [
+    0.1,
+    1,
+    10,
+    100
+  ],
+  "tree_depths": [
+    2,
+    4,
+    6
+  ],
+  "tree_min_samples_leaf": 10,
+  "target": "Each pattern's distinct detected-fault count divided by that circuit's complete modeled fault count.",
+  "selection": "Nested family-held-out mean coverage, then clipped fraction RMSE, then grid order. Use unrounded, unclipped scores for ranking.",
+  "diversity": "Use the first candidate in the seeded tie permutation, then maximize the minimum normalized Hamming distance to the selected inputs. Break ties in the same seeded priority order. Charge selection incrementally."
+}
