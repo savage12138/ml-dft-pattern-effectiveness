@@ -368,6 +368,15 @@ found zero rare faults at that budget on either circuit. The report compares rar
 and total coverage, positive-pattern retrieval, runtime and threshold sensitivity.
 [Experiment report](docs/rare-faults.md) · [Results](results/rare_fault_summary.json)
 
+### Frozen models for c1908
+
+The development feature comparison and ten within-circuit training-label shuffles
+are complete. The frozen total-fault models (ridge and a shallow tree) use the
+input one-fraction. The rare-fault classifier uses all 35 features. Each pipeline
+was refitted on 8,000 development rows. The final protocol reserves five uniform
+1,000-pattern pools on c1908, which remains sealed.
+[Development results](docs/development-freeze.md) · [Fitted pipelines](results/c1908_freeze_v1/manifest.json) · [Final protocol](configs/c1908_final_v1.json)
+
 ## Git workflow
 
 Run these commands from the repository root:

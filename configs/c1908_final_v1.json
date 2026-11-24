@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "final_circuit": "c1908",
+  "development_families": [
+    [
+      "c432"
+    ],
+    [
+      "c880"
+    ],
+    [
+      "c499",
+      "c1355"
+    ]
+  ],
+  "diagnostics": {
+    "feature_modes": [
+      "input",
+      "full"
+    ],
+    "input_columns": [
+      "input_one_fraction"
+    ],
+    "shuffle_seeds": [
+      157011,
+      157012,
+      157013,
+      157014,
+      157015,
+      157016,
+      157017,
+      157018,
+      157019,
+      157020
+    ],
+    "shuffle_rule": "For each seed and training circuit use random.Random(f'{seed}/{name}').shuffle on row indices, applying the same permutation to all targets, models and feature sets. Never shuffle evaluation labels. Refit with identical real-label inner-selected settings. Descriptive negative controls only.",
+    "selection_rule": "For each model choose the feature set with the higher mean normalized distinct coverage through prefixes 1..250 on outer development evaluation pools, averaged equally by circuit within family and equally over the three families. Use total coverage for ridge/tree, rare coverage for logistic. An exact tie selects input. Use only true-label models for selection.",
+    "regression_settings": "Use the existing fraction-regression grid and grouped tuning rule on development training partitions for each feature mode. For final settings use all three families' original 1,000 training rows per circuit in grouped validation. After selection refit each chosen pipeline on both development partitions (2,000 rows per circuit). Logistic C=1, balanced weights, lbfgs, maximum 2000 iterations."
+  },
+  "methods": [
+    "random",
+    "diversity",
+    "ridge",
+    "tree",
+    "rare_logistic"
+  ],
+  "baselines": "Random uniform shuffles seeds 0..29; time seed 0 and pair its own coverage to its time. Input diversity is the prefix-charged farthest-first Hamming rule from scripts/run_diversity_fraction.py.",
+  "model_seed": 20261123,
+  "tie_seed": 2026112401,
+  "permutation_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "candidate_generator": {
+    "implementation": "dft_effectiveness.ranking.generate_patterns; Python random.Random(seed).randrange(2) in primary-input declaration order",
+    "probability_one": 0.5,
+    "patterns_per_pool": 1000,
+    "seeds": [
+      19081001,
+      19081002,
+      19081003,
+      19081004,
+      19081005
+    ],
+    "overlap": "Retain rows in sampled order. Require distinct inputs within and across all five pools and disjoint reference and validation samples. Stop and disclose a collision; do not silently delete, resample, or change seeds."
+  },
+  "reference": {
+    "size": 4096,
+    "seed": 19084096,
+    "probability_one": 0.5,
+    "primary_observations": [
+      1,
+      20
+    ],
+    "sensitivity_observations": [
+      [
+        1,
+        10
+      ],
+      [
+        1,
+        40
+      ]
+    ],
+    "zero_observations": "Separate unobserved group. Always part of total coverage. Empty rare sets yield undefined rare metrics.",
+    "access": "Evaluator only. Hidden from model selection, fitted pipelines and ranking; acquire labels only after all candidate rankings are frozen."
+  },
+  "validation": {
+    "netlist": "Acquire from same development benchmark collection, pin exact raw bytes and SHA-256 before use. Preserve BENCH port order and the existing complete uncollapsed stem/branch fault universe.",
+    "simulation": "Icarus Verilog independent full fault enumeration and healthy/faulty outputs vs serial and deductive engines on two extremes plus 16 uniform validation vectors using seed 19080016. Require zero mismatches. Keep validation vectors separate from the evaluated populations.",
+    "seed": 19080016,
+    "random_count": 16
+  },
+  "metrics": {
+    "primary": "Per pool, mean distinct total-fault coverage fraction of the full modeled universe at prefixes 1..250. Report each paired difference against the 30-order random mean and input diversity. Report equally weighted five-pool mean and range.",
+    "budgets": [
+      1,
+      10,
+      25,
+      50,
+      100,
+      250,
+      500,
+      1000
+    ],
+    "absolute_total_targets_percent": [
+      90,
+      95,
+      98
+    ],
+    "pool_achievable_targets_percent": [
+      90,
+      95,
+      99
+    ],
+    "stopping": "Use ceil for each first-passage fault count. Mark unattainable targets null. Pool-achievable targets are retrospective; report corresponding absolute coverage.",
+    "rare": "Report the same coverage trade-off for all methods, first-quarter rare area, coverage at budgets, and 50/90/100% absolute rare targets. Report unobserved discoveries, rare-model AP vs prevalence, precision, recall and retrieval among rare-positive patterns at or below the pool median total fault count. Re-evaluate frozen orders at both sensitivity thresholds.",
+    "prediction": "For both regressors report clipped fraction MAE and Spearman rank correlation using raw scores; undefined metrics are null.",
+    "interpretation": "One unseen circuit; five independent pools. Compare paired pool effects; random permutations and timing repeats are not independent circuit samples. An engineering gain requires at least 10% fewer patterns to 95% of pool-achievable coverage versus timed random seed 0 and positive measured deployment-time savings on the five-pool means. Report effects irrespective of threshold."
+  },
+  "timing": {
+    "replays": 3,
+    "threads": 1,
+    "rule": "Rotate methods. Use actual recomputed selection and full detector calls with no fault dropping; verify every set outside timed sections. Time candidate generation, topology, features, scoring, ordering or incremental diversity, and prefix simulation. Pair coverage with its actual selector and prefix. Report wall and CPU time and counts; report offline training, reference labeling and matrix auditing separately. Exclude file I/O, equality checks and bookkeeping."
+  },
+  "freeze": "Use the three fitted pipelines in results/c1908_freeze_v1 and their recorded column orders. Freeze all five pools' orders before looking at labels or reference rarity maps. No retuning, calibration, refitting or seed changes after final inspection."
+}

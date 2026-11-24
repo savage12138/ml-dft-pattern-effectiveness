@@ -1,0 +1,147 @@
+{
+  "protocol": "configs/c1908_final_v1.json",
+  "tie_seed": 2026112401,
+  "models": {
+    "ridge": {
+      "mode": "input",
+      "columns": [
+        "input_one_fraction"
+      ],
+      "settings": {
+        "alpha": 100
+      },
+      "file": "ridge.joblib",
+      "refit_seconds": 0.00106712500564754,
+      "sha256": "5a32fff86a31fc90636d255132c8a9abf7d4f8754a9a2775ece32743e1f01e26",
+      "scores_sha256": {
+        "c432": "f8dc936a9ed36546c03bdca509a719cea8370dd82ac1b80a529acbc7e0ca1fa0",
+        "c880": "32f0553517fb96f5602e891965cc8d2e103a2d7f6d0857aaaed6d65507a8727c",
+        "c499": "b67e6d61fbb92b5f678470d3864bff4f800dc27f2d1e295b354f2865e7a7eab1",
+        "c1355": "4896282a6150395790824162edf87b6e8141b9cf65c3d8d8d657f40d0ec77f88"
+      }
+    },
+    "tree": {
+      "mode": "input",
+      "columns": [
+        "input_one_fraction"
+      ],
+      "settings": {
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      },
+      "file": "tree.joblib",
+      "refit_seconds": 0.0014816250186413527,
+      "sha256": "a63da4760f09c9de151399b184326c466a5c8d5b3f8d3e4f6f8b1febbc96d6b4",
+      "scores_sha256": {
+        "c432": "8bd4998df7ac5a43f5644867cc44be5bf28cc3865b5c520381989906da207bb7",
+        "c880": "5edcbe685f9b1ea34cee59b35abdb9b20e66490b272069b2ecb4f427fbfcc025",
+        "c499": "5a6dea73eb4a43c87cee41ad68dca3b831147ad76e185e9a461b733c995f2f1d",
+        "c1355": "745f742c09648dcd2188b6d1cdeb8d9bf1d720f11f58b7e71578de12fe5dbe56"
+      }
+    },
+    "rare_logistic": {
+      "mode": "full",
+      "columns": [
+        "input_count",
+        "output_count",
+        "gate_count",
+        "signal_count",
+        "max_depth",
+        "mean_gate_fanin",
+        "mean_signal_fanout",
+        "fanout_signal_fraction",
+        "gate_fraction_and",
+        "gate_fraction_nand",
+        "gate_fraction_or",
+        "gate_fraction_nor",
+        "gate_fraction_xor",
+        "gate_fraction_xnor",
+        "gate_fraction_not",
+        "gate_fraction_buf",
+        "depth_fraction_early",
+        "depth_fraction_middle",
+        "depth_fraction_late",
+        "input_one_fraction",
+        "gate_output_one_fraction",
+        "output_one_fraction",
+        "fanout_weighted_one_fraction",
+        "depth_weighted_one_fraction",
+        "gate_one_fraction_and",
+        "gate_one_fraction_nand",
+        "gate_one_fraction_or",
+        "gate_one_fraction_nor",
+        "gate_one_fraction_xor",
+        "gate_one_fraction_xnor",
+        "gate_one_fraction_not",
+        "gate_one_fraction_buf",
+        "depth_one_fraction_early",
+        "depth_one_fraction_middle",
+        "depth_one_fraction_late"
+      ],
+      "settings": {
+        "C": 1,
+        "class_weight": "balanced",
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "file": "rare_logistic.joblib",
+      "refit_seconds": 0.04264374997001141,
+      "sha256": "19f052c30bd7e939930bbe08f3d69c4baec5c546e04c402dc965d792ec0d6772",
+      "scores_sha256": {
+        "c432": "d71d077bb1514e440f9bd5af6bfff310810d699e7b351590c73d2eda81f3867e",
+        "c880": "7a7c41bb5cee8ff4cbeab7c8f79234e934ea6a33350f8bc3bd0ccf98af6478d2",
+        "c499": "fc09cc82d3f55551e6e8f51f69291e65959863a939fa236301222edda7529bb0",
+        "c1355": "aadc094e8c151acc1baa6e31e3fc39bb990573478fb472b39dcf996f16c182ff"
+      }
+    }
+  },
+  "source_sha256": {
+    "src/dft_effectiveness/netlist.py": "f8d0cc0efc04ec23ee9a9170b3285af2420a009b323958ae7d1d8ec720bfd277",
+    "src/dft_effectiveness/simulation.py": "58b39f9d0daabdbd14c372a0bac95e8ef2d89ab85f43e4b1338fa3d16746848e",
+    "src/dft_effectiveness/faults.py": "0ecafc5e12fb4bf92cc6f07ba8c167ee402e4caa45cdaf6c96e53255ca19385e",
+    "scripts/iverilog_reference.py": "f941ed516f1e8077b54f0d3adf19fc3961befe32429972f8a3f9692a0f25d2c5",
+    "scripts/validate_faults.py": "3f97f6c5f26cba8a4277211f1530eecd460b1a41db64c70a3f900a173b3f2e0f",
+    "tests/fixtures/gates_and_branches.bench": "3e9584c6ef43c821a38070f7ac356480859bc8215ec7d1ee3d1e5b7de32d3492",
+    "configs/cross_circuit_v1.json": "3d5238909db4537e8224cf23eb679ec7f2f99c2d9c8df58b74444db0f1394eaf",
+    "configs/c432_ranking_v1.json": "1c890919220eb7cba4e633625ce4e28a5e908fd5a3d409c564ff87b153fe8da6",
+    "scripts/run_cross_circuit.py": "35c1f91718aa522e2916559fb5b85a3b1255b9cb3e8445a048bed3d17a4feb94",
+    "scripts/validate_cross_circuits.py": "e2bab32aacfba93800d392e9ed0bab7e1ce8a19dfa7aec033f03d0f8dd3a68b3",
+    "scripts/run_ranking_experiment.py": "062849f479cd6bb67da4f8eb7f0ea794eec6c8b55875c45fc6ed73d88931196d",
+    "src/dft_effectiveness/ranking.py": "5f79e8045bb6750763ab68508a64dcae59117e19c98cb51adfa1ad2334a27d93",
+    "src/dft_effectiveness/features.py": "9bcfddc7234a471c5c657255d0a6d14e6a515a1291128191181c0bdfb3593606",
+    "src/dft_effectiveness/coverage.py": "c87f30357ed5e07c5ba03a9ced65c60ebbfb1fc346ab6f82e0f312e8ea3c4d77",
+    "data/raw/SHA256SUMS.cross-circuit": "64aafa8e1a392ca7da056cf15f420a3eb14a16a7dbd3ae945a0b2da7bdb94713",
+    "data/raw/SHA256SUMS": "1be8bf3dab0b4655358e61f3278c1f5a7cf16fa18f9166a7af4a7e2d02164081",
+    "requirements-lock.txt": "63d84200fb7abc127a63fe89060317c6d3ac42532ddac2f22db6b25ef364f30d",
+    "data/raw/c432.bench": "ae2b18d14d544ab5739419ea74b31b3156ba5ff7b84e2498a759ee43060a96d1",
+    "results/c432_fault_validation.json": "d4fc3c41b11becd66288034f6bb2e166fb619ff82ad4c6d1a4ceff73dcc21ea3",
+    "data/raw/c880.bench": "df84f82bdbff1d08d6c05025e3c1dd2c7fb3d39fb1d3030d639b7a5cedf10b0d",
+    "results/c880_fault_validation.json": "698ec59155837ab6f929bbd5a136b33283bbb76e98ad83ce6a1d6398ab7f0f89",
+    "data/raw/c499.bench": "76d9c8584add3643b24b8cfd52fc0fce693487577d9576970b1a9ee29868be5c",
+    "results/c499_fault_validation.json": "45bd2a84667f8e70913c36539629ddfa567ab06405dac9194faa7dc1a6365343",
+    "data/raw/c1355.bench": "5bc0dcff362d03133d34102be5cf0364adbefb746688caaa4b7e325b430476c5",
+    "results/c1355_fault_validation.json": "31e1fed5a1045bff7630c0bc1f2ac8af75ddcab2ae21ebe852e64dd2aba6e57a",
+    "configs/rare_fault_v1.json": "32a7d021b79f4bd4492469af3fcf0dfd42c013d798b269d8b69ba5a5675bfcbb",
+    "results/rare_reference_summary.json": "9f452c9643c04892b701754c3d768996d279c0713e79f1f14fd27a5212609c48",
+    "results/cross_circuit_summary.json": "bcc6de90ac703475bc3bd9e87d202593bd62b255d837eae88fca20db487919c4",
+    "results/diversity_fraction_summary.json": "e7718136992574ef5e4a43c9529ee949e8ea4eb49187ce2b99808f81a80f2725",
+    "scripts/build_rare_reference.py": "55261db3c704b6c82ae830a7148e3ef7c5766a9b861b0600a22d17874e352770",
+    "scripts/run_rare_faults.py": "145d1d4ad45a28860f5dcaaf89c9a68032103bf581ecd60c163c41f226594a25",
+    "scripts/run_diversity_fraction.py": "f20ed5a5efa82dfd7a727a54f685dc2bab81dbeb8a4a6353c0a4ed57548135a8",
+    "configs/diversity_fraction_v1.json": "c4725725c0d134206ce510a547acfd353f91b7f73887778f2029b3b7eb0865aa",
+    "configs/c1908_final_v1.json": "da07b09fd58edb4598042739f8488d1a1dd1095be06a62d6330ce62306b2fb38",
+    "results/rare_fault_summary.json": "8d54e4fb3009e58b9e0ace663fa5de3cbc98f0c3a188a2ea3bad623027bad881",
+    "src/dft_effectiveness/frozen_ranking.py": "47bd8cdacfeb056bad2a8e42f7d0c2c55f3c643668f8259ec4567957df2b7047",
+    "scripts/freeze_development_models.py": "25ebe22d4c7b20258a65cf06343a275c61ce5063aea5ffa9833b7e3826d74252"
+  },
+  "development_sha256": "d4a09eced3bd5e5b497f6c9a9aa5c5325ae1f2399983bc319654b6074b12248c",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.4",
+  "joblib": "1.6.0",
+  "training_rows": {
+    "c432": 2000,
+    "c880": 2000,
+    "c499": 2000,
+    "c1355": 2000
+  }
+}
