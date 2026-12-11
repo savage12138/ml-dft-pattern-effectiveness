@@ -11,7 +11,7 @@ mkdir -p "$bundle_dir"/{configs,data/raw,results/c1908_freeze_v1,src/dft_effecti
 
 # Starting Python beside the package makes its imports work in a clean bundle.
 cp app.py "$bundle_dir/src/app.py"
-for module in __init__ coverage demo faults features frozen_ranking inspector netlist ranking simulation; do
+for module in __init__ coverage coverage_chart demo faults features frozen_ranking inspector netlist pattern_pair ranking simulation; do
     cp "src/dft_effectiveness/$module.py" "$bundle_dir/src/dft_effectiveness/"
 done
 cp configs/c1908_final_v1.json "$bundle_dir/configs/"

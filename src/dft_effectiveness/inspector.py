@@ -4,6 +4,35 @@ from html import escape
 
 from dft_effectiveness.demo import _POOL_SIZE, _circuit, pattern_features
 
+# Mark the active candidate in the sorted or scrolled Gradio ranking whenever the inspector changes.
+RANK_HIGHLIGHT_JS = """
+const ranking = document.getElementById("dft-ranks");
+if (ranking) {
+    let pending = 0;
+    function highlight() {
+        pending = 0;
+        const current = element.querySelector(".dft-inspector");
+        if (!current) return;
+        for (const row of ranking.querySelectorAll('[role="row"][data-index]')) {
+            const rank = row.querySelector('[aria-colindex="1"]')?.textContent.trim();
+            const id = row.querySelector('[aria-colindex="2"]')?.textContent.trim();
+            if (rank === current.dataset.rank && id === current.dataset.patternId) {
+                row.setAttribute("aria-current", "true");
+            } else {
+                row.removeAttribute("aria-current");
+            }
+        }
+    }
+    function refresh() {
+        if (!pending) pending = requestAnimationFrame(highlight);
+    }
+    const changes = new MutationObserver(refresh);
+    changes.observe(ranking, {childList: true, characterData: true, subtree: true});
+    watch("value", refresh);
+    refresh();
+}
+"""
+
 # Style only the inspector so the same panel can appear beside either interactive table.
 INSPECTOR_CSS = """
 .dft-inspector {
@@ -153,7 +182,7 @@ def render_inspector(rank, pattern_id, bits, contribution=None):
     # Place the pre-simulation prompt below the available healthy measurements.
     before_signals, after_signals = (contribution_html, "") if contribution is not None else ("", contribution_html)
     # Use integer identity fields so selected table data cannot introduce markup.
-    return f"""<article class="dft-inspector" aria-label="Pattern inspector">
+    return f"""<article class="dft-inspector" aria-label="Pattern inspector" data-rank="{int(rank)}" data-pattern-id="{int(pattern_id)}">
         <header class="pi-header"><div><span class="pi-label">Pattern inspector</span>
         <h2>Pattern {int(pattern_id)}</h2></div><span class="pi-rank">Rank {int(rank):,} of {_POOL_SIZE:,}</span></header>
         {before_signals}
