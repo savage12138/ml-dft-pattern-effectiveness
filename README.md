@@ -46,6 +46,10 @@ The original [project proposal](docs/project-proposal.docx) is preserved in `doc
 
 ## Run the c1908 Gradio demo locally
 
+For a first run, follow the [step-by-step local Gradio tutorial](docs/run-gradio-locally.md).
+It covers cloning the public repository, installing the demo on macOS, Linux, or
+Windows, verifying the 50-pattern result, and reading the downloaded CSV.
+
 Start the app from the repository root using the Python 3.12 environment described below.
 
 ```bash
