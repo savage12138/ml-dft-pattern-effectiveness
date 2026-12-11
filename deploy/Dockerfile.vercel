@@ -1,0 +1,14 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY src ./src
+COPY configs ./configs
+COPY data ./data
+COPY results ./results
+
+ENV PYTHONUNBUFFERED=1 GRADIO_ANALYTICS_ENABLED=False GRADIO_SERVER_NAME=0.0.0.0 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/matplotlib
+# Vercel routes to PORT when configured and to port 80 by default.
+EXPOSE 80
+CMD ["sh", "-c", "GRADIO_SERVER_PORT=${PORT:-80} exec python src/app.py"]

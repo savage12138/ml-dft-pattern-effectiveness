@@ -221,11 +221,11 @@ def build_demo():
     return demo
 
 
-# Launch the app when the checkout or the Space runs this file directly.
+# Launch the app from a local checkout or hosted container.
 if __name__ == "__main__":
     # Recognize the current and original environment variable for a hosted Space.
     space_id = os.environ.get("HF_SPACE_ID") or os.environ.get("SPACE_ID")
-    # Listen for the Space's proxy inside its container and keep local runs on loopback.
-    host = "0.0.0.0" if space_id else "127.0.0.1"
+    # Spaces listen on all interfaces. Elsewhere Gradio honors GRADIO_SERVER_NAME and defaults to loopback.
+    host = "0.0.0.0" if space_id else None
     # Start the same interface and use the local or hosted endpoint for direct access.
     build_demo().launch(server_name=host, share=False, theme=gr.themes.Base(primary_hue="teal", font=["Inter", "system-ui", "sans-serif"]))

@@ -3,6 +3,10 @@
 ECE 8803 project investigating whether inexpensive machine-learning predictions can
 prioritize candidate test patterns before exhaustive single stuck-at fault simulation.
 
+[Try the live c1908 Gradio demo](https://ml-dft-pattern-effectiveness.vercel.app/).
+Choose **Simulate selected patterns** with the defaults to reproduce 3,182 distinct
+faults, including 358 rare faults, and download the 50-pattern trace as a CSV.
+
 [Read the final project report](docs/final-project-report.md) for the development comparisons, held-out c1908 results, and measured runtime at matched coverage.
 
 The first held-out experiment compares random ordering, ridge regression, random
@@ -67,6 +71,10 @@ matched coverage. Live runs regenerate candidates from their seed and use the
 committed model bundle, netlist, and reference summary. All demo inputs are available
 in a fresh checkout. [Final experiment and measurement protocol](docs/c1908-final.md)
 
+The public demo runs on Vercel Hobby. To reproduce the deployment bundle,
+run `bash scripts/package_demo.sh vercel` from the repository root. The command
+prints the directory containing the container build file, app, and runtime inputs.
+
 ## Environment
 
 Use Python **3.12** and a project-local virtual environment. The committed
@@ -87,8 +95,8 @@ python -m pip install --no-deps -e .
 python scripts/check_environment.py
 ```
 
-The repository is private, so cloning and pushing require GitHub authentication.
-Use `gh auth login` and `gh auth setup-git` if Git access is not already configured.
+Anyone can clone this public repository. Contributors with write access can use
+`gh auth login` and `gh auth setup-git` to authenticate for pushes.
 
 For everyday work after the environment has been created:
 
@@ -121,7 +129,7 @@ Retain the `sys_platform == "darwin"` marker on `appnope` when refreshing the lo
 
 ## Continue in Codex Cloud
 
-Use this same private GitHub repository for cloud work. The local .venv is not
+Use this same GitHub repository for cloud work. The local .venv is not
 copied to the cloud; install a separate environment there from the committed files.
 The repository's [AGENTS.md](AGENTS.md) records commands and scientific constraints
 for a fresh agent session.
@@ -130,7 +138,7 @@ According to the [official cloud environment guide](https://learn.chatgpt.com/do
 create an environment through **Work in > Cloud > Create environment** (or
 **Settings > Codex Cloud > Environments**), select this repository, and choose
 **Get started**. Let Codex prepare the setup, then review the results and publish
-the environment. Keep its access set to **Only me** for this private project.
+the environment. Keep its access set to **Only me**.
 
 Give the setup agent these project-specific instructions:
 
