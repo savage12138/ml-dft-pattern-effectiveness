@@ -146,45 +146,6 @@ is separate from dependency installation; for Homebrew, disable automatic cleanu
 when installing project tools (`HOMEBREW_NO_INSTALL_CLEANUP=1`).
 Retain the `sys_platform == "darwin"` marker on `appnope` when refreshing the lock.
 
-## Continue in Codex Cloud
-
-Use this same GitHub repository for cloud work. The local .venv is not
-copied to the cloud; install a separate environment there from the committed files.
-The repository's [AGENTS.md](AGENTS.md) records commands and scientific constraints
-for a fresh agent session.
-
-According to the [official cloud environment guide](https://learn.chatgpt.com/docs/environments/cloud-environments),
-create an environment through **Work in > Cloud > Create environment** (or
-**Settings > Codex Cloud > Environments**), select this repository, and choose
-**Get started**. Let Codex prepare the setup, then review the results and publish
-the environment. Keep its access set to **Only me**.
-
-Give the setup agent these project-specific instructions:
-
-```text
-Use Python 3.12. Read AGENTS.md and README.md. Run bash scripts/setup_environment.sh
-from the repository root, then run .venv/bin/python -m pytest -q,
-.venv/bin/ruff check src scripts tests notebooks, and
-.venv/bin/python scripts/validate_c17.py. Execute notebooks/01_circuit_simulation.ipynb
-with the project kernel and confirm 32 patterns with zero mismatches.
-Report any Linux dependency incompatibility before changing pinned versions.
-Keep the environment private. No API keys or background web services are needed
-for this validation milestone.
-```
-
-The setup command needs access to Python package registries. The two downloaded
-netlists are already in Git, so validation does not need benchmark-site access.
-Use the environment's package-manager network preset for installation; add
-`sportlab.usc.edu` later if a cloud task needs to acquire the other benchmarks.
-
-After successful setup, select **Publish**, wait for **Environment published**,
-then start a cloud task using that environment. Review changes and commit or open
-a pull request. Pull merged changes locally before continuing local work.
-
-This repository has now been checked in the attached Linux cloud workspace.
-The commands above remain the setup instructions for a fresh environment.
-Single-fault validation additionally requires Icarus Verilog as described below.
-
 ## Layout
 
 ```text
