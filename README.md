@@ -40,6 +40,33 @@ are preserved. This teaching convention is also recorded in [AGENTS.md](AGENTS.m
 
 The original [project proposal](docs/project-proposal.docx) is preserved in `docs/`.
 
+## Run the c1908 Gradio demo locally
+
+Start the app from the repository root using the Python 3.12 environment described below.
+
+```bash
+.venv/bin/python app.py
+```
+
+Open the local URL printed in the terminal. The demo starts with the rare-fault
+classifier, candidate pool **19081001**, and a **50-pattern** budget. Select a row
+in **Ranked patterns** to inspect its fault-free features. Click **Simulate selected
+patterns** to run the deductive detector, plot cumulative coverage, and download
+the selection trace as a CSV. Its `inputs` column holds 33-bit strings in primary-input
+order, so import this column as text to preserve leading zeros.
+
+The opening run detects **3,182 distinct modeled faults, including 358 rare faults**.
+On this same pool and budget, random seed 0 detects 2,712 total and 70 rare, and
+input diversity detects 2,994 total and 157 rare. The independent reference defines
+857 rare faults among the 3,816 modeled faults.
+
+Choose among five frozen pools, five ranking methods, and the eight published
+budgets from 1 to 1,000. **Recorded experiment** shows the measured comparisons for
+the selected pool and budget, plus the separate five-pool runtime comparison at
+matched coverage. Live runs regenerate candidates from their seed and use the
+committed model bundle, netlist, and reference summary. All demo inputs are available
+in a fresh checkout. [Final experiment and measurement protocol](docs/c1908-final.md)
+
 ## Environment
 
 Use Python **3.12** and a project-local virtual environment. The committed
@@ -289,7 +316,7 @@ coverage when choosing the ML objective. These observations concern this one poo
 
 The following milestones provide the features and held-out c432 rankings.
 Later sections report cross-circuit validation and empirical rarity under
-independent uniform input sampling. Gradio is installed, but no demo application exists yet.
+independent uniform input sampling.
 
 To measure the simulator change, run `.venv/bin/python scripts/benchmark_fault_simulators.py`.
 The [timing report](results/c432_simulator_benchmark.json) compares three alternating
