@@ -1,5 +1,6 @@
-"""Local Gradio walkthrough of the held-out c1908 pattern-ranking experiment."""
+"""Gradio walkthrough of the held-out c1908 pattern-ranking experiment."""
 
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -220,7 +221,11 @@ def build_demo():
     return demo
 
 
-# Launch the local app when this file is run directly from the checkout.
+# Launch the app when the checkout or the Space runs this file directly.
 if __name__ == "__main__":
-    # Keep the browser endpoint on the loopback interface.
-    build_demo().launch(server_name="127.0.0.1", share=False, theme=gr.themes.Base(primary_hue="teal", font=["Inter", "system-ui", "sans-serif"]))
+    # Recognize the current and original environment variable for a hosted Space.
+    space_id = os.environ.get("HF_SPACE_ID") or os.environ.get("SPACE_ID")
+    # Listen for the Space's proxy inside its container and keep local runs on loopback.
+    host = "0.0.0.0" if space_id else "127.0.0.1"
+    # Start the same interface and use the local or hosted endpoint for direct access.
+    build_demo().launch(server_name=host, share=False, theme=gr.themes.Base(primary_hue="teal", font=["Inter", "system-ui", "sans-serif"]))
