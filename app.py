@@ -8,15 +8,26 @@ import gradio as gr
 from matplotlib.figure import Figure
 from matplotlib.ticker import MaxNLocator
 
+from dft_effectiveness.coverage_chart import (
+    CHART_CSS,
+    CHART_JS,
+    SYNC_CHART_JS,
+    render_coverage_chart,
+)
 from dft_effectiveness.demo import (
     BUDGETS,
     POOL_SEEDS,
-    pattern_features,
     rank_patterns,
     recorded_comparison,
     recorded_runtime_table,
     verify_patterns,
 )
+from dft_effectiveness.inspector import (
+    INSPECTOR_CSS,
+    RANK_HIGHLIGHT_JS,
+    render_inspector,
+)
+from dft_effectiveness.pattern_pair import PAIR_CSS, render_pattern_pair
 
 # Give each selector its report name wherever it appears in the app.
 METHOD_NAMES = {
@@ -45,27 +56,83 @@ EXPLANATIONS = {
 # Finish the selector descriptions.
 }
 
+# Style the ranked row and synchronize chart colors with Gradio's active theme.
+DEMO_CSS = """
+#dft-ranks [role="row"][aria-current="true"] [role="gridcell"] {
+    background: color-mix(in srgb, var(--color-accent, #138476) 16%, var(--block-background-fill, white));
+}
+#dft-ranks [role="row"][aria-current="true"] [aria-colindex="1"] {
+    box-shadow: inset 3px 0 var(--color-accent, #138476); font-weight: bold;
+}
+#dft-coverage-chart { color-scheme: light; }
+.dark #dft-coverage-chart { color-scheme: dark; }
+"""
 
-# Show a few interpretable values calculated from this specific pattern's healthy signals.
-def feature_view(pattern_id, bits):
-    # Evaluate the actual vector in the order declared by the benchmark.
-    values = pattern_features(bits)
-    # Format fractions as percentages of the corresponding groups of signals.
-    return (
-        # Identify the candidate even if the visitor sorts or scrolls the ranking table.
-        f"**Pattern {pattern_id}** · Signals at logic one in the fault-free circuit\n\n"
-        # Display the three groups side by side for a quick comparison.
-        "| Input bits | Gate outputs | Primary outputs |\n|---:|---:|---:|\n"
-        # Show each measured fraction under the matching group heading.
-        f"| {values['input_one_fraction']:.1%} | {values['gate_output_one_fraction']:.1%} | {values['output_one_fraction']:.1%} |"
-    # Finish the feature readout.
-    )
+# Reveal the selected details if a narrow layout or the expanded trace places them off screen.
+REVEAL_INSPECTOR = """() => {
+    const panel = document.getElementById("dft-pattern-inspector");
+    if (!panel) return;
+    const y = panel.getBoundingClientRect().top;
+    if (y < -80 || y > window.innerHeight * 0.65) panel.scrollIntoView({block: "start"});
+}"""
 
 
-# Inspect the actual clicked row, including after a visitor sorts the table.
-def inspect_pattern(event: gr.SelectData):
-    # The first three displayed columns are rank, pattern ID and the full input string.
-    return feature_view(event.row_value[1], event.row_value[2])
+# Inspect an original candidate even if the visitor has sorted the visible table.
+def inspect_pattern(seed, method, budget, live_run, event: gr.SelectData):
+    # Identify the pool and ordering for which the visitor requested these details.
+    selection = (seed, method, budget)
+    # Use the rank, candidate ID and complete bit string carried by the clicked row.
+    clicked = event.row_value
+    # Ignore header or empty selections without changing the current inspector.
+    if not clicked or len(clicked) < 3:
+        # Keep both the visible panel and its session selection.
+        return gr.skip(), gr.skip()
+    # A sorted screen position can differ from the original one-based rank.
+    rank = int(clicked[0])
+    # Discard a delayed click from a longer prefix.
+    if not 1 <= rank <= budget:
+        # Preserve the inspector for the newly selected budget.
+        return gr.skip(), gr.skip()
+    # Retrieve the exact candidate from the cached label-independent ranking.
+    row = rank_patterns(*selection).iloc[rank - 1]
+    # Ignore a delayed click when its ID or input vector belongs to a different ranking.
+    if int(clicked[1]) != row["pattern_id"] or clicked[2] != row["inputs"]:
+        # Keep the selection associated with the currently displayed controls.
+        return gr.skip(), gr.skip()
+    # Read a measurement only from a live run made on these exact controls in this session.
+    contribution = live_run[1].iloc[rank - 1] if live_run is not None and live_run[0] == selection else None
+    # Keep the clicked rank so simulating the prefix preserves the visitor's focus.
+    return render_inspector(rank, row["pattern_id"], row["inputs"], contribution), (selection, rank)
+
+
+# Inspect a live coverage point after checking the pool, ranking and pattern identity.
+def inspect_chart_point(seed, method, budget, live_run, event: gr.EventData):
+    # Match the browser's point and the session's verified trace to the current controls.
+    selection = (seed, method, budget)
+    # Only completed simulations have points that can open a measured inspector.
+    if live_run is None or live_run[0] != selection:
+        # Ignore a delayed click after the visitor changes the controls.
+        return gr.skip(), gr.skip()
+    # Custom chart events name the complete run that drew the selected point.
+    data = event._data
+    # Ignore an empty click or a point from another run, even if the same rank exists.
+    if not isinstance(data, dict) or (data.get("seed"), data.get("method"), data.get("budget")) != selection:
+        # Preserve the current inspector when the old chart no longer matches.
+        return gr.skip(), gr.skip()
+    # Use the original one-based rank to look up the simulator's own record.
+    rank = data.get("rank")
+    # Axis ticks and random reference markers do not identify a simulated pattern.
+    if type(rank) is not int or not 1 <= rank <= len(live_run[1]):
+        # Keep the previously inspected candidate in view.
+        return gr.skip(), gr.skip()
+    # Recover both the input bits and contribution from this run, independently of the browser.
+    row = live_run[1].iloc[rank - 1]
+    # Verify that the reported point belongs to the original pool candidate at this rank.
+    if data.get("pattern_id") != row["pattern_id"]:
+        # A mismatched point must not change which candidate the visitor sees.
+        return gr.skip(), gr.skip()
+    # Use the same inspector and session selection as a click in the ranked table.
+    return render_inspector(rank, row["pattern_id"], row["inputs"], row), (selection, rank)
 
 
 # Build the prediction view for one of the five frozen candidate pools.
@@ -82,8 +149,8 @@ def ranking_view(seed, method, budget):
     score_name = "Rare-hit score" if method == "rare_logistic" else "Predicted fault fraction"
     # Keep the input string intact so leading zeros remain visible.
     ranks = ranks.rename(columns={"rank": "Rank", "pattern_id": "Pattern ID", "inputs": "Input bits", "score": score_name})
-    # Return the explanation and the healthy values for the initially highlighted candidate.
-    return EXPLANATIONS[method], ranks, feature_view(first["pattern_id"], first["inputs"])
+    # Open the inspector on the highest-ranked candidate before any fault simulation.
+    return EXPLANATIONS[method], ranks, render_inspector(1, first["pattern_id"], first["inputs"])
 
 
 # Display measured comparisons for one exact pool and checkpoint.
@@ -122,6 +189,48 @@ def coverage_figure(trace):
     return figure
 
 
+# Choose the first two candidates when the visitor opens a new ranking.
+def pair_defaults(selection):
+    # Offer exactly the candidates in the visible prefix, in rank order.
+    frame = rank_patterns(*selection)
+    # Each label carries both identities, while its submitted value is the candidate ID.
+    choices = [(f"Pattern {row.pattern_id} · rank {row.rank}", row.pattern_id) for row in frame.itertuples()]
+    # Open on the first two candidates, leaving the second blank for a one-pattern run.
+    first = frame.iloc[0]
+    # A one-pattern budget has no second candidate.
+    second = frame.iloc[1] if len(frame) > 1 else None
+    # Use native integers as the Gradio dropdown values.
+    second_id = int(second["pattern_id"]) if second is not None else None
+    # Set both dropdown defaults and show the corresponding healthy inputs before simulation.
+    return choices, int(first["pattern_id"]), second_id, render_pattern_pair(selection[0], first, second, verified=False)
+
+
+# Resolve dropdown IDs against the current pool and show measurements only for this verified run.
+def compare_candidates(seed, method, budget, first_id, second_id, live_run):
+    # Use the same experiment identity as the chart and inspector.
+    selection = (seed, method, budget)
+    # Look up both choices by the candidate ID printed in their labels.
+    rows = rank_patterns(*selection).set_index("pattern_id", drop=False)
+    # A missing choice can occur at a one-pattern budget or while the controls are being reset.
+    first = rows.loc[first_id] if first_id in rows.index else None
+    # Resolve the second candidate independently so any pair in the active prefix can be used.
+    second = rows.loc[second_id] if second_id in rows.index else None
+    # The complete detector sets, rather than prefix increments, determine the pair overlap.
+    return render_pattern_pair(seed, first, second, verified=live_run is not None and live_run[0] == selection)
+
+
+# Compare the inspected pattern with the candidate immediately ahead of it in the ranking.
+def compare_previous(seed, method, budget, selected, live_run):
+    # Reject selections from an older ordering or a rank without a predecessor.
+    if selected is None or selected[0] != (seed, method, budget) or not 2 <= selected[1] <= budget:
+        # Keep the current tab, both choices, and their displayed measurements.
+        return (gr.skip(),) * 4
+    # Retrieve the two adjacent ranked rows using the inspector's one-based rank.
+    first, second = rank_patterns(seed, method, budget).iloc[selected[1] - 2:selected[1]]["pattern_id"]
+    # Update the pair controls together before revealing the comparison.
+    return gr.Tabs(selected="pair"), int(first), int(second), compare_candidates(seed, method, budget, first, second, live_run)
+
+
 # Assemble the app with its own export directory and callbacks.
 def build_demo():
     # Keep CSVs outside the checkout and release them with the app instance.
@@ -130,21 +239,39 @@ def build_demo():
     initial = (POOL_SEEDS[0], "rare_logistic", 50)
     # Score the opening selection without evaluating any candidate faults.
     explanation, ranks, features = ranking_view(*initial)
+    # Make the first pair available for inspection before the fault simulation.
+    pair_choices, initial_a, initial_b, initial_pair = pair_defaults(initial)
 
     # Run real fault simulation and assemble all outputs from that same trace.
-    def simulate_selection(seed, method, budget):
+    def simulate_selection(seed, method, budget, selected):
+        # Record the complete run identity with the trace so it can be used on later clicks.
+        selection = (seed, method, budget)
         # Verify the prefix using the same immutable candidate pool and ranking.
         trace = verify_patterns(seed, method, budget)
         # Use the last cumulative union for the summary above the chart.
         last = trace.iloc[-1]
         # Label the displayed results with the exact controls used for this run.
         heading = f"**{last['cumulative_total']:,} distinct faults · {last['cumulative_rare']:,} rare**  \n{len(trace)} patterns · {METHOD_NAMES[method]} · pool {seed}"
+        # Compare equal budgets on exactly the same pool using the published seed-zero baseline.
+        reference = recorded_comparison(seed, budget).set_index("method").loc["random"]
+        # Report the baseline only when it is a different ordering from the one being simulated.
+        if method != "random":
+            # Pair the measured random result with this exact candidate pool and budget.
+            heading += f"  \nRecorded random order (seed 0) found {reference['total']:,.0f} distinct faults, including {reference['rare']:,.0f} rare, at this budget."
+        # Keep the inspected candidate selected across simulation, including on repeated runs.
+        rank = selected[1] if selected is not None and selected[0] == selection else 1
+        # The stored one-based rank identifies the pattern in the complete detector trace.
+        current = trace.iloc[rank - 1]
+        # Attach that exact pattern's observed fault contribution to its healthy signal details.
+        panel = render_inspector(rank, current["pattern_id"], current["inputs"], current)
         # Give downloads an informative name even when saved outside the app.
         path = Path(exports.name) / f"c1908-{seed}-{method}-{budget}.csv"
         # Preserve the experimental identity and full model precision in the export.
         trace.assign(circuit="c1908", pool_seed=seed, method=method).to_csv(path, index=False)
-        # Reveal the verified trace and move the visitor directly to its results.
-        return gr.Tabs(selected="live"), gr.Column(visible=True), heading, coverage_figure(trace), trace, str(path)
+        # Keep the plot, trace and file in their original public API positions.
+        summary = gr.skip(), gr.Column(visible=True), heading, coverage_figure(trace), trace, str(path)
+        # Reveal the live chart and retain its complete trace for row inspection in this session.
+        return *summary, panel, (selection, trace), render_coverage_chart(selection, trace, rank), gr.Column(visible=True)
 
     # Refresh all selection-dependent views together when any control changes.
     def change_selection(seed, method, budget):
@@ -152,13 +279,23 @@ def build_demo():
         predictions = ranking_view(seed, method, budget)
         # Give visitors a new instruction after a previous live result is hidden.
         prompt = "Simulate this selection to measure its coverage."
-        # Replace the prediction and recorded comparison, and hide the preceding live run.
-        return *predictions, comparison_view(seed, budget), gr.Tabs(selected="ranking"), gr.Column(visible=False), prompt
+        # Refresh the pair controls and remove measurements made on the previous selection.
+        choices, a, b, pair = pair_defaults((seed, method, budget))
+        # Reset inspection to the first rank and discard observations for the previous controls.
+        reset = gr.Tabs(selected="ranking"), gr.Column(visible=False), prompt, ((seed, method, budget), 1), None
+        # Replace both dropdown lists as one update when the selected pool or prefix changes.
+        selectors = gr.Dropdown(choices=choices, value=a), gr.Dropdown(choices=choices, value=b, interactive=b is not None)
+        # Return the refreshed ranking, cleared trace and healthy comparison together.
+        return *predictions, comparison_view(seed, budget), *reset, gr.Column(visible=False), *selectors, pair
 
     # Expire Gradio's copies of old downloadable files during longer-running sessions.
     with gr.Blocks(title="c1908 pattern ranking", analytics_enabled=False, delete_cache=(3600, 86400)) as demo:
         # Identify the benchmark and the decision the controls address.
-        gr.Markdown("# c1908 pattern ranking\nChoose which of 1,000 candidate patterns to simulate on the held-out c1908 circuit.")
+        gr.Markdown("# c1908 pattern ranking\nExplore how a 33-bit test pattern moves through the circuit, then simulate a ranked selection to see which faults it detects.")
+        # Keep each visitor's selected candidate and simulation trace independent.
+        selected = gr.State(value=(initial, 1))
+        # An empty trace means this visitor has yet to simulate the current prefix.
+        live_run = gr.State(value=None)
         # Keep selection controls together above the ranking and its verification.
         with gr.Row():
             # Each seed identifies an independent pool of 1,000 original 33-bit vectors.
@@ -171,30 +308,52 @@ def build_demo():
             budget = gr.Dropdown(list(BUDGETS), value=initial[2], label="Pattern budget", filterable=False)
         # Put the verification action next to the controls that define its inputs.
         simulate = gr.Button("Simulate selected patterns", variant="primary")
-        # Use separate panels for predictions, live detections and previously recorded measurements.
+        # Keep the interactive inspection workflow separate from previously recorded measurements.
         with gr.Tabs(selected="ranking") as tabs:
-            # Show the actual ordering before the visitor reveals its coverage.
-            with gr.Tab("Ranked patterns", id="ranking"):
+            # Let visitors select and measure a candidate without losing their place in the ranking.
+            with gr.Tab("Explore patterns", id="ranking", elem_id="dft-explore"):
                 # Explain the units and input features for the selected strategy.
                 description = gr.Markdown(explanation)
-                # Display a scrollable, selectable table of ranked candidates.
-                ranking = gr.Dataframe(value=ranks, label="Candidate ranking · select a row to inspect its features", interactive=False, max_height=310)
-                # Show the selected pattern's interpretable healthy features.
-                inspection = gr.Markdown(features)
-            # Provide a clearly labeled live verification panel.
-            with gr.Tab("Live simulation", id="live"):
-                # Display the instruction until an actual simulation completes.
-                status = gr.Markdown("Simulate this selection to measure its coverage.")
-                # Reveal the chart and the per-pattern increments only after simulation.
+                # Once simulated, put the coverage curve above the tables it controls.
                 with gr.Column(visible=False) as results:
-                    # Summarize the actual distinct-count trace as a step chart.
-                    plot = gr.Plot(label="Verified cumulative coverage", format="png")
-                    # Keep all rows available for inspecting the exact gains.
-                    verified = gr.Dataframe(label="Verified selection trace", interactive=False, max_height=280)
+                    # Report the measured endpoint and the same-budget random comparison.
+                    status = gr.Markdown()
+                    # Points in the live chart open individual patterns and their contributions.
+                    chart = gr.HTML("", css_template=CHART_CSS, js_on_load=CHART_JS, apply_default_css=False, elem_id="dft-coverage-chart")
+                    # Continue providing a static plot to clients of the original simulation API.
+                    plot = gr.Plot(visible=False, format="png")
+                # Stack the inspector below the ranking when the browser is too narrow for two columns.
+                with gr.Row(equal_height=False):
+                    # Keep rank and candidate ID in view while scrolling the ranked prefix.
+                    with gr.Column(scale=4, min_width=290):
+                        # The inspector displays the complete 33-bit pattern for any selected row.
+                        ranking = gr.Dataframe(value=ranks, label="Ranked candidates · select a row", interactive=False, max_height="clamp(210px, 40vh, 380px)", max_chars=16, elem_id="dft-ranks")
+                    # Give the input bits, signal groups and contribution enough room to read together.
+                    with gr.Column(scale=6, min_width=350):
+                        # Use the scoped inspector styles on both desktop and mobile.
+                        inspection = gr.HTML(features, css_template=INSPECTOR_CSS, js_on_load=RANK_HIGHLIGHT_JS, apply_default_css=False, elem_id="dft-pattern-inspector")
+                        # A visitor can carry the inspected row directly into the pair comparison.
+                        previous = gr.Button("Compare with previous pattern", interactive=False)
+                # Show downloadable and tabular results below the inspector after verification.
+                with gr.Column(visible=False) as trace_details:
                     # Export this live run for independent inspection.
                     download = gr.DownloadButton("Download selection trace (CSV)")
+                    # Offer the full measured trace for readers who want every per-pattern value.
+                    with gr.Accordion("Verified selection trace", open=False):
+                        # Selecting a trace row opens the same pattern as selecting its original rank.
+                        verified = gr.Dataframe(label="Verified selection trace", interactive=False, max_height=280)
+            # Compare two candidates from the current ranked selection independently of their order.
+            with gr.Tab("Compare two patterns", id="pair"):
+                # Offer searchable candidate IDs with their ranks for both sides of the comparison.
+                with gr.Row():
+                    # The first list starts at rank one when the control selection changes.
+                    first_pattern = gr.Dropdown(pair_choices, value=initial_a, label="Pattern A", interactive=True)
+                    # The second list starts at rank two when the prefix contains two candidates.
+                    second_pattern = gr.Dropdown(pair_choices, value=initial_b, label="Pattern B", interactive=True)
+                # Draw aligned pins and the measured partition of faults for the selected pair.
+                pair_panel = gr.HTML(initial_pair, css_template=PAIR_CSS, apply_default_css=False)
             # Let visitors compare methods even before running a new simulation.
-            with gr.Tab("Recorded experiment", id="recorded"):
+            with gr.Tab("Recorded experiment", id="recorded", elem_id="dft-recorded"):
                 # Explain the fault universe and evaluation-only rarity definition.
                 gr.Markdown("### Coverage at the selected budget\n3,816 modeled stuck-at faults. Of these, 857 were detected 1–20 times in an independent sample of 4,096 patterns.")
                 # Present only the actual recorded checkpoint for these pool and budget controls.
@@ -210,13 +369,41 @@ def build_demo():
         # Use the same selector inputs for ranking and simulation.
         controls = [seed, method, budget]
         # Serialize long operations so later selections clear earlier simulation results.
-        ranking_outputs = [description, ranking, inspection, comparison, tabs, results, status]
+        ranking_outputs = [description, ranking, inspection, comparison, tabs, results, status, selected, live_run, trace_details, first_pattern, second_pattern, pair_panel]
         # Recompute the presentation after a visitor edits any one of the three controls.
         gr.on([control.input for control in controls], change_selection, controls, ranking_outputs, api_name="rank", concurrency_id="c1908")
-        # Pass the actual clicked pattern through Gradio's row selection metadata.
-        ranking.select(inspect_pattern, outputs=inspection, api_visibility="private", concurrency_id="c1908")
+        # Provide the current controls and this visitor's last completed simulation on every row click.
+        inspector_inputs = [*controls, live_run]
+        # Respond to selections from the ranking and the optional complete trace.
+        inspected = gr.on([ranking.select, verified.select], inspect_pattern, inspector_inputs, [inspection, selected], api_visibility="private", concurrency_id="c1908")
+        # Validate point identity against the measured trace before updating the same inspector.
+        point = chart.click(inspect_chart_point, inspector_inputs, [inspection, selected], api_visibility="private", concurrency_id="c1908")
+        # Enable adjacent comparison only when the inspected pattern has a predecessor.
+        selected.change(lambda value: gr.Button(interactive=value[1] > 1), selected, previous, api_visibility="private")
+        # Keep the trace, CSV and plot in their established API order.
+        simulation_outputs = [tabs, results, status, plot, verified, download, inspection, live_run, chart, trace_details]
         # Run the simulator only on explicit request.
-        simulate.click(simulate_selection, controls, [tabs, results, status, plot, verified, download], api_name="simulate", concurrency_id="c1908")
+        simulated = simulate.click(simulate_selection, [*controls, selected], simulation_outputs, api_name="simulate", concurrency_id="c1908")
+        # Read both chosen candidate IDs and only this session's verified trace.
+        pair_inputs = [*controls, first_pattern, second_pattern, live_run]
+        # Recompute the pair when either dropdown changes or a simulation completes.
+        gr.on([first_pattern.input, second_pattern.input], compare_candidates, pair_inputs, pair_panel, api_visibility="private", concurrency_id="c1908")
+        # Preserve a hand-picked pair when adding the measured fault counts after simulation.
+        simulated.success(compare_candidates, pair_inputs, pair_panel, api_visibility="private", concurrency_id="c1908")
+        # Open the live results when simulation is requested from the recorded measurements.
+        simulated.success(fn=None, js="""() => {
+            if (document.getElementById("dft-recorded-button")?.getAttribute("aria-selected") === "true") {
+                document.getElementById("dft-explore-button")?.click();
+            }
+        }""", queue=False, api_visibility="private")
+        # Open adjacent ranks directly from either a table or chart inspection.
+        previous.click(compare_previous, [*controls, selected, live_run], [tabs, first_pattern, second_pattern, pair_panel], api_visibility="private", concurrency_id="c1908")
+        # Keep the chart marker aligned with the selected row when browsing either table.
+        inspected.success(fn=None, js=SYNC_CHART_JS, queue=False, api_visibility="private")
+        # Bring the inspector into view after selecting a candidate from a table or the chart.
+        for event in (inspected, point):
+            # Scroll only when the selected details are outside the visitor's reading area.
+            event.success(fn=None, js=REVEAL_INSPECTOR, queue=False, api_visibility="private")
     # Expose the assembled app to the local entry point and integration checks.
     return demo
 
@@ -228,4 +415,4 @@ if __name__ == "__main__":
     # Spaces listen on all interfaces. Elsewhere Gradio honors GRADIO_SERVER_NAME and defaults to loopback.
     host = "0.0.0.0" if space_id else None
     # Start the same interface and use the local or hosted endpoint for direct access.
-    build_demo().launch(server_name=host, share=False, theme=gr.themes.Base(primary_hue="teal", font=["Inter", "system-ui", "sans-serif"]))
+    build_demo().launch(server_name=host, share=False, css=DEMO_CSS, theme=gr.themes.Base(primary_hue="teal", font=["Inter", "system-ui", "sans-serif"]))

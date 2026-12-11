@@ -53,11 +53,21 @@ Start the app from the repository root using the Python 3.12 environment describ
 ```
 
 Open the local URL printed in the terminal. The demo starts with the rare-fault
-classifier, candidate pool **19081001**, and a **50-pattern** budget. Select a row
-in **Ranked patterns** to inspect its fault-free features. Click **Simulate selected
-patterns** to run the deductive detector, plot cumulative coverage, and download
-the selection trace as a CSV. Its `inputs` column holds 33-bit strings in primary-input
-order, so import this column as text to preserve leading zeros.
+classifier, candidate pool **19081001**, and a **50-pattern** budget. In **Explore
+patterns**, select a row to see the selected pattern's 33 input pins and the number
+of inputs, internal gates, and observable outputs at logic one. Click **Simulate
+selected patterns** to draw the cumulative coverage chart. Switch between all and
+rare faults. Click a point to inspect the pattern at that rank, or use the chart's
+arrow keys and press Enter. Diamonds show the published seed-zero random results
+at the measured budgets. Download the CSV below the inspector and import its
+`inputs` column as text to preserve leading zeros in the 33-bit vectors.
+
+In **Compare two patterns**, choose any two candidates from the ranked selection
+to see which input pins differ. After simulation the comparison shows how many
+faults each candidate detects exclusively and how many they share. From rank 2
+on the chart, **Compare with previous pattern** opens patterns 859 and 190 for
+the default run. They differ at 15 input pins and detect 622 faults only in 859,
+449 in both, and 566 only in 190.
 
 The opening run detects **3,182 distinct modeled faults, including 358 rare faults**.
 On this same pool and budget, random seed 0 detects 2,712 total and 70 rare, and
