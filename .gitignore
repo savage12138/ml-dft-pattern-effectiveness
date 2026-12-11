@@ -6,6 +6,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
+!/sites/c1908-pattern-explorer/dist/
 .pytest_cache/
 .ruff_cache/
 .ipynb_checkpoints/
