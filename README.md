@@ -53,10 +53,12 @@ Start the app from the repository root using the Python 3.12 environment describ
 ```
 
 Open the local URL printed in the terminal. The demo starts with the rare-fault
-classifier, candidate pool **19081001**, and a **50-pattern** budget. Select a row
-in **Ranked patterns** to inspect its fault-free features. Click **Simulate selected
-patterns** to run the deductive detector, plot cumulative coverage, and download
-the selection trace as a CSV. Its `inputs` column holds 33-bit strings in primary-input
+classifier, candidate pool **19081001**, and a **50-pattern** budget. In **Explore
+patterns**, select a row to see the selected pattern's 33 input pins and the number
+of inputs, internal gates, and observable outputs at logic one. Click **Simulate
+selected patterns** to see the faults each pattern detects, the faults it adds at
+its rank, and how many of those new faults are rare. The coverage plot and CSV
+download appear below the inspector. The CSV's `inputs` column holds 33-bit strings in primary-input
 order, so import this column as text to preserve leading zeros.
 
 The opening run detects **3,182 distinct modeled faults, including 358 rare faults**.
