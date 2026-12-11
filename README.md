@@ -3,6 +3,11 @@
 ECE 8803 project investigating whether inexpensive machine-learning predictions can
 prioritize candidate test patterns before exhaustive single stuck-at fault simulation.
 
+[Open the c1908 pattern explorer](https://ml-dft-pattern-effectiveness.pages.dev/).
+Explore verified simulation results in your browser. Click a point on the coverage
+chart to inspect its pattern, compare the faults detected by two patterns, or
+download the selected run as a CSV.
+
 [Try the live c1908 Gradio demo](https://ml-dft-pattern-effectiveness.vercel.app/).
 Choose **Simulate selected patterns** with the defaults to reproduce 3,182 distinct
 faults, including 358 rare faults, and download the 50-pattern trace as a CSV.
