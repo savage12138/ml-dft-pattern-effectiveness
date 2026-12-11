@@ -9,6 +9,6 @@ COPY data ./data
 COPY results ./results
 
 ENV PYTHONUNBUFFERED=1 GRADIO_ANALYTICS_ENABLED=False GRADIO_SERVER_NAME=0.0.0.0 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/matplotlib
-# Vercel routes to PORT when configured and to port 80 by default.
+# Use the configured port or listen on port 80 by default.
 EXPOSE 80
 CMD ["sh", "-c", "GRADIO_SERVER_PORT=${PORT:-80} exec python src/app.py"]

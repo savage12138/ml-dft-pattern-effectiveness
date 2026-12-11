@@ -4,16 +4,14 @@ ECE 8803 project investigating whether inexpensive machine-learning predictions 
 prioritize candidate test patterns before exhaustive single stuck-at fault simulation.
 
 [Open the c1908 pattern explorer on Cloudflare Pages](https://ml-dft-pattern-effectiveness.pages.dev/).
-Cloudflare serves the verified results directly to your browser, so you can use
-the explorer even if the Vercel demo is paused. Click a point on the coverage
-chart to inspect its pattern, compare two patterns, or download the run as a CSV.
+Explore verified simulation results directly in your browser. Click a point on
+the coverage chart to inspect its pattern, compare two patterns, or download the
+run as a CSV.
 
-The [Gradio demo on Vercel](https://ml-dft-pattern-effectiveness.vercel.app/)
-runs the Python fault simulator when you click **Simulate selected patterns**.
-Vercel may temporarily pause the demo if the project reaches its Hobby plan CPU
-allowance. To run the same simulator on your own computer, follow the
-[local Gradio tutorial](docs/run-gradio-locally.md). The default 50-pattern run
-detects 3,182 distinct faults, including 358 rare faults.
+To run a fresh fault simulation on your computer, follow the
+[local Gradio tutorial](docs/run-gradio-locally.md). Choose **Simulate selected
+patterns** with the default settings to reproduce the 50-pattern result of
+3,182 distinct faults, including 358 rare faults.
 
 [Read the final project report](docs/final-project-report.md) for the development comparisons, held-out c1908 results, and measured runtime at matched coverage.
 
@@ -92,10 +90,6 @@ the selected pool and budget, plus the separate five-pool runtime comparison at
 matched coverage. Live runs regenerate candidates from their seed and use the
 committed model bundle, netlist, and reference summary. All demo inputs are available
 in a fresh checkout. [Final experiment and measurement protocol](docs/c1908-final.md)
-
-The hosted Gradio app runs on Vercel Hobby. To reproduce its deployment bundle,
-run `bash scripts/package_demo.sh vercel` from the repository root. The command
-prints the directory containing the container build file, app, and runtime inputs.
 
 ## Environment
 
